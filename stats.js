@@ -1,7 +1,7 @@
 // Statistiques gratuites avec GoatCounter (sans cookies, sans données personnelles).
 // 1. Crée un compte gratuit sur https://www.goatcounter.com/signup
 // 2. Remplace '' ci-dessous par ton code (ex. 'pistes' si ton tableau de bord est pistes.goatcounter.com)
-var GOATCOUNTER_CODE = '';
+var GOATCOUNTER_CODE = 'akgspeedcleancoder';
 
 if (GOATCOUNTER_CODE) {
   var s = document.createElement('script');
