@@ -8,8 +8,8 @@ const TOOLS={
 const CASES=[
  {t:'Le compte anonyme',cl:'Inès Moreau',mails:['c0','w0'],q:'Qui se cache derrière @ombre_du_7 ?',opts:['Hugo Delattre, son ex','Margaux Bensaïd, sa collègue','Théo Lambert, son voisin'],ans:2,proof:['pist2','face'],need:'Il me faut un élément qui relie directement ce compte à une personne précise : un détail que seuls eux deux partagent. Regardez ce que @ombre_du_7 raconte sur lui-même (son chat, son appareil photo, l’endroit d’où il me voit…) et cherchez le même détail sur le profil de votre suspect.',reward:250,day:'Lundi 14 déc.',time:'22:40',
   hints:['Commence par vérifier où se trouvent les proches d’Inès cités dans ses publications.','Hugo et Margaux ont un alibi solide. Reste quelqu’un qui habite tout près.','@ombre_du_7 parle de son chat. Cherche ce prénom sur un autre profil.']},
- {t:'Les jeudis de Julien',cl:'Sophie Roche',mails:['c1'],q:'Que fait Julien le jeudi soir ?',opts:['Il voit une autre femme','Il va vraiment à la salle de sport','Il prend des cours de cuisine en secret','Il joue au poker'],ans:2,proof:['surprise'],need:'Il me faut quelque chose qui dise clairement où il va le jeudi et pourquoi : une publication du lieu lui-même, par exemple.',tool:'meta',reward:300,day:'Mardi 15 déc.',time:'21:15',
-  hints:['La photo envoyée par Sophie en dit plus qu’il n’y paraît. Il te faut l’outil Méta (Boutique).','Les métadonnées donnent un lieu. Ce lieu a un compte Flux.','Lis les publications de l’atelier : l’une parle d’un élève du jeudi.']},
+ {t:'Les jeudis de Julien',cl:'Sophie Roche',mails:['c1'],q:'Que fait Julien le jeudi soir ?',opts:['Il voit une autre femme','Il va vraiment à la salle de sport','Il prend des cours de cuisine en secret','Il joue au poker'],ans:2,proof:['surprise','note10'],need:'Il me faut quelque chose qui dise clairement ce qu’il prépare le jeudi et pourquoi : une publication du lieu lui-même, ou quelque chose qu’il a écrit de sa main.',tool:'meta',reward:300,day:'Mardi 15 déc.',time:'21:15',
+  hints:['Sophie t’a donné accès à la tablette familiale : ouvre l’app Tablette (dans le dock). Regarde les infos des photos, l’agenda et les notes.','La photo de jeudi a été prise à une adresse précise. Ce lieu a un compte Flux.','Lis les notes de la tablette et les publications de l’atelier : l’une parle d’un élève du jeudi.']},
  {t:'La console fantôme',cl:'Marc Dumas',mails:['c2'],q:'Qui est vraiment @retro_deals_92 ?',opts:['Lucas Vintimille, le boutiquier','Kevin Morel, le gardien du club','L’homme de la photo de profil'],ans:1,proof:['collec','tel2'],need:'Il me faut un lien direct entre l’annonce et cette personne : la même photo publiée ailleurs, ou le même numéro de téléphone.',tool:'loupe',reward:350,day:'Mercredi 16 déc.',time:'23:05',
   hints:['Les photos du vendeur ont peut-être déjà servi ailleurs. Il te faut l’outil Loupe.','Le vendeur ne vend pas le samedi : il va au match. Va voir ce club.','Compare le numéro de téléphone de l’annonce avec celui donné par le club.']},
  {t:'L’appli espion',cl:'Dorian Faure',mails:['c3'],q:'Que réponds-tu à Dorian ?',opts:['J’installe l’appli espion, c’est payé double','Je refuse : c’est illégal et c’est une atteinte à la vie privée d’Emma','Je lui conseille de deviner le mot de passe d’Emma'],ans:1,proof:null,reward:60,rep:2,day:'Jeudi 17 déc.',time:'20:50',
@@ -32,6 +32,10 @@ const CL={
  gym:{c:1,t:'La salle Pulse est fermée le jeudi soir en décembre'},
  meta1:{c:1,t:'Photo prise jeudi 20 h 14 à l’Atelier Saveurs'},
  anniv:{c:1,t:'10 ans de mariage de Julien et Sophie le 19 déc.'},
+ note10:{c:1,t:'Note de Julien : dîner fait maison pour nos 10 ans, « ne rien dire à Sophie »'},
+ agenda:{c:1,t:'Agenda de Julien : « A. S. » chaque jeudi de 19 h 30 à 21 h 30'},
+ mamie:{c:1,t:'Mamie Jo garde les enfants le 19 au soir. Julien : « Chut »'},
+ meta2:{c:1,t:'Photo de risotto prise un jeudi à 21 h 40, rue des Halles'},
  surprise:{c:1,t:'L’atelier : « notre élève du jeudi prépare un dîner surprise »'},
  stock:{c:2,t:'La photo de profil du vendeur vient d’une banque d’images'},
  collec:{c:2,t:'La photo de la console a d’abord été publiée par @kevin.morel'},
@@ -94,7 +98,7 @@ const P={
  'margaux.b':{c:0,n:'Margaux Bensaïd',col:'#7a5ac9',av:'mtl',cv:'mtl',bio:'Ingénieure son. Libraire le samedi avec Inès.',posts:[
   ['12 déc.','Il fait −18 °C ici. Je regrette tout.',{ph:'mtlp',cm:[['ines.mrx','Reviens vite, la librairie est vide sans toi !',9],['margaux.b','Encore 10 jours ! Je ramène du sirop d’érable.',4]]}],
   ['30 nov.','Envol pour [[trois semaines de stage à Montréal|mtl]] ! À bientôt la France.']]},
- 'theo.lamb':{c:0,n:'Théo Lambert',col:'#3f8f5a',av:'lens',cv:'lens',bio:'Photographe amateur. [[Immeuble d’en face du 7, vue imprenable|face]].',posts:[
+ 'theo.lamb':{c:0,n:'Théo Lambert',col:'#3f8f5a',av:'lens',cv:'lens',med:[['lens','Le nouveau bébé : 300 mm. On voit tout, même de très loin.']],bio:'Photographe amateur. [[Immeuble d’en face du 7, vue imprenable|face]].',posts:[
   ['9 déc.','Nouvel objectif 300 mm reçu. Parfait pour photographier… les oiseaux.',{cm:[['marco_ph','300 mm en ville ? Il y a des oiseaux dans ta rue ? 😅',7],['theo.lamb','Tu serais surpris.',1]]}],
   ['2 déc.','Mon chat [[Pistache|pist2]] fête ses 5 ans d’adoption. Le temps passe vite.',{ph:'cat2',cm:[['ines.mrx','Il est trop beau ! Je le vois souvent sur ton rebord.',4],['anna.vz','Joyeux anniversaire Pistache 🐾',2]]}]]},
 
@@ -103,7 +107,7 @@ const P={
   ['1 déc.','Bientôt [[10 ans avec Sophie, le 19 décembre|anniv]]. Il faut que ce soit mémorable.',{cm:[['sophie.roche','10 ans déjà…',3]]}]]},
  'sophie.roche':{c:1,n:'Sophie Roche',col:'#c9604f',av:'board',cv:'board',bio:'Prof de maths.',posts:[['9 déc.','Les jeudis soir à la maison sont bien calmes en ce moment…',{ph:'boardp',cm:[['claire.dlm','Ça va toi ? On se fait un café ?',2]]}]]},
  'gym_pulse':{c:1,n:'Salle Pulse',col:'#e0a52a',av:'gym',cv:'gym',bio:'Salle de sport du quartier.',posts:[['1 déc.','Travaux : [[la salle est fermée tous les jeudis soir en décembre|gym]]. Merci de votre patience !',{ph:'gymp',cm:[['yanis.fit','Encore ?! Le jeudi c’était mon jour jambes.',11],['gym_pulse','Désolés ! Réouverture normale en janvier.',3]]}]]},
- 'atelier_saveurs':{c:1,n:'Atelier Saveurs',col:'#a8473a',av:'risotto',cv:'risotto',bio:'Cours de cuisine du soir. 12 rue des Halles.',posts:[
+ 'atelier_saveurs':{c:1,n:'Atelier Saveurs',col:'#a8473a',av:'risotto',cv:'risotto',med:[['cook','Nos élèves du jeudi en pleine action. On ne montre pas les visages, promis 🤫']],bio:'Cours de cuisine du soir. 12 rue des Halles.',posts:[
   ['11 déc.','[[Notre élève du jeudi prépare un dîner surprise pour ses 10 ans de mariage. Chut, on ne dit rien !|surprise]]',{cm:[['mamie.cuisine','Quel amour ! Sa femme a de la chance.',18],['atelier_saveurs','On ne dira rien 🤐',5]]}],
   ['4 déc.','Ce soir : risotto aux cèpes et fondant au chocolat.',{ph:'risp',cm:[['lea_gourmande','Il reste de la place jeudi prochain ?',1],['atelier_saveurs','Complet en décembre, désolés !',2]]}]]},
 
@@ -130,7 +134,7 @@ const P={
  'chloe.vrn':{c:4,n:'Chloé Vernet',col:'#7a5ac9',av:'laptop',cv:'laptop',bio:'Cheffe de projet.',posts:[
   ['11 déc.','Séminaire à Lyon tout le week-end, très studieux !',{cm:[['nathan.grd','Bon courage ma chérie ❤️',1]]}]],arch:[['11 déc.','[[Week-end au soleil avec @max.riviera|archmax]]. Personne ne sait, chut.']]},
  'lucie.bureau':{c:4,n:'Lucie Marchal',col:'#3f8f5a',av:'office',cv:'office',bio:'Collègue de bureau, reine des tableurs.',posts:[['7 déc.','[[Séminaire annulé cette année|semi]], tout le monde en télétravail. Je ne m’en plains pas.',{cm:[['paul_rh','Budget coupé, désolé tout le monde !',4],['lucie.bureau','Tant mieux, je reste en pyjama 😌',6]]}]]},
- 'max.riviera':{c:4,n:'Maxime Riva',col:'#e0a52a',av:'nice2',cv:'nice',bio:'Nice. Soleil toute l’année.',posts:[['12 déc.','[[Nice, meilleure compagnie du monde|maxn]].',{ph:'terrace2',cm:[['sam.nce','C’est qui la compagnie ? 👀',5],['max.riviera','Secret 🤫',2]]}]]},
+ 'max.riviera':{c:4,n:'Maxime Riva',col:'#e0a52a',av:'nice2',cv:'nice',med:[['nice2','Coucher de soleil sur la baie, samedi. Bien accompagné 😏']],bio:'Nice. Soleil toute l’année.',posts:[['12 déc.','[[Nice, meilleure compagnie du monde|maxn]].',{ph:'terrace2',cm:[['sam.nce','C’est qui la compagnie ? 👀',5],['max.riviera','Secret 🤫',2]]}]]},
  'nathan.grd':{c:4,n:'Nathan Girard',col:'#4f63a0',av:'hosp',cv:'hosp',bio:'Infirmier de nuit.',posts:[['12 déc.','Week-end tout seul. Chloé en séminaire.',{ph:'hospp',cm:[['karine.ide','Garde de nuit avec moi alors ! ☕',3]]}]]},
 
  'cpt.richard':{c:5,n:'Capitaine Richard',col:'#1f7a8c',av:'wheel',cv:'wheel',bio:'Capitaine au long cours. Veuf. Cherche l’amour sincère.',ph:'captain',posts:[
@@ -139,7 +143,7 @@ const P={
  'port_capitainerie':{c:5,n:'Capitainerie du port',col:'#23434c',av:'palais2',cv:'palais2',bio:'Compte officiel du port de commerce.',posts:[['10 déc.','Alerte : [[aucune taxe portuaire ne se paie par virement à un particulier|port]]. Signalez ce type de demande.',{ph:'portp',cm:[['jp.marin','Merci de le rappeler, ma voisine a failli se faire avoir.',12]]}]]},
  'odette.lmr':{c:5,n:'Odette Lemaire',col:'#c9604f',av:'knit',cv:'knit',bio:'Retraitée. Tricot et mots croisés.',posts:[['17 déc.','Mon Richard arrive pour Noël, je suis aux anges. Je lui tricote une écharpe.',{ph:'knitp',cm:[['paul.lmr','Maman, appelle-moi avant de faire quoi que ce soit, s’il te plaît.',2]]}]]},
 
- 'lea.ptt':{c:6,n:'Léa Petit',col:'#a8473a',av:'sketch',cv:'sketch',bio:'Illustratrice.',posts:[
+ 'lea.ptt':{c:6,n:'Léa Petit',col:'#a8473a',av:'sketch',cv:'sketch',med:[['sketch','Carnet du jour. Bientôt rempli de mer, j’espère.']],bio:'Illustratrice.',posts:[
   ['18 déc.','Le bout du monde.',{ph:'light',cm:[['clara.ptt','Tu es où ??? Réponds-moi !',2]]}],
   ['17 déc.','[[Besoin de couper quelques jours. Téléphone éteint, carnet allumé|lea1]].'],
   ['2 déc.','Je rêve d’aller dessiner à [[Chamonix, quand j’aurai le budget|cham]].',{ph:'champ',cm:[['zoe.ill','Un jour ! On ira ensemble 🏔️',3]]}]],arch:[['5 déc.','[[Candidature acceptée à la résidence @atelier_ecume !|ecume]] Dix jours sans réseau.']]},
@@ -178,6 +182,8 @@ Inès`},
 Mon mari Julien (@julien.rch) rentre tard tous les jeudis. Il dit qu’il va à la salle de sport, mais son sac n’a pas bougé du placard depuis un mois.
 
 Sur notre tablette familiale, j’ai trouvé cette photo qu’il a prise jeudi dernier. Je ne sais pas où c’est.
+
+Cette tablette est à toute la famille, on l’utilise tous les quatre. Je vous y ai donné accès à distance : vous la trouverez dans l’app « Tablette » de votre ordinateur. Photos, notes, agenda, messages de la famille… fouillez tout ce qui peut aider.
 
 Est-ce qu’il me trompe ? Je préfère savoir.
 
@@ -375,7 +381,7 @@ async function goPC(){
   await R().toDesk();R().setScreen(S.notify?'mail':'on');await wait(350);
   await R().zoomScreen();S.scene='pc';S.notify=false;save();showPC(true);busy=false;
 }
-async function leavePC(){
+async function leavePC(){lbS=null;rLb();
   if(busy)return;busy=true;closeAll();$('#pc').classList.remove('on');document.body.classList.remove('pcon');S.scene='apt';save();
   $('#hud').hidden=false;R().pause?.(false);R().setScreen('on');await R().unzoom();
   await R().toCouch();R().setScreen('off');busy=false;aptIdle();
@@ -407,14 +413,17 @@ const IC={
  flux:'<circle cx="12" cy="12" r="8.5" fill="#fff"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17" stroke="#5b3fd1" stroke-width="1.6" fill="none"/>',
  carnet:'<rect x="5" y="3" width="14" height="18" rx="2" fill="#fff"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#c98a12" stroke-width="2"/>',
  shop:'<path d="M5 8h14l-1.5 11h-11z" fill="#fff"/><path d="M9 8V6a3 3 0 016 0v2" stroke="#fff" stroke-width="2" fill="none"/>',
+ tab:'<rect x="5" y="3" width="14" height="18" rx="2.5" fill="#fff"/><rect x="7" y="5.5" width="10" height="12" rx="1" fill="#5ac8fa"/><circle cx="12" cy="19.3" r=".8" fill="#2b2d33"/>',
  bin:'<path d="M7 7h10l-1 13H8z" fill="#e8eef5"/><path d="M5 7h14M10 4h4" stroke="#e8eef5" stroke-width="2"/>'
 };
 const APPS={
  mail:{n:'Mail',w:'Courrier',col:'#0f6cbd',r:rMail},
  flux:{n:'Navigateur',w:'Navigateur',col:'#5b3fd1',r:rFlux},
  carnet:{n:'Carnet',w:'Carnet d’enquête',col:'#e0a52a',r:rCarnet},
- shop:{n:'Boutique',w:'Boutique d’outils',col:'#1f7a8c',r:rShop}
+ shop:{n:'Boutique',w:'Boutique d’outils',col:'#1f7a8c',r:rShop},
+ tab:{n:'Tablette',w:'Tablette des Roche · accès partagé par Sophie',col:'#2b2d33',r:rTab,on:()=>S.arrived>=1}
 };
+const appOn=k=>!APPS[k].on||APPS[k].on();
 const g=(k,c)=>`<span class="g" style="--c:${c||APPS[k]?.col||'#5d6a70'}"><svg viewBox="0 0 24 24">${IC[k]}</svg></span>`;
 const SV={
  min:'<svg viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor"/></svg>',
@@ -449,9 +458,9 @@ const small=()=>innerWidth<=900||innerHeight<=600;
 const topWin=()=>{let b=null;for(const k in open)if(!open[k].hidden&&(!b||+open[k].style.zIndex>+open[b].style.zIndex))b=k;return b};
 function icons(){
   const un=S.inbox.filter(i=>!S.read.includes(i)).length,act=topWin();
-  $('#icons').innerHTML=Object.entries(APPS).map(([k,a])=>`<button class="tbi${open[k]?' run':''}${act===k?' act':''}" data-app="${k}" data-bar="1" title="${a.n}" aria-label="${a.n}">${g(k)}<em>${a.n}</em>${k==='mail'&&un?`<span class="badge">${un}</span>`:''}</button>`).join('');
+  $('#icons').innerHTML=Object.entries(APPS).filter(([k])=>appOn(k)).map(([k,a])=>`<button class="tbi${open[k]?' run':''}${act===k?' act':''}" data-app="${k}" data-bar="1" title="${a.n}" aria-label="${a.n}">${g(k)}<em>${a.n}</em>${k==='mail'&&un?`<span class="badge">${un}</span>`:''}</button>`).join('');
   $('#tabs').textContent=act?APPS[act].w:'Bureau';
-  $('#dicons').innerHTML=[['bin','Corbeille','#3a5068']].concat(Object.entries(APPS).map(([k,a])=>[k,a.n,a.col])).map(([k,n,c])=>`<button class="dic" ${k==='bin'?'data-bin="1"':`data-app="${k}"`}>${g(k,c)}<em>${n}</em></button>`).join('');
+  $('#dicons').innerHTML=[['bin','Corbeille','#3a5068']].concat(Object.entries(APPS).filter(([k])=>appOn(k)).map(([k,a])=>[k,a.n,a.col])).map(([k,n,c])=>`<button class="dic" ${k==='bin'?'data-bin="1"':`data-app="${k}"`}>${g(k,c)}<em>${n}</em></button>`).join('');
   for(const k in open)open[k].classList.toggle('inact',k!==act);
 }
 function openApp(k,fromBar){
@@ -471,7 +480,7 @@ function openApp(k,fromBar){
 function focusW(w){w.style.zIndex=++zTop;icons()}
 function closeAll(){for(const k in open){open[k].remove();delete open[k]}$('#notif').innerHTML=''}
 function refresh(k){const w=open[k];if(!w)return;const b=w.querySelector('.wb2'),st=[...b.querySelectorAll('.sc')].map(e=>e.scrollTop);APPS[k].r(b);if(!w.dataset.top)b.querySelectorAll('.sc').forEach((e,i)=>e.scrollTop=st[i]||0);delete w.dataset.top}
-function refreshAll(){for(const k in open)refresh(k);icons();hud()}
+function refreshAll(){for(const k in open)refresh(k);rLb();icons();hud()}
 function toTop(k){if(open[k])open[k].dataset.top=1}
 function drag(w){
   const h=w.querySelector('header');
@@ -585,7 +594,7 @@ Pouvez-vous revérifier ? (Réputation −1)`}}
 }
 
 /* ---- Navigateur + Flux ---- */
-let fq='',fp=null,fBack=[],fFwd=[],fLoad=false;const fFol=new Set();
+let fq='',fp=null,fBack=[],fFwd=[],fLoad=false,fTab='pub',lbS=null;const fFol=new Set();
 const avail=()=>Object.keys(P).filter(h=>P[h].c<=Math.max(S.arrived,0));
 function av(h,big){const p=P[h];if(!p)return `<span class="av${big?' xl':''}" style="background:${hcol(h)}">${esc(h.replace(/[^a-z]/gi,'').slice(0,1).toUpperCase())}</span>`;
   return p.av?`<span class="av ph${big?' xl':''}"><img src="photos/${p.av}.jpg" alt="" loading="lazy"></span>`:`<span class="av${big?' xl':''}" style="background:${p.col}">${esc(ini(p.n))}</span>`}
@@ -597,7 +606,19 @@ function cmts(cm){
 }
 const num=h=>[...h].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);
 const kfmt=n=>n>=1000?(n/1000).toFixed(1).replace('.',',')+' k':String(n);
-function fNav(to){fBack.push(fp);fFwd=[];fp=to;fLoad=true;toTop('flux')}
+function fNav(to){fBack.push(fp);fFwd=[];fp=to;fTab='pub';fLoad=true;toTop('flux')}
+function media(h){const p=P[h],out=[],seen=new Set(),add=(img,cap,ph)=>{if(img&&!seen.has(img+(ph||''))){seen.add(img+(ph||''));out.push({img,cap,ph})}};
+  if(p.ph)add(PH[p.ph].img,PH[p.ph].cap,p.ph);
+  p.posts.forEach(([d,t,o])=>{if(o?.ph)add(PH[o.ph].img,PH[o.ph].cap,o.ph)});
+  (p.med||[]).forEach(([img,cap])=>{seen.delete(img);add(img,cap+' — publiée par @'+h)});
+  if(p.av&&!out.some(m=>m.img===p.av))add(p.av,'Photo de profil de @'+h);
+  if(p.cv&&!out.some(m=>m.img===p.cv))add(p.cv,'Photo de couverture de @'+h);
+  return out}
+function rLb(){let e=$('#lb');if(!lbS){e?.remove();return}
+  const [h,i]=lbS,m=media(h)[i];if(!m){lbS=null;e?.remove();return}
+  if(!e){e=document.createElement('div');e.id='lb';$('#desk').appendChild(e)}
+  const n=media(h).length;
+  e.innerHTML=`<div class="lbx sc"><div class="lbt"><span>${av(h)}<b>@${esc(h)}</b></span><span class="hint">${+i+1} / ${n}</span><button data-lbn="-1" aria-label="Précédente" ${i>0?'':'disabled'}>‹</button><button data-lbn="1" aria-label="Suivante" ${i<n-1?'':'disabled'}>›</button><button data-lbx="1" aria-label="Fermer">✕</button></div>${m.ph?photo(m.ph):`<div class="ph"><div class="img"><img src="photos/${m.img}.jpg" alt=""></div><div class="cap">${rich(m.cap)}</div></div>`}</div>`}
 function rFlux(b){
   const q=fq.trim().toLowerCase().replace(/^@/,'');
   const url=fp==='__credits'?'<span>flux.social<em>/a-propos/credits-photos</em></span>':fp&&P[fp]?`<span>flux.social<em>/@${esc(fp)}</em></span>`:q?`<span>flux.social<em>/recherche?q=${esc(encodeURIComponent(q))}</em></span>`:'<span>flux.social</span>';
@@ -613,10 +634,16 @@ function rFlux(b){
     h+=`<div class="fcard"><div class="cover${p.cv?' img':''}" style="--c:${p.col}">${p.cv?`<img src="photos/${p.cv}.jpg" alt="">`:''}</div><div class="prf"><div class="top">${av(fp,1)}<button class="fol${fol?' on':''}" data-fol="${fp}">${fol?'Abonné':'Suivre'}</button></div>
      <h2>${esc(p.n)}</h2><div class="hd">@${esc(fp)}</div><div class="bio">${rich(p.bio)}</div>
      <div class="stats"><span><b>${p.posts.length}</b> publications</span><span><b>${kfmt((nh%900)+40+(fol?1:0))}</b> abonnés</span><span><b>${(nh%300)+20}</b> abonnements</span></div></div>
-     <div class="ftabs"><span class="on">Publications</span><span>Réponses</span><span>Médias</span></div></div>`;
+     <div class="ftabs">${[['pub','Publications'],['rep','Réponses'],['med','Médias']].map(([k,l])=>`<button data-ft="${k}" class="${fTab===k?'on':''}">${l}</button>`).join('')}</div></div>`;
+    if(fTab==='med'){const md=media(fp);
+      h+=`<div class="fcard pad"><div class="medg">${md.map((m,i)=>`<button class="mth" data-lb="${fp}|${i}" aria-label="Voir la photo"><img src="photos/${m.img}.jpg" alt="" loading="lazy"></button>`).join('')}</div>${md.length?'':'<p class="hint">Aucun média.</p>'}</div>`;
+    }else if(fTab==='rep'){const rp=[];for(const [hh,q] of Object.entries(P))if(avail().includes(hh))q.posts.forEach(([d,t,o])=>o?.cm?.forEach(([w,ct])=>{if(w===fp&&hh!==fp)rp.push([hh,d,t,ct])}));
+      h+=rp.length?rp.map(([hh,d,t,ct])=>`<article class="fcard post"><div class="rto">En réponse à <span class="men" role="link" tabindex="0" data-h="${hh}">@${hh}</span> · ${esc(d)}</div><div class="qt">${av(hh)}<div><b>${esc(P[hh].n)}</b><div>${rich(t)}</div></div></div><div class="ph-h">${av(fp)}<div><b>${esc(p.n)}</b><br><small>@${esc(fp)}</small></div></div><div class="pt">${rich(ct)}</div></article>`).join(''):`<div class="fcard pad"><p class="hint" style="margin:0">@${esc(fp)} n’a répondu à aucune publication publique.</p></div>`;
+    }else{
     if(p.ph)h+=`<div class="fcard pad">${photo(p.ph)}</div>`;
     h+=p.posts.map(([d,t,o],i)=>`<article class="fcard post"><div class="ph-h">${av(fp)}<div><b>${esc(p.n)}</b><br><small>@${esc(fp)} · ${esc(d)}</small></div><span class="dots">···</span></div><div class="pt">${rich(t)}</div>${o?.ph?photo(o.ph):''}<div class="acts"><span>${SV.cmt}${o?.cm?.length||0}</span><span>${SV.rep}${(nh+i*7)%12}</span><span>${SV.heart}${(nh+i*37)%140+3}</span><span>${SV.share}</span></div>${cmts(o?.cm)}</article>`).join('');
-    if(p.arch){
+    }
+    if(fTab==='pub'&&p.arch){
       if(!S.tools.includes('arch'))h+=`<button class="tbtn lock farch" data-shop="1">Publications supprimées ? Outil requis : Archives (Boutique)</button>`;
       else if(!S.rev.includes(fp+':arch'))h+=`<button class="pbtn farch" data-arch="${fp}">Archives : chercher les publications supprimées</button>`;
       else h+=p.arch.map(([d,t])=>`<article class="fcard post del"><div class="d">${esc(d)} · supprimée, retrouvée dans les archives publiques</div><div class="pt">${rich(t)}</div></article>`).join('');
@@ -631,6 +658,49 @@ function rFlux(b){
   const i=b.querySelector('#fq');i.oninput=()=>{fq=i.value;if(fp){fBack.push(fp);fFwd=[]}fp=null;const pos=i.selectionStart;rFlux(b);const j=b.querySelector('#fq');j.focus();j.setSelectionRange(pos,pos)};
 }
 function profile(h){if(fp!==h)fNav(h);fq='';if(!S.seen.includes(h))S.seen.unshift(h);save();openApp('flux')}
+
+
+/* ---- Tablette familiale (appareil confié par la cliente) ---- */
+const TB={
+ photos:[
+  {img:'cook',t:'Jeudi 10 déc.',inf:'Jeudi 10 décembre · 20:14\n[[12 rue des Halles · Atelier Saveurs|meta1]]\nPrise avec : iPhone de Julien (photos partagées)'},
+  {img:'risotto',t:'Jeudi 3 déc.',inf:'Jeudi 3 décembre · 21:40\n[[12 rue des Halles, Paris — un jeudi soir|meta2]]\nPrise avec : iPhone de Julien (photos partagées)'},
+  {img:'toys',t:'28 nov.',inf:'Samedi 28 novembre · 10:02\nMarché de Noël, place de la Mairie\nPrise avec : iPhone de Sophie'},
+  {img:'board',t:'24 nov.',inf:'Mardi 24 novembre · 16:31\nCollège Jean-Moulin\nPrise avec : iPhone de Sophie'},
+  {img:'gym',t:'2 oct.',inf:'Vendredi 2 octobre · 18:55\nSalle Pulse\nPrise avec : iPhone de Julien'}],
+ notes:[
+  {t:'Idées 10 ans ❤️',d:'Modifiée jeudi 10 déc. par Julien',b:'[[Dîner fait maison !!! (risotto ? le fondant ?) — NE RIEN DIRE À SOPHIE|note10]]\n- Demander à maman de garder les enfants le 19\n- Bougies + nappe blanche\n- Mettre la playlist de notre mariage\n- Réserver les cours du jeudi jusqu’au 17 (le chef dit que je progresse 😅)'},
+  {t:'Courses',d:'Modifiée lundi par Sophie',b:'- Lait, pain, œufs\n- Céréales des enfants (PAS celles au chocolat)\n- Lessive\n- Piles télécommande'},
+  {t:'Codes Wi-Fi & école',d:'Modifiée le 2 sept. par Sophie',b:'Réunion parents : mercredi 16 déc. 18 h\nCantine : payer avant le 20'}],
+ msgs:[
+  {n:'Famille Roche 🏠',m:[['Mamie Jo','Julien mon chéri, c’est d’accord pour garder les petits le 19 au soir 😘','Mer. 9 déc.'],['Julien','[[Merci maman ! Chut 🤫|mamie]]'],['Sophie','Garder les petits le 19 ? Pourquoi ?'],['Julien','Pour rien 😇'],['Mamie Jo','😶']]},
+  {n:'Julien ❤️',m:[['Sophie','Tu rentres à quelle heure ?','Jeu. 10 déc.'],['Julien','Après le sport, vers 22 h'],['Sophie','Ton sac de sport est dans le placard.'],['Julien','J’en ai un autre au boulot 😉'],['Sophie','Ok.']]},
+  {n:'Léo (fils)',m:[['Léo','Maman tu peux m’acheter des cartes Pokémon','Ven. 11 déc.'],['Sophie','On verra 😊']]}],
+ cal:[['Jeu. 3 déc.','19:30 – 21:30','[[A. S. (Julien)|agenda]]'],['Jeu. 10 déc.','19:30 – 21:30','A. S. (Julien)'],['Mer. 16 déc.','18:00','Réunion parents (Sophie)'],['Jeu. 17 déc.','19:30 – 21:30','A. S. (Julien)'],['Sam. 19 déc.','Toute la journée','❤️ 10 ans !'],['Jeu. 24 déc.','','Réveillon chez Mamie Jo']]
+};
+let tbA=null,tbI=null,tbInf=false;
+function rTab(b){
+  const IA={photos:['Photos','#fff','<circle cx="12" cy="7" r="3.2" fill="#ff9500"/><circle cx="17" cy="12" r="3.2" fill="#34c759" opacity=".9"/><circle cx="12" cy="17" r="3.2" fill="#007aff" opacity=".9"/><circle cx="7" cy="12" r="3.2" fill="#ff2d55" opacity=".9"/>'],notes:['Notes','#ffd60a','<rect x="5" y="4" width="14" height="16" rx="2" fill="#fff"/><path d="M8 9h8M8 12.5h8M8 16h5" stroke="#c9a200" stroke-width="1.6"/>'],msgs:['Messages','#34c759','<path d="M12 5c4.4 0 8 2.9 8 6.5S16.4 18 12 18c-.9 0-1.7-.1-2.5-.3L5.5 19l1.2-3C5 14.8 4 13.2 4 11.5 4 7.9 7.6 5 12 5z" fill="#fff"/>'],cal:['Calendrier','#fff','<text x="12" y="8.5" font-size="4.5" text-anchor="middle" fill="#ff3b30" font-family="system-ui" font-weight="700">JEU</text><text x="12" y="18.5" font-size="10" text-anchor="middle" fill="#111" font-family="system-ui">10</text>']};
+  let h=`<div class="tbw"><div class="tbd"><div class="tbs"><span>21:15</span><span>Tablette des Roche</span><span>Wi-Fi 82 %</span></div><div class="tbc sc">`;
+  if(!tbA){
+    h+=`<div class="tbhome"><div class="tbwall"></div><div class="tbinfo">Accès à distance accordé par Sophie Roche, propriétaire de l’appareil. Cette tablette est partagée par toute la famille.</div><div class="tbgrid">${Object.entries(IA).map(([k,[n,c,ic]])=>`<button class="tbapp" data-tba="${k}"><span style="background:${c}"><svg viewBox="0 0 24 24">${ic}</svg></span><em>${n}</em></button>`).join('')}</div></div>`;
+  }else{
+    h+=`<div class="tbbar"><button data-tba="">‹ Accueil</button><b>${IA[tbA][0]}</b>${tbI!=null?`<button data-tbi="">Retour</button>`:'<span></span>'}</div>`;
+    if(tbA==='photos'){
+      if(tbI==null)h+=`<div class="tbsub">Récents · ${TB.photos.length} photos</div><div class="tbph">${TB.photos.map((p,i)=>`<button data-tbi="${i}"><img src="photos/${p.img}.jpg" alt="" loading="lazy"><small>${p.t}</small></button>`).join('')}</div>`;
+      else{const p=TB.photos[tbI];h+=`<div class="tbview"><img src="photos/${p.img}.jpg" alt=""><button class="tbib" data-tbinf="1">ⓘ ${tbInf?'Masquer les infos':'Infos'}</button>${tbInf?`<div class="tbinfo2">${rich(p.inf).replace(/\n/g,'<br>')}</div>`:''}</div>`}
+    }else if(tbA==='notes'){
+      if(tbI==null)h+=`<div class="tblist">${TB.notes.map((n,i)=>`<button data-tbi="${i}"><b>${n.t}</b><small>${n.d}</small></button>`).join('')}</div>`;
+      else{const n=TB.notes[tbI];h+=`<div class="tbnote"><h3>${n.t}</h3><small>${n.d}</small><div>${rich(n.b).replace(/\n/g,'<br>')}</div></div>`}
+    }else if(tbA==='msgs'){
+      if(tbI==null)h+=`<div class="tblist">${TB.msgs.map((c,i)=>`<button data-tbi="${i}"><b>${c.n}</b><small>${esc(plain(c.m[c.m.length-1][1]))}</small></button>`).join('')}<p class="tbnote2">Seules les conversations de Sophie (et le groupe familial dont elle fait partie) sont visibles ici.</p></div>`;
+      else{const c=TB.msgs[tbI];h+=`<div class="tbchat">${c.m.map(([w,t,d])=>`${d?`<div class="tbday">${d}</div>`:''}<div class="bb${w==='Sophie'?' me':''}">${w==='Sophie'?'':`<small>${w}</small>`}${rich(t)}</div>`).join('')}</div>`}
+    }else if(tbA==='cal'){
+      h+=`<div class="tbsub">Décembre · agenda familial partagé</div><div class="tbcal">${TB.cal.map(([d,hr,t])=>`<div><b>${d}</b><span>${hr}</span><em>${rich(t)}</em></div>`).join('')}</div>`;
+    }
+  }
+  b.innerHTML=h+'</div></div></div>';
+}
 
 /* ---- Carnet ---- */
 let nbSel=null;
@@ -650,10 +720,10 @@ function rCarnet(b){
 const TIC={meta:'<path d="M4 6h16v12H4z" fill="#fff"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#1f7a8c" stroke-width="2"/><path d="M7 4h4" stroke="#fff" stroke-width="2"/>',loupe:'<circle cx="10" cy="10" r="6" fill="#fff"/><circle cx="10" cy="10" r="3.6" fill="#e0a52a"/><path d="M14.5 14.5L20 20" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',arch:'<rect x="4" y="4" width="16" height="5" rx="1" fill="#fff"/><path d="M5 9h14v11H5z" fill="#fff" opacity=".85"/><path d="M10 13h4" stroke="#7a5ac9" stroke-width="2"/>'};
 function rShop(b){
   const L=lvl(),pct=S.xp%100;
-  b.innerHTML=`<div class="shop sc" style="height:100%"><h2>Boutique d’outils</h2><p class="hint" style="margin:0">Des outils légaux pour analyser ce qui est public. Solde : <b style="color:#1b1b1f">${euro(S.money)}</b></p>
+  b.innerHTML=`<div class="shop sc" style="height:100%"><h2>Boutique d’outils</h2><p class="hint" style="margin:0">Des outils légaux pour analyser ce qui est public. Solde : <b style="color:#1b1b1f">${euro(S.money)}</b></p><p class="hint" style="margin:4px 0 0">Trompé d’outil ? Tu peux revendre un outil installé, remboursé intégralement.</p>
   <div class="lv"><b>Niveau ${L}</b><i><b style="width:${pct}%"></b></i><span class="hint">${S.xp} XP · +100 par affaire</span></div>
   <div class="tools">${Object.entries(TOOLS).map(([k,t])=>{const own=S.tools.includes(k),lock=L<t.lvl,poor=S.money<t.price;
-    return `<div class="tool"><div class="tt"><span class="g" style="--c:${t.col}"><svg viewBox="0 0 24 24">${TIC[k]}</svg></span><h3>${t.n}<small>Pistes Labs · niveau ${t.lvl}</small></h3></div><p>${esc(t.d)}</p><div class="pr"><b>${euro(t.price)}</b>${own?'<span class="tag v" style="margin:0">Installé</span>':`<button class="pbtn" data-buy="${k}" ${lock||poor?'disabled':''}>${lock?'Niveau '+t.lvl+' requis':poor?'Solde insuffisant':'Acheter'}</button>`}</div></div>`}).join('')}
+    return `<div class="tool"><div class="tt"><span class="g" style="--c:${t.col}"><svg viewBox="0 0 24 24">${TIC[k]}</svg></span><h3>${t.n}<small>Pistes Labs · niveau ${t.lvl}</small></h3></div><p>${esc(t.d)}</p><div class="pr"><b>${euro(t.price)}</b>${own?`<span class="tag v" style="margin:0">Installé</span><button class="sbtn" data-sell="${k}">Revendre</button>`:`<button class="pbtn" data-buy="${k}" ${lock||poor?'disabled':''}>${lock?'Niveau '+t.lvl+' requis':poor?'Solde insuffisant':'Acheter'}</button>`}</div></div>`}).join('')}
   <div class="tool"><div class="tt"><span class="g" style="--c:#5d6a70"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z" fill="#fff"/></svg></span><h3>Accès plus poussés<small>Bientôt</small></h3></div><p>D’autres outils arrivent avec la réputation. Mais jamais de logiciel espion : ce n’est pas notre métier.</p></div></div></div>`;
 }
 
@@ -663,6 +733,14 @@ document.addEventListener('click',e=>{
   if((x=t.closest('.clue')))return addClue(x.dataset.k);
   if((x=t.closest('.men')))return profile(x.dataset.h);
   if((x=t.closest('.pl')))return profile(x.dataset.h);
+  if((x=t.closest('[data-tba]'))){tbA=x.dataset.tba||null;tbI=null;tbInf=false;toTop('tab');return refresh('tab')}
+  if((x=t.closest('[data-tbi]'))){tbI=x.dataset.tbi===''?null:+x.dataset.tbi;tbInf=false;toTop('tab');return refresh('tab')}
+  if((x=t.closest('[data-tbinf]'))){tbInf=!tbInf;return refresh('tab')}
+  if((x=t.closest('[data-sell]'))){const k=x.dataset.sell,tl=TOOLS[k];S.tools=S.tools.filter(z=>z!==k);S.money+=tl.price;save();toast(tl.n+' revendu : +'+euro(tl.price));return refreshAll()}
+  if((x=t.closest('[data-ft]'))){fTab=x.dataset.ft;return refresh('flux')}
+  if((x=t.closest('[data-lb]'))){lbS=x.dataset.lb.split('|');lbS[1]=+lbS[1];return rLb()}
+  if((x=t.closest('[data-lbn]'))){lbS[1]+=+x.dataset.lbn;return rLb()}
+  if((x=t.closest('[data-lbx]'))||t.id==='lb'){lbS=null;return rLb()}
   if((x=t.closest('[data-cred]'))){fq='';if(fp!=='__credits')fNav('__credits');openApp('flux');return refresh('flux')}
   if((x=t.closest('[data-home]'))){if(fp||fq){fNav(null);fq=''}return refresh('flux')}
   if((x=t.closest('[data-nav]'))){const a=x.dataset.nav;if(a==='back'&&fBack.length){fFwd.push(fp);fp=fBack.pop()}else if(a==='fwd'&&fFwd.length){fBack.push(fp);fp=fFwd.pop()}if(a!=='rel')fq='';fLoad=true;toTop('flux');return refresh('flux')}
