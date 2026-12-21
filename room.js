@@ -10,10 +10,10 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const canvas = document.getElementById('gl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 const LOW = matchMedia('(pointer: coarse)').matches || Math.min(window.screen.width, window.screen.height) < 700;
-let PR = Math.min(devicePixelRatio, LOW ? 1.25 : 1.75); renderer.setPixelRatio(PR);
-renderer.shadowMap.enabled = true;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !LOW, powerPreference: 'high-performance' });
+let PR = Math.min(devicePixelRatio, LOW ? 1 : 1.75); renderer.setPixelRatio(PR);
+renderer.shadowMap.enabled = !LOW;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
@@ -266,7 +266,7 @@ add(mon2, box(.26, .44, .03, M.black, .008), 0, 0, 0);
 const c2 = cv(256, 440, (g, w, h) => { g.fillStyle = '#0c1116'; g.fillRect(0, 0, w, h); for (let y = 16; y < h; y += 14) { let x = 12 + (rnd() * 3 | 0) * 14; const n = 1 + rnd() * 4 | 0; for (let k = 0; k < n; k++) { const l = 14 + rnd() * 60; g.fillStyle = ['#5fc4d6', '#ff8b77', '#d7d0c4', '#b58cff', '#88c070'][rnd() * 5 | 0]; g.fillRect(x, y, l, 6); x += l + 8; if (x > w - 20) break; } } });
 const scr2 = add(mon2, new THREE.Mesh(new THREE.PlaneGeometry(.24, .41), new THREE.MeshBasicMaterial({ map: tex(c2), toneMapped: false, color: '#888' })), 0, 0, .016, false);
 add(mon2, box(.04, .26, .03, M.metal), 0, -.27, -.04); add(mon2, box(.16, .012, .14, M.metal), 0, -.39, -.02);
-const scrLight = new THREE.RectAreaLight('#a8d4ff', 0, .69, .39); scrLight.position.set(2.25, 1.08, BZ + .2); scrLight.lookAt(2.25, 1.0, 2); scene.add(scrLight);
+const scrLight = LOW ? new THREE.PointLight('#a8d4ff', 0, 3, 2) : new THREE.RectAreaLight('#a8d4ff', 0, .69, .39); scrLight.position.set(2.25, 1.08, BZ + .2); scrLight.lookAt(2.25, 1.0, 2); scene.add(scrLight);
 tag(mon, 'monitor'); tag(mon2, 'Mon deuxième écran. Pour les notes, les scripts, et la musique.');
 // tour PC vitrée
 const tower = new THREE.Group(); desk.add(tower); tower.position.set(.72, .775, -.08);
@@ -600,7 +600,7 @@ function buildToon(c) {
   body.scale.setScalar(fem ? .965 : 1);
   body.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   head.traverse(o => { if (o.isMesh) o.castShadow = false; }); neck.traverse(o => { if (o.isMesh) o.castShadow = false; });
-  mergeTree(body, new Set([P.lid1, P['lid-1']]));
+  lite(body); mergeTree(body, new Set([P.lid1, P['lid-1']]));
 }
 /* ---------- Personnage low-poly ---------- */
 function buildLow(c) {
@@ -778,6 +778,17 @@ const grain = new ShaderPass({
 });
 composer.addPass(grain);
 
+/* ---------- Mode léger (téléphones) ---------- */
+function lite(root) {
+  if (!LOW) return;
+  root.traverse(o => {
+    if (!o.isMesh || !o.material || !o.material.isMeshPhysicalMaterial) return;
+    const m = o.material, n = new THREE.MeshStandardMaterial({ color: m.color, map: m.map, roughness: m.roughness, metalness: m.metalness, bumpMap: m.bumpMap, bumpScale: m.bumpScale, emissive: m.emissive, emissiveIntensity: m.emissiveIntensity, emissiveMap: m.emissiveMap, side: m.side, transparent: m.transparent, opacity: m.opacity, depthWrite: m.depthWrite });
+    o.material = n;
+  });
+}
+if (LOW) { [towerL, ledL, phoneL].forEach(l => l.parent && l.parent.remove(l)); lite(scene); }
+
 /* ---------- Fusion du décor ---------- */
 { const keep = new Set([metaLed, ...archLeds, phoneScr]); mergeTree(scene, keep); }
 
@@ -842,6 +853,7 @@ const Room = {
   },
   placeDesk() { chair.position.set(CHAIR_DESK.x, 0, CHAIR_DESK.z); chair.rotation.y = Math.PI; body.position.set(CHAIR_DESK.x, 0, CHAIR_DESK.z - .02); body.rotation.y = Math.PI; target = POSES.desk; Object.assign(cur, JSON.parse(JSON.stringify(POSES.desk))); camMode = 'screen'; phone.visible = false; },
   setScreen(s) { scrState = s; },
+  pause(on) { paused = !!on; if (!on) { last = performance.now(); } },
   setNotify(on) { notifyOn = on; },
   setTime(h, m) { drawClock(h, m); },
   setEquip(list) { eqMeta.visible = list.includes('meta'); eqLoupe.visible = list.includes('loupe'); eqArch.visible = list.includes('arch'); },
@@ -867,10 +879,11 @@ let lastMove = 0; canvas.addEventListener('pointermove', e => { const n = perfor
 /* ---------- Boucle ---------- */
 const bubble = document.getElementById('bubble');
 const bubbleAt = new THREE.Vector3(2.25, 1.42, BZ + .2), tmp = new THREE.Vector3(), headW = new THREE.Vector3();
-const perf = { n: -40, acc: 0, lvl: 0 };
+const perf = { n: -40, acc: 0, lvl: 0 }; let paused = false;
 const clockT0 = performance.now(); let last = performance.now(), scrTick = 0;
 const COLS = ['#ff6b57', '#5fc4d6', '#b58cff'].map(c => new THREE.Color(c));
 function frame(now) {
+  if (paused) { last = now; requestAnimationFrame(frame); return; }
   const dt = Math.min(.1, (now - last) / 1000); last = now;
   if (perf.n < 1e9) { perf.n++; if (perf.n > 0) perf.acc += dt; if (perf.acc > 3) { const fps = perf.n / perf.acc; perf.n = 0; perf.acc = 0; if (fps < 28 && perf.lvl < 3) { perf.lvl++; if (perf.lvl === 1) { lampL.castShadow = false; PR = Math.min(PR, 1); renderer.setPixelRatio(PR); composer.setPixelRatio(PR); resize(); } else if (perf.lvl === 2) { bloom.enabled = false; } else { renderer.shadowMap.enabled = false; scene.traverse(o => { if (o.material) o.material.needsUpdate = true; }); } } else if (fps >= 28) perf.n = 1e9; } } const t = (now - clockT0) / 1000;
   for (let i = tweens.length - 1; i >= 0; i--) { const w = tweens[i]; w.t += dt; const k = Math.min(1, w.t / w.dur); w.fn(k); if (k >= 1) { tweens.splice(i, 1); w.r(); } }
@@ -887,8 +900,8 @@ function frame(now) {
   metaLed.visible = Math.sin(t * 5) > 0; archLeds.forEach((l, i) => l.visible = Math.sin(t * (3 + i) + i) > -.2);
   lampL.intensity = 9 + Math.sin(t * 13) * .05;
   // écran
-  scrTick += dt; if (scrTick > .08) { scrTick = 0; drawScreen(t); }
-  scrLight.intensity += ((scrState === 'off' ? 0 : 4) - scrLight.intensity) * Math.min(1, dt * 3);
+  scrTick += dt; if (scrTick > (LOW ? .25 : .08)) { scrTick = 0; drawScreen(t); }
+  scrLight.intensity += ((scrState === 'off' ? 0 : LOW ? 1.6 : 4) - scrLight.intensity) * Math.min(1, dt * 3);
   // caméra
   body.getWorldPosition(headW); headW.y += 1.35;
   charKey.position.set(camera.position.x * .6 + headW.x * .4, 2.6, camera.position.z * .5 + headW.z * .5); charKey.target.position.copy(headW); charKey.intensity = camMode === 'screen' ? 0 : camMode === 'creator' ? 4 : 5;
@@ -909,7 +922,8 @@ function frame(now) {
   // bulle HTML
   if (notifyOn && camMode === 'idle') { tmp.copy(bubbleAt).project(camera); bubble.style.transform = `translate(${(tmp.x * .5 + .5) * innerWidth}px,${(-tmp.y * .5 + .5) * innerHeight}px) translate(-50%,-100%)`; bubble.hidden = false; } else bubble.hidden = true;
   grain.uniforms.t.value = t % 100;
-  composer.render(dt);
+  if (LOW) { renderer.render(scene, camera); canvas.style.opacity = String(1 - grain.uniforms.fade.value); }
+  else composer.render(dt);
   requestAnimationFrame(frame);
 }
 drawScreen(0);
