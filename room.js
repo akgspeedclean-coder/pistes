@@ -7,10 +7,12 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const canvas = document.getElementById('gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+const LOW = matchMedia('(pointer: coarse)').matches || Math.min(window.screen.width, window.screen.height) < 700;
+let PR = Math.min(devicePixelRatio, LOW ? 1.25 : 1.75); renderer.setPixelRatio(PR);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -179,8 +181,8 @@ scene.add(new THREE.HemisphereLight('#3a4f80', '#2a1a14', .55));
 const charKey = new THREE.SpotLight('#ffd2b0', 6, 6, .5, .8, 1.5); scene.add(charKey, charKey.target);
 const crLight = new THREE.PointLight('#ffe6d2', 0, 4, 2); scene.add(crLight);
 const moonL = new THREE.DirectionalLight('#7f9cff', 1.1); moonL.position.set(WX + 1.2, 5, -9); moonL.target.position.set(WX - .6, 0, 1); scene.add(moonL, moonL.target);
-moonL.castShadow = true; moonL.shadow.mapSize.set(1024, 1024); Object.assign(moonL.shadow.camera, { left: -4, right: 4, top: 4, bottom: -2, near: 1, far: 20 }); moonL.shadow.bias = -.0005; moonL.shadow.normalBias = .03;
-const lampL = new THREE.PointLight('#ffad66', 9, 7, 1.6); lampL.position.set(-3.05, 1.55, -1.95); lampL.castShadow = true; lampL.shadow.mapSize.set(1024, 1024); lampL.shadow.bias = -.002; lampL.shadow.radius = 4; scene.add(lampL);
+moonL.castShadow = true; moonL.shadow.mapSize.set(LOW ? 512 : 1024, LOW ? 512 : 1024); Object.assign(moonL.shadow.camera, { left: -4, right: 4, top: 4, bottom: -2, near: 1, far: 20 }); moonL.shadow.bias = -.0005; moonL.shadow.normalBias = .03;
+const lampL = new THREE.PointLight('#ffad66', 9, 7, 1.6); lampL.position.set(-3.05, 1.55, -1.95); lampL.castShadow = !LOW; lampL.shadow.mapSize.set(1024, 1024); lampL.shadow.bias = -.002; lampL.shadow.radius = 4; scene.add(lampL);
 const fill = new THREE.PointLight('#8a94c8', 4.5, 11, 2); fill.position.set(.4, 2.3, 2.6); scene.add(fill);
 
 /* ---------- Lampadaire ---------- */
@@ -328,6 +330,15 @@ function sculpt(geo, fem, inflate = 0) {
   for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).normalize(); const [x, y, z] = headPt(v.x, v.y, v.z, fem); p.setXYZ(i, x * (1 + inflate), y * (1 + inflate), z * (1 + inflate)); }
   geo.computeVertexNormals(); return geo;
 }
+// Calotte de cheveux épousant exactement le crâne (pas de trou près des oreilles)
+function hairShell(fem, inflate, ok) {
+  const g = new THREE.SphereGeometry(1, 96, 64), p = g.attributes.position, dirs = [], v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) dirs.push(ok(...v.fromBufferAttribute(p, i).normalize().toArray()));
+  sculpt(g, fem, inflate);
+  const idx = g.index.array, keep = [];
+  for (let i = 0; i < idx.length; i += 3) { const n = dirs[idx[i]] + dirs[idx[i + 1]] + dirs[idx[i + 2]]; if (n >= 2) keep.push(idx[i], idx[i + 1], idx[i + 2]); }
+  g.setIndex(keep); g.computeVertexNormals(); return g;
+}
 const hairOK = (nx, ny, nz) => ny > -.42 + (nz + 1) / 2 * .84 - (nz > .55 ? 0 : 0); // ligne des cheveux
 // Texture du visage (UV sphère : face au centre u=0.25 -> x=256 ; y = theta/pi*512)
 function faceTex(c) {
@@ -402,6 +413,37 @@ function strands(par, m, L, curl, fem, from = .28, to = 1.72, N = 40) {
   return add(par, new THREE.Mesh(g, m), 0, 0, 0);
 }
 
+
+/* ---------- Fusion des pièces (moins d'appels de dessin) ---------- */
+const matKey = m => { const c = x => x && x.isColor ? x.getHexString() : ''; return [m.type, c(m.color), c(m.emissive), m.emissiveIntensity, m.roughness, m.metalness, m.map?.uuid, m.bumpMap?.uuid, m.bumpScale, m.side, m.transparent, m.opacity, m.sheen, c(m.sheenColor), m.clearcoat, m.toneMapped, m.depthWrite].join('/'); };
+function mergeTree(root, keep) {
+  const nodes = []; root.traverse(o => nodes.push(o));
+  for (const node of nodes) {
+    const groups = new Map();
+    for (const m of node.children) {
+      if (!m.isMesh || m.children.length || keep.has(m) || !m.visible || Array.isArray(m.material)) continue;
+      const g = m.geometry, attrs = Object.keys(g.attributes).sort().join(',');
+      if (!g.attributes.normal || !g.attributes.position) continue;
+      const key = matKey(m.material) + '|' + attrs + '|' + (m.userData.say || '') + '|' + m.renderOrder;
+      if (!groups.has(key)) groups.set(key, []); groups.get(key).push(m);
+    }
+    for (const list of groups.values()) {
+      if (list.length < 2) continue;
+      const geos = list.map(m => {
+        m.updateMatrix(); let g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
+        for (const k of Object.keys(g.morphAttributes)) delete g.morphAttributes[k];
+        g.applyMatrix4(m.matrix);
+        if (m.matrix.determinant() < 0) for (const a of Object.values(g.attributes)) { const n = a.itemSize, arr = a.array; for (let i = 0; i < a.count; i += 3) for (let j = 0; j < n; j++) { const t = arr[(i + 1) * n + j]; arr[(i + 1) * n + j] = arr[(i + 2) * n + j]; arr[(i + 2) * n + j] = t; } }
+        g.clearGroups(); return g;
+      });
+      const mg = mergeGeometries(geos, false); if (!mg) continue;
+      const mm = new THREE.Mesh(mg, list[0].material);
+      mm.castShadow = list.some(m => m.castShadow); mm.receiveShadow = list.some(m => m.receiveShadow);
+      mm.userData = Object.assign({}, list[0].userData); mm.renderOrder = list[0].renderOrder;
+      list.forEach(m => { node.remove(m); m.geometry.dispose(); }); node.add(mm);
+    }
+  }
+}
 function buildToon(c) {
   while (body.children.length) body.remove(body.children[0]);
   const fem = !!c.fem;
@@ -494,16 +536,16 @@ function buildToon(c) {
   }
   // cheveux
   const sty = c.hair;
-  if (sty === 'rase') { const m = hairM.clone(); m.roughness = .9; m.map = tex(hairTex(c), [4, 2]); m.transparent = true; m.opacity = .92; const sh = add(hd, new THREE.Mesh(sculpt(new THREE.SphereGeometry(1, 48, 32, 0, Math.PI * 2, 0, Math.PI * .55), fem, .012), m), 0, 0, 0, false); sh.rotation.x = -.42; }
+  if (sty === 'rase') { const m = hairM.clone(); m.roughness = .9; m.map = tex(hairTex(c), [4, 2]); m.transparent = true; m.opacity = .92; add(hd, new THREE.Mesh(hairShell(fem, .012, (x, y, z) => hairOK(x, y, z) || (y > -.1 && z < .15) || (z < -.2 && y > -.6)), m), 0, 0, 0, false); }
   else {
-    const hcap = add(hd, new THREE.Mesh(sculpt(new THREE.SphereGeometry(1, 64, 40, 0, Math.PI * 2, 0, Math.PI * .58), fem, .03), hairM), 0, 0, 0, false); hcap.rotation.x = -.5;
-    const back = add(hd, new THREE.Mesh(sculpt(new THREE.SphereGeometry(1, 48, 32, Math.PI * .1, Math.PI * .8, Math.PI * .3, Math.PI * .5), fem, .028), hairM), 0, 0, 0, false); back.rotation.y = Math.PI;
+    add(hd, new THREE.Mesh(hairShell(fem, .022, (x, y, z) => hairOK(x, y, z) || (y > -.12 && z < .15) || (z < -.2 && y > -.62)), hairM), 0, 0, 0, false);
+    add(hd, new THREE.Mesh(hairShell(fem, .034, (x, y, z) => hairOK(x, y - .06, z)), hairM), 0, 0, 0, false);
     const N = sty === 'court' ? 60 : sty === 'meche' ? 50 : 0;
     for (let i = 0; i < N; i++) {
       const n = rdir(); if (!hairOK(n.x, n.y, n.z) || n.y < .05) { i--; continue; }
       const j = new THREE.Vector3((rnd() - .5) * .5, (rnd() - .5) * .3, (rnd() - .5) * .3);
-      if (sty === 'court') tuft(hd, hairM, n, tang(n, new THREE.Vector3(0, .35, 1).add(j), .55 + rnd() * .3), .05 + rnd() * .025, .024 + rnd() * .008, fem, .97);
-      else tuft(hd, hairM, n, tang(n, new THREE.Vector3(.45, .3, -1).add(j), .32 + (n.z > .4 ? .35 : 0)), .065 + rnd() * .03, .028 + rnd() * .008, fem, .97);
+      if (sty === 'court') tuft(hd, hairM, n, tang(n, new THREE.Vector3(0, .35, 1).add(j), .22 + rnd() * .18), .048 + rnd() * .02, .028 + rnd() * .008, fem, .985);
+      else tuft(hd, hairM, n, tang(n, new THREE.Vector3(.45, .3, -1).add(j), .1 + (n.z > .4 ? .16 : 0)), .06 + rnd() * .025, .032 + rnd() * .008, fem, .985);
     }
     if (sty === 'boucles') { const cm = std({ color: c.hairC, roughness: .75, bumpMap: tex(fabricC, [2, 2], false), bumpScale: 1.2 }); for (let i = 0; i < 520; i++) { const n = rdir(); if (!hairOK(n.x, n.y, n.z) && !(n.y > -.2 && n.z < .3)) continue; const [x, y, z] = headPt(n.x, n.y, n.z, fem); const k = 1.08 + rnd() * .16; add(hd, sph(.011 + rnd() * .009, cm, 8), x * k, y * k + .004, z * k, false); } }
     if (sty !== 'court' && sty !== 'meche' && sty !== 'boucles') { // frange balayée
@@ -558,6 +600,7 @@ function buildToon(c) {
   body.scale.setScalar(fem ? .965 : 1);
   body.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   head.traverse(o => { if (o.isMesh) o.castShadow = false; }); neck.traverse(o => { if (o.isMesh) o.castShadow = false; });
+  mergeTree(body, new Set([P.lid1, P['lid-1']]));
 }
 /* ---------- Personnage low-poly ---------- */
 function buildLow(c) {
@@ -735,6 +778,9 @@ const grain = new ShaderPass({
 });
 composer.addPass(grain);
 
+/* ---------- Fusion du décor ---------- */
+{ const keep = new Set([metaLed, ...archLeds, phoneScr]); mergeTree(scene, keep); }
+
 /* ---------- Caméra ---------- */
 const camPos = new THREE.Vector3(), camLook = new THREE.Vector3(), camPosT = new THREE.Vector3(), camLookT = new THREE.Vector3();
 let camMode = 'idle', camSmooth = 2.2, fovT = 48;
@@ -821,10 +867,12 @@ let lastMove = 0; canvas.addEventListener('pointermove', e => { const n = perfor
 /* ---------- Boucle ---------- */
 const bubble = document.getElementById('bubble');
 const bubbleAt = new THREE.Vector3(2.25, 1.42, BZ + .2), tmp = new THREE.Vector3(), headW = new THREE.Vector3();
+const perf = { n: -40, acc: 0, lvl: 0 };
 const clockT0 = performance.now(); let last = performance.now(), scrTick = 0;
 const COLS = ['#ff6b57', '#5fc4d6', '#b58cff'].map(c => new THREE.Color(c));
 function frame(now) {
-  const dt = Math.min(.05, (now - last) / 1000); last = now; const t = (now - clockT0) / 1000;
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (perf.n < 1e9) { perf.n++; if (perf.n > 0) perf.acc += dt; if (perf.acc > 3) { const fps = perf.n / perf.acc; perf.n = 0; perf.acc = 0; if (fps < 28 && perf.lvl < 3) { perf.lvl++; if (perf.lvl === 1) { lampL.castShadow = false; PR = Math.min(PR, 1); renderer.setPixelRatio(PR); composer.setPixelRatio(PR); resize(); } else if (perf.lvl === 2) { bloom.enabled = false; } else { renderer.shadowMap.enabled = false; scene.traverse(o => { if (o.material) o.material.needsUpdate = true; }); } } else if (fps >= 28) perf.n = 1e9; } } const t = (now - clockT0) / 1000;
   for (let i = tweens.length - 1; i >= 0; i--) { const w = tweens[i]; w.t += dt; const k = Math.min(1, w.t / w.dur); w.fn(k); if (k >= 1) { tweens.splice(i, 1); w.r(); } }
   if (walkAmt > .05) { const prev = Math.sin(walkPh); walkPh += dt * 8.2; if (Math.sign(Math.sin(walkPh)) !== Math.sign(prev)) Room.onStep?.(); }
   applyPose(dt, t);

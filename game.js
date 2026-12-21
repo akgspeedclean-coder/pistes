@@ -330,7 +330,7 @@ function say(t,acts=[]){
 }
 function hud(){
   const c=CASES[Math.min(Math.max(S.arrived,0),6)];
-  $('#hDay').textContent=c.day+' · '+c.time;$('#clock').textContent=c.time;$('#bigT').textContent=c.time;$('#clockD').textContent=c.day;
+  $('#hDay').textContent=c.day+' · '+c.time;$('#clock').textContent=c.time;$('#bigT').textContent=c.time;$('#bigD').textContent=c.day;$('#clockD').textContent=c.day.split(' ').slice(1).join(' ');
   $('#hLv').textContent=lvl();$('#hMoney').textContent=euro(S.money);$('#hRep').textContent=S.rep+'/5';$('#hCases').textContent=S.case+'/'+CASES.length;
   const [h,m]=c.time.split(':').map(Number);R().setTime(h,m);R().setEquip(S.tools);
 }
@@ -340,7 +340,7 @@ async function goPC(){
   await R().zoomScreen();S.scene='pc';S.notify=false;save();showPC(true);busy=false;
 }
 async function leavePC(){
-  if(busy)return;busy=true;closeAll();$('#pc').classList.remove('on');S.scene='apt';save();
+  if(busy)return;busy=true;closeAll();$('#pc').classList.remove('on');document.body.classList.remove('pcon');S.scene='apt';save();
   $('#hud').hidden=false;R().setScreen('on');await R().unzoom();
   await R().toCouch();R().setScreen('off');busy=false;aptIdle();
 }
@@ -366,67 +366,150 @@ async function timeskip(day){
   const o=$('#skip');o.textContent=day+', le soir';o.hidden=false;await wait(30);o.style.opacity=1;await wait(1700);hud();o.style.opacity=0;await wait(700);o.hidden=true;
 }
 /* ================= PC / FENÊTRES ================= */
+const IC={
+ mail:'<path d="M3 6h18v12H3z" fill="#fff"/><path d="M3 7l9 6 9-6" stroke="#0f6cbd" stroke-width="2" fill="none"/>',
+ flux:'<circle cx="12" cy="12" r="8.5" fill="#fff"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17" stroke="#5b3fd1" stroke-width="1.6" fill="none"/>',
+ carnet:'<rect x="5" y="3" width="14" height="18" rx="2" fill="#fff"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#c98a12" stroke-width="2"/>',
+ shop:'<path d="M5 8h14l-1.5 11h-11z" fill="#fff"/><path d="M9 8V6a3 3 0 016 0v2" stroke="#fff" stroke-width="2" fill="none"/>',
+ bin:'<path d="M7 7h10l-1 13H8z" fill="#e8eef5"/><path d="M5 7h14M10 4h4" stroke="#e8eef5" stroke-width="2"/>'
+};
 const APPS={
- mail:{n:'Mail',col:'#ff6b57',ic:'<path d="M3 6h18v12H3z" fill="#fff"/><path d="M3 7l9 6 9-6" stroke="#ff6b57" stroke-width="2" fill="none"/>',r:rMail},
- flux:{n:'Flux',col:'#7a5ac9',ic:'<circle cx="12" cy="12" r="8" fill="#fff"/><path d="M8 12h8M12 8v8" stroke="#7a5ac9" stroke-width="2.5"/>',r:rFlux},
- carnet:{n:'Carnet',col:'#e0a52a',ic:'<rect x="5" y="3" width="14" height="18" rx="2" fill="#fff"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#e0a52a" stroke-width="2"/>',r:rCarnet},
- shop:{n:'Boutique',col:'#1f7a8c',ic:'<path d="M5 8h14l-1.5 11h-11z" fill="#fff"/><path d="M9 8V6a3 3 0 016 0v2" stroke="#fff" stroke-width="2" fill="none"/>',r:rShop}
+ mail:{n:'Mail',w:'Courrier',col:'#0f6cbd',r:rMail},
+ flux:{n:'Navigateur',w:'Navigateur',col:'#5b3fd1',r:rFlux},
+ carnet:{n:'Carnet',w:'Carnet d’enquête',col:'#e0a52a',r:rCarnet},
+ shop:{n:'Boutique',w:'Boutique d’outils',col:'#1f7a8c',r:rShop}
+};
+const g=(k,c)=>`<span class="g" style="--c:${c||APPS[k]?.col||'#5d6a70'}"><svg viewBox="0 0 24 24">${IC[k]}</svg></span>`;
+const SV={
+ min:'<svg viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor"/></svg>',
+ max:'<svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor"/></svg>',
+ x:'<svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor"/></svg>',
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+ fwd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ rel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 11-2.3-5.6M20 4v5h-5"/></svg>',
+ lockI:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
+ reply:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 8L4 13l6 5M4 13h10a6 6 0 016 6"/></svg>',
+ fwdm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 8l6 5-6 5M20 13H10a6 6 0 00-6 6"/></svg>',
+ arch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/></svg>',
+ del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+ flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>',
+ inbox:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg>',
+ sent:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8z"/></svg>',
+ draft:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7z"/></svg>',
+ clip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11l-8.5 8.5a5 5 0 01-7-7L13 4a3.3 3.3 0 014.7 4.7l-8.4 8.4a1.7 1.7 0 01-2.4-2.4L14.5 7"/></svg>',
+ img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>',
+ send:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>',
+ heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9-9a4.8 4.8 0 019-3 4.8 4.8 0 019 3c-2 4.6-9 9-9 9z"/></svg>',
+ cmt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+ rep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9l4-4 4 4M8 5v10h8M20 15l-4 4-4-4M16 19V9H8"/></svg>',
+ share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg>',
+ ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="18" height="18"><path d="M5 12l5 5 9-10"/></svg>',
+ empty:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg>'
 };
 let zTop=10;const open={};
+const small=()=>innerWidth<=900||innerHeight<=600;
+const topWin=()=>{let b=null;for(const k in open)if(!open[k].hidden&&(!b||+open[k].style.zIndex>+open[b].style.zIndex))b=k;return b};
 function icons(){
-  const un=S.inbox.filter(i=>!S.read.includes(i)).length;
-  $('#icons').innerHTML=Object.entries(APPS).map(([k,a])=>`<button class="ico${open[k]?' run':''}" data-app="${k}" title="${a.n}"><span class="g" style="--c:${a.col}"><svg viewBox="0 0 24 24">${a.ic}</svg></span><em>${a.n}</em>${k==='mail'&&un?`<span class="badge">${un}</span>`:''}</button>`).join('');
-  const f=Object.keys(open).find(k=>open[k].style.zIndex==zTop);$('#tabs').textContent=f?APPS[f].n:'Bureau';
+  const un=S.inbox.filter(i=>!S.read.includes(i)).length,act=topWin();
+  $('#icons').innerHTML=Object.entries(APPS).map(([k,a])=>`<button class="tbi${open[k]?' run':''}${act===k?' act':''}" data-app="${k}" data-bar="1" title="${a.n}" aria-label="${a.n}">${g(k)}${k==='mail'&&un?`<span class="badge">${un}</span>`:''}</button>`).join('');
+  $('#dicons').innerHTML=[['bin','Corbeille','#3a5068']].concat(Object.entries(APPS).map(([k,a])=>[k,a.n,a.col])).map(([k,n,c])=>`<button class="dic" ${k==='bin'?'data-bin="1"':`data-app="${k}"`}>${g(k,c)}<em>${n}</em></button>`).join('');
+  for(const k in open)open[k].classList.toggle('inact',k!==act);
 }
-function openApp(k){
+function openApp(k,fromBar){
   let w=open[k];
+  if(w&&fromBar&&!w.hidden&&topWin()===k){w.hidden=true;icons();return}
   if(!w){
-    w=document.createElement('section');w.className='win';const i=Object.keys(open).length;
-    w.style.left=(60+i*40)+'px';w.style.top=(20+i*30)+'px';
-    w.innerHTML=`<header><span class="tl3"><button aria-label="Fermer"></button><i></i><i></i></span><b>${APPS[k].n}</b><span class="tl3 ghost"></span></header><div class="wb2"></div>`;
-    w.querySelector('header button').onclick=()=>{w.remove();delete open[k];icons()};
-    drag(w);w.addEventListener('pointerdown',()=>focusW(w));
+    w=document.createElement('section');w.className='win';const i=Object.keys(open).length,D=$('#desk');
+    w.style.left=Math.max(0,Math.min(D.clientWidth-200,(D.clientWidth-Math.min(1040,D.clientWidth-60))/2+i*34-40))+'px';
+    w.style.top=Math.max(0,Math.min(D.clientHeight-120,(D.clientHeight-Math.min(660,D.clientHeight-40))/2+i*30-20))+'px';
+    w.innerHTML=`<header>${g(k)}<b>${APPS[k].w}</b><span class="wc"><button data-wc="min" aria-label="Réduire">${SV.min}</button><button data-wc="max" aria-label="Agrandir">${SV.max}</button><button data-wc="close" aria-label="Fermer">${SV.x}</button></span></header><div class="wb2"></div>`;
+    w.dataset.k=k;drag(w);w.addEventListener('pointerdown',()=>{if(+w.style.zIndex!==zTop)focusW(w)});
+    w.querySelector('header').addEventListener('dblclick',e=>{if(!e.target.closest('button'))w.classList.toggle('max')});
     $('#wins').append(w);open[k]=w;
   }
-  focusW(w);refresh(k);
+  w.hidden=false;focusW(w);refresh(k);
 }
 function focusW(w){w.style.zIndex=++zTop;icons()}
-function closeAll(){for(const k in open){open[k].remove();delete open[k]}}
-function refresh(k){const w=open[k];if(!w)return;const b=w.querySelector('.wb2'),st=b.scrollTop;APPS[k].r(b);b.scrollTop=st}
+function closeAll(){for(const k in open){open[k].remove();delete open[k]}$('#notif').innerHTML=''}
+function refresh(k){const w=open[k];if(!w)return;const b=w.querySelector('.wb2'),st=[...b.querySelectorAll('.sc')].map(e=>e.scrollTop);APPS[k].r(b);if(!w.dataset.top)b.querySelectorAll('.sc').forEach((e,i)=>e.scrollTop=st[i]||0);delete w.dataset.top}
 function refreshAll(){for(const k in open)refresh(k);icons();hud()}
+function toTop(k){if(open[k])open[k].dataset.top=1}
 function drag(w){
   const h=w.querySelector('header');
   h.addEventListener('pointerdown',e=>{
-    if(innerWidth<=760||e.target.closest('button'))return;
+    if(small()||w.classList.contains('max')||e.target.closest('button'))return;
     const sx=e.clientX-w.offsetLeft,sy=e.clientY-w.offsetTop,D=$('#desk');h.setPointerCapture(e.pointerId);
-    const mv=ev=>{w.style.left=Math.max(-w.offsetWidth+120,Math.min(D.clientWidth-120,ev.clientX-sx))+'px';w.style.top=Math.max(0,Math.min(D.clientHeight-50,ev.clientY-sy))+'px'};
+    const mv=ev=>{w.style.left=Math.max(-w.offsetWidth+140,Math.min(D.clientWidth-140,ev.clientX-sx))+'px';w.style.top=Math.max(0,Math.min(D.clientHeight-36,ev.clientY-sy))+'px'};
     const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up)};
     h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);
   });
 }
+function notify(k,t,s,b){
+  const n=document.createElement('button');n.className='nt';n.innerHTML=`${g(k)}<div><small>${APPS[k].n} · maintenant</small><b>${esc(t)}</b><span>${esc(s)}</span></div>`;
+  n.onclick=()=>{n.remove();if(b)S.sel=b,mailRd=true;openApp(k)};$('#notif').append(n);setTimeout(()=>n.remove(),5200);
+}
 async function showPC(boot){
-  $('#hud').hidden=true;$('#say').hidden=true;$('#pc').classList.add('on');$('#boot').hidden=!boot;icons();hud();
-  if(boot){await wait(1150);$('#boot').hidden=true}
-  if(S.inbox.some(i=>!S.read.includes(i)))openApp('mail');
+  $('#hud').hidden=true;$('#say').hidden=true;$('#pc').classList.add('on');document.body.classList.add('pcon');icons();hud();
+  const bt=$('#boot'),lk=$('#lock');
+  if(boot){
+    bt.hidden=false;lk.hidden=true;lk.classList.remove('go');$('#lockAv').textContent=nm()[0].toUpperCase();$('#lockN').textContent=nm();
+    await wait(900);bt.hidden=true;lk.hidden=false;await wait(1100);lk.classList.add('go');await wait(450);lk.hidden=true;
+  }else{bt.hidden=true;lk.hidden=true}
+  const un=S.inbox.filter(i=>!S.read.includes(i));
+  if(un.length){const m=msg(un[0]);if(small())openApp('mail');else{notify('mail',m.f,m.s,un[0]);setTimeout(()=>{if(!open.mail)openApp('mail')},700)}}
 }
 
 /* ---- Mail ---- */
-let mailRd=false;
+let mailRd=false,mf='in';
+const COLS=['#0f6cbd','#c239b3','#038387','#ca5010','#8764b8','#498205','#da3b01','#005b70','#b146c2','#4f6bed'];
+const hcol=s=>COLS[[...String(s)].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)%COLS.length];
+const ini=n=>String(n).replace(/[^A-Za-zÀ-ÿ \-]/g,'').split(/[ \-]/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'?';
+const avM=(n,l)=>`<span class="av${l?' l':''}" style="background:${hcol(n)}">${esc(ini(n))}</span>`;
+const plain=t=>String(t).replace(/\[\[([^\]|]+)\|\w+\]\]/g,'$1').replace(/\s+/g,' ').trim();
+const mtime=id=>{const n=[...id].reduce((a,c)=>a*17+c.charCodeAt(0)>>>0,3);return (19+n%4)+':'+String(n%60).padStart(2,'0')};
+function sentList(){
+  return CASES.map((c,k)=>k).filter(k=>S.case>k).reverse().map(k=>{const c=CASES[k],to=M[c.mails[0]];
+    return {id:'sent'+k,f:c.cl,a:to.a,s:'Re : '+to.s,d:to.d,b:`Bonjour ${c.cl.split(' ')[0]},\n\nVoici mes conclusions.\n\n${c.q} → ${c.opts[c.ans]}\n\nToutes mes sources sont publiques ou m’ont été fournies par vous. N’hésitez pas si vous avez des questions.\n\n${nm()}`,me:1}});
+}
 function rMail(b){
-  if(!S.sel||!S.inbox.includes(S.sel))S.sel=S.inbox[0]||null;
-  const m=S.sel&&msg(S.sel);
-  b.innerHTML=`<div class="mail${mailRd?' rd':''}"><div class="ml">${S.inbox.map(id=>{const x=msg(id);return `<button class="it${id===S.sel?' sel':''}" data-m="${id}"><b class="${S.read.includes(id)?'':'u'}">${esc(x.f)}</b><small>${esc(x.s)}</small></button>`}).join('')||'<p class="hint" style="padding:14px">Aucun mail.</p>'}</div>
-  <div class="mr">${m?`<button class="tbtn back" data-back="1">← Boîte de réception</button><h2>${esc(m.s.replaceAll('Alex',nm()))}</h2><div class="from">${esc(m.f)} &lt;${esc(m.a)}&gt; · ${esc(m.d)}</div><div class="body">${rich(m.b.replaceAll('Alex',nm()))}</div>${m.ph?photo(m.ph):''}${m.c!=null?report(m.c):''}`:'<p class="hint">Sélectionne un mail.</p>'}</div></div>`;
+  const un=S.inbox.filter(i=>!S.read.includes(i)).length;
+  let list,title;
+  if(mf==='sent'){list=sentList();title='Éléments envoyés'}
+  else if(mf==='in'){list=S.inbox.map(id=>Object.assign({id},msg(id)));title='Boîte de réception'}
+  else{list=[];title={star:'Favoris',draft:'Brouillons',arch:'Archive',del:'Éléments supprimés'}[mf]}
+  if(!list.some(x=>x.id===S.sel))S.sel=list[0]?.id||null;
+  const m=list.find(x=>x.id===S.sel);
+  const fold=[['in','Boîte de réception',SV.inbox,un||''],['star','Favoris',SV.star,''],['sent','Éléments envoyés',SV.sent,''],['draft','Brouillons',SV.draft,''],['arch','Archive',SV.arch,''],['del','Éléments supprimés',SV.del,'']];
+  const items=list.map((x,i)=>{const u=mf==='in'&&!S.read.includes(x.id);
+    return `<button class="it${x.id===S.sel?' sel':''}${u?' u':''}" data-m="${x.id}">${avM(x.f)}<div class="tx"><div class="r1"><b>${esc(x.f)}</b><small>${i===0&&mf==='in'?mtime(x.id):esc(x.d)}</small></div><div class="sj">${esc(x.s.replaceAll('Alex',nm()))}</div><div class="pv">${x.ph?SV.clip:''}<span>${esc(plain(x.b.replaceAll('Alex',nm())).slice(0,110))}</span></div></div></button>`}).join('');
+  b.innerHTML=`<div class="mail${mailRd?' rd':''}">
+   <div class="mtool"><span class="new">${SV.draft}<span class="lbl">Nouveau message</span></span><button class="ic mback" data-back="1">${SV.back}<span>Retour</span></button><button class="ic" data-mt="arch">${SV.arch}<span class="lbl">Archiver</span></button><button class="ic" data-mt="del">${SV.del}<span class="lbl">Supprimer</span></button><button class="ic" data-mt="flag">${SV.flag}<span class="lbl">Signaler</span></button><span class="msr">${SV.search}Rechercher</span></div>
+   <div class="mgrid">
+    <nav class="mf sc"><div class="acc">${esc(nm().toLowerCase())}@pistes.fr</div>${fold.map(([k,n,ic,c])=>`<button class="${mf===k?'on':''}" data-mf="${k}">${ic}<span>${n}</span><i>${c}</i></button>`).join('')}</nav>
+    <div class="ml sc"><div class="hd">${title}<small>${list.length} élément${list.length>1?'s':''}</small></div>${items||`<div class="mempty"><div>${SV.empty}<br>Aucun élément</div></div>`}</div>
+    <div class="mr sc">${m?readMsg(m):`<div class="mempty"><div>${SV.empty}<br>Sélectionne un message pour le lire</div></div>`}</div>
+   </div></div>`;
+}
+function readMsg(m){
+  const me=m.me,from=me?nm():m.f,addr=me?nm().toLowerCase()+'@pistes.fr':m.a,to=me?`${m.f} <${m.a}>`:'moi';
+  return `<div class="rb"><button data-back="1" class="mback">${SV.back}Retour</button><button data-rep="1">${SV.reply}Répondre</button><button data-mt="fwd">${SV.fwdm}Transférer</button><button data-mt="arch">${SV.arch}Archiver</button><button data-mt="del">${SV.del}Supprimer</button></div>
+  <div class="ms"><h2>${esc(m.s.replaceAll('Alex',nm()))}</h2>
+  <div class="snd">${avM(from,1)}<div class="who"><b>${esc(from)}</b> <span>&lt;${esc(addr)}&gt;</span><small>À : ${esc(to)}</small></div><time>${esc(m.d)} · ${mtime(m.id)}</time></div>
+  <div class="body">${rich(m.b.replaceAll('Alex',nm()))}</div>
+  ${m.ph?`<div class="att">${SV.img}<div><b>IMG_${2000+num(m.ph)%8000}.jpg</b><small>${(1+num(m.ph)%30/10).toFixed(1).replace('.',',')} Mo · pièce jointe</small></div></div>${photo(m.ph)}`:''}
+  ${m.c!=null?report(m.c):''}</div>`;
 }
 function report(k){
   const c=CASES[k];
-  if(S.case>k)return `<div class="done">Affaire classée. Rapport accepté.</div>`;
-  const pr=S.clues.filter(x=>CL[x].c===k);
-  return `<form class="rep" data-c="${k}"><h3>Rapport pour ${esc(c.cl)}</h3>
+  if(S.case>k)return `<div class="done">${SV.ok}Rapport envoyé. Affaire classée.</div>`;
+  const pr=S.clues.filter(x=>CL[x].c===k),to=M[c.mails[0]];
+  return `<form class="rep" data-c="${k}" id="repF"><div class="rh"><span>À : <b>${esc(c.cl)}</b> &lt;${esc(to.a)}&gt;</span><span>Objet : <b>Re : ${esc(to.s)}</b></span></div><div class="rbd"><h3>Ton rapport</h3>
    <label for="rA">${inner(c.q)}</label><select id="rA"><option value="">Choisir…</option>${c.opts.map((o,i)=>`<option value="${i}">${esc(o)}</option>`).join('')}</select>
    ${c.proof?`<label for="rP">Preuve principale</label><select id="rP"><option value="">${pr.length?'Choisir un indice du carnet…':'Aucun indice noté pour l’instant'}</option>${pr.map(x=>`<option value="${x}">${esc(CL[x].t)}</option>`).join('')}</select>`:''}
-   <button class="btn">Envoyer le rapport</button>
-   <div class="note">Prime : ${euro(prize(k))}${(S.hints[k]||0)?' (réduite par les indices)':''}</div></form>`;
+   <button class="pbtn">${SV.send}Envoyer le rapport</button>
+   <div class="note">Prime : ${euro(prize(k))}${(S.hints[k]||0)?' (réduite par les indices)':''}</div></div></form>`;
 }
 const prize=k=>Math.round(CASES[k].reward*(1-.1*(S.hints[k]||0)));
 function submit(f){
@@ -436,7 +519,7 @@ function submit(f){
   const right=+a===c.ans,proved=!c.proof||c.proof.includes(p);
   if(right&&proved){
     const gain=prize(k);S.money+=gain;S.xp+=100;S.rep=Math.min(5,S.rep+(c.rep||1));S.case=k+1;
-    S.inbox.unshift('ok'+k);S.sel='ok'+k;mailRd=true;
+    S.inbox.unshift('ok'+k);S.sel='ok'+k;mailRd=true;mf='in';
     track('affaire-'+(k+1)+'-resolue');if(S.case>=CASES.length)track('jeu-termine');save();toast(`Affaire résolue ! +${euro(gain)}, +100 XP`);
     if(Object.values(TOOLS).some(t=>t.lvl===lvl()))toast('Niveau '+lvl()+' atteint ! Nouveaux outils en boutique.');
     setTimeout(()=>toast(S.case<CASES.length?'Affaire classée. Lève-toi pour souffler un peu.':'Dernière affaire résolue ! Lève-toi.'),900);
@@ -454,56 +537,72 @@ Avez-vous trouvé quelque chose de plus concret ?`};
     else{S.rep=Math.max(0,S.rep-1);t={f:c.cl,a:M[c.mails[0]].a,s:'Re : '+BAD[k%2],b:`Merci pour votre rapport, mais je ne suis pas sûr(e) que ce soit ça. Certains détails ne collent pas.
 
 Pouvez-vous revérifier ? (Réputation −1)`}}
-    t.d=c.day.split(' ').slice(1).join(' ');S.dyn[id]=t;S.inbox.unshift(id);S.sel=id;mailRd=true;save();toast('Le client a répondu');
+    t.d=c.day.split(' ').slice(1).join(' ');S.dyn[id]=t;S.inbox.unshift(id);S.sel=id;mailRd=true;mf='in';save();toast('Le client a répondu');
   }
   refreshAll();
 }
 
-/* ---- Flux ---- */
-let fq='',fp=null;
+/* ---- Navigateur + Flux ---- */
+let fq='',fp=null,fBack=[],fFwd=[],fLoad=false;const fFol=new Set();
 const avail=()=>Object.keys(P).filter(h=>P[h].c<=Math.max(S.arrived,0));
-function av(h,big){const p=P[h];return `<span class="avt${big?' big':''}" style="background:${p.col}">${esc(p.n.replace(/[^A-Za-zÀ-ÿ ]/g,'').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())}</span>`}
+function av(h,big){const p=P[h];return `<span class="av${big?' xl':''}" style="background:${p.col}">${esc(ini(p.n))}</span>`}
 const num=h=>[...h].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);
+const kfmt=n=>n>=1000?(n/1000).toFixed(1).replace('.',',')+' k':String(n);
+function fNav(to){fBack.push(fp);fFwd=[];fp=to;fLoad=true;toTop('flux')}
 function rFlux(b){
-  let h=`<div class="fx"><div class="fxh"><b>flux</b><input id="fq" type="search" placeholder="Rechercher un nom ou @pseudo" value="${esc(fq)}" aria-label="Rechercher sur Flux">${fp?'<button class="tbtn" data-home="1">Accueil</button>':''}</div><div class="fxb">`;
+  const q=fq.trim().toLowerCase().replace(/^@/,'');
+  const url=fp&&P[fp]?`<span>flux.social<em>/@${esc(fp)}</em></span>`:q?`<span>flux.social<em>/recherche?q=${esc(encodeURIComponent(q))}</em></span>`:'<span>flux.social</span>';
+  const tt=fp&&P[fp]?`${esc(P[fp].n)} (@${esc(fp)}) · Flux`:'Flux · Accueil';
+  let h=`<div class="brw"><div class="btabs"><div class="btab"><span class="fav">f</span><span>${tt}</span><i>✕</i></div><div class="btab ghost">+</div></div>
+  <div class="bnav"><button data-nav="back" aria-label="Précédent" ${fBack.length?'':'disabled'}>${SV.back}</button><button data-nav="fwd" aria-label="Suivant" ${fFwd.length?'':'disabled'}>${SV.fwd}</button><button data-nav="rel" aria-label="Actualiser">${SV.rel}</button><div class="url">${SV.lockI}${url}</div></div>
+  <div class="bp sc${fLoad?' ld':''}"><div class="fnav"><button class="lgo" data-home="1">flux</button><input id="fq" type="search" placeholder="Rechercher sur Flux" value="${esc(fq)}" aria-label="Rechercher sur Flux"><span class="av me" style="background:${hcol(nm())}">${esc(ini(nm()))}</span></div><div class="fcol">`;
+  fLoad=false;
   if(fp&&P[fp]){
-    const p=P[fp];
-    const nh=num(fp);
-    h+=`<div class="cover" style="--c:${p.col}"></div><div class="pr">${av(fp,1)}<div><h2>${esc(p.n)}</h2><small>@${fp}</small></div></div><div class="stats"><span><b>${p.posts.length}</b> publications</span><span><b>${(nh%900)+40}</b> abonnés</span><span><b>${(nh%300)+20}</b> abonnements</span></div><div class="bio">${rich(p.bio)}</div>${p.ph?photo(p.ph):''}`;
-    h+=p.posts.map(([d,t,o],i)=>`<article class="post"><div class="ph-h">${av(fp)}<div><b>${esc(p.n)}</b> <small>@${fp} · ${esc(d)}</small></div></div><div class="pt">${rich(t)}</div>${o?.ph?photo(o.ph):''}<div class="acts"><span>♡ ${(nh+i*37)%140+3}</span><span>Commenter ${(nh+i*11)%30}</span><span>Partager</span></div></article>`).join('');
+    const p=P[fp],nh=num(fp),fol=fFol.has(fp);
+    h+=`<div class="fcard"><div class="cover" style="--c:${p.col}"></div><div class="prf"><div class="top">${av(fp,1)}<button class="fol${fol?' on':''}" data-fol="${fp}">${fol?'Abonné':'Suivre'}</button></div>
+     <h2>${esc(p.n)}</h2><div class="hd">@${esc(fp)}</div><div class="bio">${rich(p.bio)}</div>
+     <div class="stats"><span><b>${p.posts.length}</b> publications</span><span><b>${kfmt((nh%900)+40+(fol?1:0))}</b> abonnés</span><span><b>${(nh%300)+20}</b> abonnements</span></div></div>
+     <div class="ftabs"><span class="on">Publications</span><span>Réponses</span><span>Médias</span></div></div>`;
+    if(p.ph)h+=`<div class="fcard pad">${photo(p.ph)}</div>`;
+    h+=p.posts.map(([d,t,o],i)=>`<article class="fcard post"><div class="ph-h">${av(fp)}<div><b>${esc(p.n)}</b><br><small>@${esc(fp)} · ${esc(d)}</small></div><span class="dots">···</span></div><div class="pt">${rich(t)}</div>${o?.ph?photo(o.ph):''}<div class="acts"><span>${SV.cmt}${(nh+i*11)%30}</span><span>${SV.rep}${(nh+i*7)%12}</span><span>${SV.heart}${(nh+i*37)%140+3}</span><span>${SV.share}</span></div></article>`).join('');
     if(p.arch){
-      if(!S.tools.includes('arch'))h+=`<button class="tbtn lock" data-shop="1">Publications supprimées ? Outil requis : Archives (Boutique)</button>`;
-      else if(!S.rev.includes(fp+':arch'))h+=`<button class="tbtn" data-arch="${fp}">Archives : chercher les publications supprimées</button>`;
-      else h+=p.arch.map(([d,t])=>`<div class="post del"><div class="d">${esc(d)} · supprimée, retrouvée dans les archives publiques</div><div>${rich(t)}</div></div>`).join('');
+      if(!S.tools.includes('arch'))h+=`<button class="tbtn lock farch" data-shop="1">Publications supprimées ? Outil requis : Archives (Boutique)</button>`;
+      else if(!S.rev.includes(fp+':arch'))h+=`<button class="pbtn farch" data-arch="${fp}">Archives : chercher les publications supprimées</button>`;
+      else h+=p.arch.map(([d,t])=>`<article class="fcard post del"><div class="d">${esc(d)} · supprimée, retrouvée dans les archives publiques</div><div class="pt">${rich(t)}</div></article>`).join('');
     }
   }else{
-    const q=fq.trim().toLowerCase().replace(/^@/,'');
     const list=avail().filter(x=>q?(x.includes(q)||P[x].n.toLowerCase().includes(q)):S.seen.includes(x));
-    h+=q?'':`<p class="hint">${S.seen.length?'Profils consultés récemment. Tape un nom pour en chercher d’autres.':'Clique sur un @pseudo dans un mail ou cherche un nom.'}</p>`;
-    h+=list.map(x=>`<button class="pl" data-h="${x}">${av(x)}<span><b>${esc(P[x].n)}</b><br><small class="hint">@${x}</small></span></button>`).join('')||(q?'<p class="hint">Aucun résultat.</p>':'');
+    if(q)h+=`<div class="fcard"><div class="fcard pad" style="border:0;margin:0"><h4>Résultats pour « ${esc(fq.trim())} »</h4></div>${list.map(x=>`<button class="pl" data-h="${x}">${av(x)}<span><b>${esc(P[x].n)}</b><br><small>@${x}</small></span><span class="fl">Voir</span></button>`).join('')||'<p class="hint" style="padding:0 16px 14px">Aucun résultat.</p>'}</div>`;
+    else h+=`<div class="fcard pad"><h4>Bienvenue sur Flux</h4><p class="hint" style="margin:0">${S.seen.length?'Tape un nom ou un @pseudo dans la barre de recherche pour trouver un profil public.':'Clique sur un @pseudo dans un mail, ou tape un nom dans la barre de recherche.'}</p></div>${list.length?`<div class="fcard"><div class="fcard pad" style="border:0;margin:0"><h4>Consultés récemment</h4></div>${list.map(x=>`<button class="pl" data-h="${x}">${av(x)}<span><b>${esc(P[x].n)}</b><br><small>@${x}</small></span><span class="fl">Voir</span></button>`).join('')}</div>`:''}`;
   }
-  b.innerHTML=h+'</div></div>';
-  const i=b.querySelector('#fq');i.oninput=()=>{fq=i.value;fp=null;const pos=i.selectionStart;rFlux(b);const j=b.querySelector('#fq');j.focus();j.setSelectionRange(pos,pos)};
+  b.innerHTML=h+'</div></div></div>';
+  const i=b.querySelector('#fq');i.oninput=()=>{fq=i.value;if(fp){fBack.push(fp);fFwd=[]}fp=null;const pos=i.selectionStart;rFlux(b);const j=b.querySelector('#fq');j.focus();j.setSelectionRange(pos,pos)};
 }
-function profile(h){fp=h;fq='';if(!S.seen.includes(h))S.seen.unshift(h);save();openApp('flux');open.flux.querySelector('.wb2').scrollTop=0}
+function profile(h){if(fp!==h)fNav(h);fq='';if(!S.seen.includes(h))S.seen.unshift(h);save();openApp('flux')}
 
 /* ---- Carnet ---- */
+let nbSel=null;
 function rCarnet(b){
   const ks=CASES.map((c,k)=>k).filter(k=>k<=S.arrived).reverse();
-  b.innerHTML=`<div class="nb"><h2>Carnet d’enquête</h2><p class="hint">Les passages que tu as surlignés et les résultats de tes outils.</p>${ks.map(k=>{
-    const c=CASES[k],solved=S.case>k,cl=S.clues.filter(x=>CL[x].c===k),hn=S.hints[k]||0;
-    return `<div class="cs${solved?' ok':''}"><h3>${esc(c.t)}<span class="tag${solved?' v':''}">${solved?'Classée':'En cours'}</span></h3><div class="hint">${esc(c.cl)} · ${inner(c.q)}${c.tool&&!S.tools.includes(c.tool)?` · outil utile : ${TOOLS[c.tool].n}`:''}</div>
-    <div class="cl">${cl.map(x=>`<span>${esc(CL[x].t)}</span>`).join('')||'<span style="background:#eee">Aucun indice noté</span>'}</div>
-    ${solved?'':`<div class="hl">${c.hints.slice(0,hn).map(t=>`<p>${inner(t)}</p>`).join('')}${hn<3?`<button class="tbtn" data-hint="${k}">Indice ${hn+1}/3 (prime −10 %)</button>`:''}</div>`}</div>`}).join('')}</div>`;
+  if(!ks.includes(nbSel))nbSel=ks.find(k=>S.case<=k)??ks[0]??null;
+  const one=k=>{const c=CASES[k],solved=S.case>k,cl=S.clues.filter(x=>CL[x].c===k),hn=S.hints[k]||0;
+    return `<h2>${esc(c.t)}<span class="tag${solved?' v':''}">${solved?'Classée':'En cours'}</span></h2><div class="meta">Client : ${esc(c.cl)} · ${esc(c.day)}</div>
+    <p><b>Question :</b> ${inner(c.q)}${c.tool&&!S.tools.includes(c.tool)?`<br><span class="hint">Outil utile : ${TOOLS[c.tool].n} (Boutique)</span>`:''}</p>
+    <b>Indices notés</b><div class="cl">${cl.map(x=>`<span>${esc(CL[x].t)}</span>`).join('')||'<span class="no">Aucun indice noté. Clique sur les passages surlignés dans les mails et les profils.</span>'}</div>
+    ${solved?'':`<b>Coups de pouce</b><div class="hl">${c.hints.slice(0,hn).map(t=>`<p>${inner(t)}</p>`).join('')}${hn<3?`<button class="tbtn" data-hint="${k}">Indice ${hn+1}/3 (prime −10 %)</button>`:'<p class="hint">Plus d’indice disponible.</p>'}</div>`}`};
+  b.innerHTML=`<div class="nb"><div class="nbl sc"><div class="hd">Carnet</div>${ks.map(k=>`<button data-nb="${k}" class="${k===nbSel?'on':''}"><b>${esc(CASES[k].t)}</b><small>${S.case>k?'Classée':'En cours'} · ${S.clues.filter(x=>CL[x].c===k).length} indice(s)</small></button>`).join('')}</div>
+  <div class="nbp sc">${nbSel==null?'<p class="hint">Aucune affaire pour l’instant.</p>':ks.length>1&&small()?ks.map(one).join('<hr style="border:0;border-top:1px dashed #d8cfae;margin:22px 0">'):one(nbSel)}</div></div>`;
 }
 
 /* ---- Boutique ---- */
+const TIC={meta:'<path d="M4 6h16v12H4z" fill="#fff"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#1f7a8c" stroke-width="2"/><path d="M7 4h4" stroke="#fff" stroke-width="2"/>',loupe:'<circle cx="10" cy="10" r="6" fill="#fff"/><circle cx="10" cy="10" r="3.6" fill="#e0a52a"/><path d="M14.5 14.5L20 20" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',arch:'<rect x="4" y="4" width="16" height="5" rx="1" fill="#fff"/><path d="M5 9h14v11H5z" fill="#fff" opacity=".85"/><path d="M10 13h4" stroke="#7a5ac9" stroke-width="2"/>'};
 function rShop(b){
   const L=lvl(),pct=S.xp%100;
-  b.innerHTML=`<div class="shop"><div class="lv"><b>Niveau ${L}</b><i><b style="width:${pct}%"></b></i><span>${S.xp} XP</span></div><p class="hint">Solde : <b>${euro(S.money)}</b>. Chaque affaire rapporte 100 XP. Les outils débloquent de nouveaux accès aux indices.</p>
+  b.innerHTML=`<div class="shop sc" style="height:100%"><h2>Boutique d’outils</h2><p class="hint" style="margin:0">Des outils légaux pour analyser ce qui est public. Solde : <b style="color:#1b1b1f">${euro(S.money)}</b></p>
+  <div class="lv"><b>Niveau ${L}</b><i><b style="width:${pct}%"></b></i><span class="hint">${S.xp} XP · +100 par affaire</span></div>
   <div class="tools">${Object.entries(TOOLS).map(([k,t])=>{const own=S.tools.includes(k),lock=L<t.lvl,poor=S.money<t.price;
-    return `<div class="tool" style="border-top:5px solid ${t.col}"><h3>${t.n}</h3><p>${esc(t.d)}</p><div><b>${euro(t.price)}</b> · niveau ${t.lvl}</div>${own?'<span class="tag v" style="margin:0">Installé</span>':`<button class="btn" data-buy="${k}" ${lock||poor?'disabled':''}>${lock?'Niveau '+t.lvl+' requis':poor?'Pas assez d’argent':'Acheter'}</button>`}</div>`}).join('')}
-  <div class="tool" style="border-top:5px solid #5d6a70"><h3>Accès plus poussés</h3><p>D’autres outils arrivent avec la réputation. Mais jamais de logiciel espion : ce n’est pas notre métier.</p></div></div></div>`;
+    return `<div class="tool"><div class="tt"><span class="g" style="--c:${t.col}"><svg viewBox="0 0 24 24">${TIC[k]}</svg></span><h3>${t.n}<small>Pistes Labs · niveau ${t.lvl}</small></h3></div><p>${esc(t.d)}</p><div class="pr"><b>${euro(t.price)}</b>${own?'<span class="tag v" style="margin:0">Installé</span>':`<button class="pbtn" data-buy="${k}" ${lock||poor?'disabled':''}>${lock?'Niveau '+t.lvl+' requis':poor?'Solde insuffisant':'Acheter'}</button>`}</div></div>`}).join('')}
+  <div class="tool"><div class="tt"><span class="g" style="--c:#5d6a70"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z" fill="#fff"/></svg></span><h3>Accès plus poussés<small>Bientôt</small></h3></div><p>D’autres outils arrivent avec la réputation. Mais jamais de logiciel espion : ce n’est pas notre métier.</p></div></div></div>`;
 }
 
 /* ================= ÉVÉNEMENTS ================= */
@@ -512,14 +611,24 @@ document.addEventListener('click',e=>{
   if((x=t.closest('.clue')))return addClue(x.dataset.k);
   if((x=t.closest('.men')))return profile(x.dataset.h);
   if((x=t.closest('.pl')))return profile(x.dataset.h);
-  if((x=t.closest('[data-home]'))){fp=null;return refresh('flux')}
-  if((x=t.closest('[data-app]')))return openApp(x.dataset.app);
-  if((x=t.closest('[data-m]'))){S.sel=x.dataset.m;if(!S.read.includes(S.sel))S.read.push(S.sel);mailRd=true;save();refresh('mail');icons();return}
+  if((x=t.closest('[data-home]'))){if(fp||fq){fNav(null);fq=''}return refresh('flux')}
+  if((x=t.closest('[data-nav]'))){const a=x.dataset.nav;if(a==='back'&&fBack.length){fFwd.push(fp);fp=fBack.pop()}else if(a==='fwd'&&fFwd.length){fBack.push(fp);fp=fFwd.pop()}if(a!=='rel')fq='';fLoad=true;toTop('flux');return refresh('flux')}
+  if((x=t.closest('[data-fol]'))){const h=x.dataset.fol;fFol.has(h)?fFol.delete(h):fFol.add(h);return refresh('flux')}
+  if((x=t.closest('[data-wc]'))){const w=x.closest('.win'),k=w.dataset.k,a=x.dataset.wc;if(a==='close'){w.remove();delete open[k]}else if(a==='min')w.hidden=true;else w.classList.toggle('max');return icons()}
+  if((x=t.closest('[data-app]')))return openApp(x.dataset.app,!!x.dataset.bar);
+  if((x=t.closest('[data-bin]')))return toast('La corbeille est vide.');
+  if((x=t.closest('#srch'))){openApp('flux');return setTimeout(()=>open.flux?.querySelector('#fq')?.focus(),60)}
+  if((x=t.closest('#startB')))return toast(`Session de ${nm()} · Niveau ${lvl()} · Solde ${euro(S.money)} · Réputation ${S.rep}/5`);
+  if((x=t.closest('[data-mf]'))){mf=x.dataset.mf;S.sel=null;mailRd=false;toTop('mail');return refresh('mail')}
+  if((x=t.closest('[data-m]'))){S.sel=x.dataset.m;if(mf==='in'&&!S.read.includes(S.sel))S.read.push(S.sel);mailRd=true;save();refresh('mail');open.mail&&(open.mail.querySelector('.mr').scrollTop=0);icons();return}
   if((x=t.closest('[data-back]'))){mailRd=false;return refresh('mail')}
+  if((x=t.closest('[data-rep]'))){const f=open.mail?.querySelector('#repF');if(f){f.scrollIntoView({behavior:'smooth',block:'start'});f.querySelector('select')?.focus({preventScroll:true})}else toast('Pas besoin de répondre à ce message.');return}
+  if((x=t.closest('[data-mt]')))return toast({arch:'Gardé dans la boîte : tu pourrais en avoir besoin.',del:'Mieux vaut garder ce mail pour l’enquête.',flag:'Message marqué comme important.',fwd:'Ce mail est confidentiel : on ne le transfère pas.'}[x.dataset.mt]);
+  if((x=t.closest('[data-nb]'))){nbSel=+x.dataset.nb;toTop('carnet');return refresh('carnet')}
   if((x=t.closest('[data-run]')))return runTool(x.dataset.run,x.dataset.ph);
   if((x=t.closest('[data-arch]'))){S.rev.push(x.dataset.arch+':arch');save();toast('Archives : publications supprimées retrouvées');return refresh('flux')}
   if((x=t.closest('[data-shop]')))return openApp('shop');
-  if((x=t.closest('[data-buy]'))){const k=x.dataset.buy,tl=TOOLS[k];if(S.money<tl.price||lvl()<tl.lvl)return;S.money-=tl.price;S.tools.push(k);save();toast(tl.n+' installé ! Il apparaît aussi sur ton bureau.');return refreshAll()}
+  if((x=t.closest('[data-buy]'))){const k=x.dataset.buy,tl=TOOLS[k];if(S.money<tl.price||lvl()<tl.lvl)return;S.money-=tl.price;S.tools.push(k);save();toast(tl.n+' installé !');return refreshAll()}
   if((x=t.closest('[data-hint]'))){const k=+x.dataset.hint;S.hints[k]=(S.hints[k]||0)+1;save();refreshAll();return}
   if((x=t.closest('[data-go]')))return goPC();
 });
@@ -529,7 +638,7 @@ $('#leave').onclick=leavePC;
 $('#bStart').onclick=()=>{AU.start();track(S.started?'partie-reprise':'partie-lancee');$('#title').hidden=true;S.started=true;save();if(!S.look)return openCreator();if(S.scene==='pc')showPC(false);else aptIdle()};
 $('#bLook').onclick=()=>{AU.start();S.started=true;if(S.scene==='pc'){S.scene='apt';save();init()}openCreator()};
 $('#bNew').onclick=()=>{AU.start();track('nouvelle-partie');try{localStorage.removeItem(KEY)}catch(e){}S=fresh();S.started=true;save();$('#title').hidden=true;init();openCreator()};
-$('#bAgain').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}S=fresh();S.started=true;save();$('#end').hidden=true;closeAll();$('#pc').classList.remove('on');init();openCreator()};
+$('#bAgain').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}S=fresh();S.started=true;save();$('#end').hidden=true;closeAll();$('#pc').classList.remove('on');document.body.classList.remove('pcon');init();openCreator()};
 $('#bStay').onclick=()=>{$('#end').hidden=true};
 
 /* ================= CRÉATION DU PERSONNAGE ================= */
