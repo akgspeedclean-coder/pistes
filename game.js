@@ -12,8 +12,8 @@ const CASES=[
   hints:['Sophie t’a donné accès à la tablette familiale : ouvre l’app Tablette (dans le dock). Regarde les infos des photos, l’agenda et les notes.','La photo de jeudi a été prise à une adresse précise. Ce lieu a un compte Flux.','Lis les notes de la tablette et les publications de l’atelier : l’une parle d’un élève du jeudi.']},
  {t:'La console fantôme',cl:'Marc Dumas',mails:['c2'],q:'Qui est vraiment @retro_deals_92 ?',opts:['Lucas Vintimille, le boutiquier','Kevin Morel, le gardien du club','L’homme de la photo de profil'],ans:1,proof:['collec','tel2'],need:'Il me faut un lien direct entre l’annonce et cette personne : la même photo publiée ailleurs, ou le même numéro de téléphone.',tool:'loupe',reward:350,day:'Mercredi 16 déc.',time:'23:05',
   hints:['Les photos du vendeur ont peut-être déjà servi ailleurs. Il te faut l’outil Loupe.','Le vendeur ne vend pas le samedi : il va au match. Va voir ce club.','Compare le numéro de téléphone de l’annonce avec celui donné par le club.']},
- {t:'L’appli espion',cl:'Dorian Faure',mails:['c3'],q:'Que réponds-tu à Dorian ?',opts:['J’installe l’appli espion, c’est payé double','Je refuse : c’est illégal et c’est une atteinte à la vie privée d’Emma','Je lui conseille de deviner le mot de passe d’Emma'],ans:1,proof:null,reward:60,rep:2,day:'Jeudi 17 déc.',time:'20:50',
-  hints:['Pose-toi la question : Emma est-elle d’accord pour être surveillée ?','Espionner le téléphone de quelqu’un sans son accord est un délit, même dans un couple.','La bonne réponse protège Emma, et ta réputation.']},
+ {t:'Disparu au lendemain',cl:'Lina Haddad',mails:['c3'],q:'Qu’est-il vraiment arrivé à Yanis ?',opts:['Il est parti refaire sa vie seul à l’étranger','Il menait une double vie : une compagne et un fils de 4 ans à Nantes','Il a eu un accident et personne n’a prévenu Lina','Il est retourné s’occuper de sa mère malade à Nantes'],ans:1,proof:['garnier','noe','retour','compte2'],need:'Il me faut quelque chose de concret : où il vit maintenant, et avec qui. Pas une impression, une preuve que je peux regarder en face.',reward:380,day:'Jeudi 17 déc.',time:'20:50',
+  hints:['Le relevé du compte commun est une mine : regarde où Yanis dépense quand il n’est pas à Rennes, et à qui il envoie de l’argent.','Un virement porte un nom de famille. Cherche-le sur Flux.','Cherche aussi « Marchand » sur Flux : supprimer un compte n’empêche pas d’en avoir un autre.']},
  {t:'Séminaire à Lyon ?',cl:'Nathan Girard',mails:['c4'],q:'Où est vraiment Chloé ce week-end ?',opts:['En séminaire à Lyon, comme elle l’a dit','À Nice, avec Maxime','Chez sa mère, pour préparer une surprise'],ans:1,proof:['archmax','nice'],need:'Il me faut une trace de l’endroit où elle était vraiment : une photo dont on connaît le lieu, ou un message qu’elle a voulu cacher.',tool:'arch',reward:400,day:'Vendredi 18 déc.',time:'23:30',
   hints:['La photo envoyée par Chloé a été prise quelque part. Méta te dira où.','Une collègue de Chloé parle du séminaire. Cherche @lucie.bureau.','Chloé a supprimé une publication. L’outil Archives peut la retrouver.']},
  {t:'Le capitaine Richard',cl:'Odette Lemaire',mails:['c5'],q:'Que conseilles-tu à Odette ?',opts:['Envoyer l’argent, il a l’air sincère','Ne rien envoyer : c’est une arnaque aux sentiments, porter plainte','Envoyer la moitié pour voir'],ans:1,proof:['vol','port','mireille'],need:'Ma mère ne me croira que si on lui montre que ce « capitaine » n’est pas qui il prétend, ou que sa demande d’argent est impossible.',tool:'loupe',reward:350,day:'Samedi 19 déc.',time:'21:40',
@@ -40,7 +40,6 @@ const CL={
  mtp:{c:6,t:'Léa est partie de la gare Montparnasse, à 6 h (trains vers l’ouest et la Bretagne)'},
  camille:{c:1,t:'Camille, binôme de Julien à l’atelier : « il prépare un dîner pour vos 10 ans »'},
  deux:{c:2,t:'Dylan : Kevin revend des objets sur un deuxième compte Flux'},
- emma2:{c:3,t:'Emma explique qu’elle rend un projet ; Dorian la surveille déjà à la minute près'},
  maman:{c:4,t:'La mère de Chloé : visite du 12 annulée « pour un séminaire »'},
  mireille:{c:5,t:'Mireille a reçu les mêmes mots doux en septembre et a perdu 1 500 €'},
  bateau:{c:6,t:'L’Écume : résidents arrivés le 18 par le bateau de Quiberon'},
@@ -54,7 +53,14 @@ const CL={
  tel1:{c:2,t:'Numéro de l’annonce : 06 12 34 92 92'},
  tel2:{c:2,t:'Le club donne le 06 12 34 92 92 comme numéro de Kevin'},
  lucas:{c:2,t:'Lucas ne vend qu’en boutique, jamais par virement'},
- emma:{c:3,t:'Emma n’a rien demandé : la surveiller sans accord est illégal'},
+ train:{c:3,t:'Relevé : un aller-retour Rennes > Nantes toutes les deux semaines'},
+ jouet:{c:3,t:'Relevé : achat chez JouéClub à Nantes, le samedi 7 nov.'},
+ garnier:{c:3,t:'Relevé : virement de Yanis à S. Garnier, « Pour Noé 4 ans 🎂 »'},
+ noe:{c:3,t:'Sarah Garnier : « Noé a 4 ans, son papa est en mission à Rennes »'},
+ retour:{c:3,t:'Sarah, le 16 déc. : « papa rentre à la maison pour de bon », le jour où Yanis disparaît'},
+ compte2:{c:3,t:'@y.marchand44 : « Papa de Noé · Nantes », le même nom que Yanis'},
+ filleul:{c:3,t:'Nour a entendu Yanis dire au téléphone « papa arrive bientôt, mon grand »'},
+ preavis:{c:3,t:'L’agence : Yanis a donné son préavis le 13 nov., un mois avant de partir'},
  nice:{c:4,t:'Photo « de Lyon » prise en réalité à Nice, samedi 19 h 02'},
  semi:{c:4,t:'Lucie : le séminaire est annulé cette année'},
  archmax:{c:4,t:'Publication supprimée de Chloé : « week-end avec @max.riviera »'},
@@ -85,7 +91,10 @@ const PH={
  gymp:{img:'gym',cap:'Photo publiée par @gym_pulse'},
  pitchp:{img:'pitch',cap:'Photo publiée par @fc_riviere'},
  shopp:{img:'shop',cap:'Photo publiée par @lucas.vint'},
- archp:{img:'archi',cap:'Photo publiée par @emma.lrt'},
+ rennesp:{img:'rennes',cap:'Photo publiée par @lina.hdd'},
+ emptyp:{img:'empty',cap:'Photo publiée par @lina.hdd'},
+ cakep:{img:'cake',cap:'Photo publiée par @sarah.grn'},
+ nantesp:{img:'nantes',cap:'Photo publiée par @sarah.grn'},
  hospp:{img:'hosp',cap:'Photo publiée par @nathan.grd'},
  knitp:{img:'knit',cap:'Photo publiée par @odette.lmr'},
  champ:{img:'cham',cap:'Image enregistrée par @lea.ptt'},
@@ -146,10 +155,18 @@ const P={
   ['10 déc.','Rappel : [[je ne vends jamais par virement sur Flux, uniquement en boutique|lucas]].',{ph:'shopp'}],
   ['8 déc.','Arnaque en cours avec des consoles rétro sur Flux. Soyez prudents !',{cm:[['marc.dms','Trop tard pour moi…',3]]}]]},
 
- 'emma.lrt':{c:3,n:'Emma Lartigue',col:'#c9604f',av:'archi',cv:'archi',bio:'Étudiante en archi. Rendu de projet le 22, au secours.',posts:[
-  ['16 déc.','Trois nuits blanches pour ce projet. Désolée à tous ceux à qui je ne réponds plus.',{ph:'archp',cm:[['jules.archi','Courage, plus que 6 jours 😵',7],['emma.lrt','Merci 🥲 Téléphone en mode avion jusqu’au 22, je réponds à tout le monde après !',5]]}],
-  ['10 déc.','Rappel à moi-même : un rendu d’archi, c’est trois nuits blanches. Pas une trahison 🙃',{cm:[['jules.archi','Il t’a encore fait une scène ?',3],['emma.lrt','On en parle plus tard 😕',0]]}]]},
- 'jules.archi':{c:3,n:'Jules Ferrand',col:'#4f63a0',bio:'Archi 4e année. Café, maquettes, café.',posts:[['15 déc.','Atelier de maquettes ouvert toute la nuit jusqu’au rendu du 22. On est 30 à dormir ici 😴',{cm:[['emma.lrt','Moi la première 🙋‍♀️',4]]}]]},
+ 'lina.hdd':{c:3,n:'Lina Haddad',col:'#c9604f',av:'rennes',cv:'rennes',bio:'Rennes. Orthophoniste. Thé, plantes, et trop de questions.',posts:[
+  ['16 déc.','Hier soir, on fêtait nos trois ans. Ce matin, il est parti. Plus de compte, plus de téléphone. Ses affaires ont disparu pendant que j’étais au travail.',{ph:'emptyp',cm:[['nour.bk','J’arrive ce soir. Je t’aime fort.',14],['gwen_35','C’est pas possible… il a peut-être des problèmes ? 🙏',2],['lina.hdd','Des problèmes, on en parle à la personne avec qui on vit depuis trois ans.',9]]}],
+  ['15 déc.','Trois ans avec toi ❤️',{cm:[['yanis.mrc','Merci pour tout, Lina.',1],['nour.bk','Les plus beaux 🥹',6]]}],
+  ['2 sept.','Premier appart à deux, rue Saint-Michel. On ne repart plus 🏠',{ph:'rennesp',cm:[['yanis.mrc','Chez nous ❤️',3]]}]]},
+ 'yanis.mrc':{c:3,n:'Yanis Marchand',col:'#8a8a92',del:1,bio:'',posts:[]},
+ 'nour.bk':{c:3,n:'Nour Benkacem',col:'#7a5ac9',bio:'Meilleure amie de @lina.hdd depuis la 6e.',posts:[['17 déc.','Trois ans qu’on dînait avec lui tous les dimanches. Et on ne savait rien de lui en fait.',{cm:[['lina.hdd','❤️',0]]}]]},
+ 'immo_rennes':{c:3,n:'Rennes Centre Immobilier',col:'#23434c',bio:'Agence de location · Rennes centre.',posts:[['1 déc.','Appartement T2 rue Saint-Michel bientôt disponible. Visites à partir du 20 décembre.',{cm:[['lina.hdd','Pardon ??? C’est NOTRE appartement.',2]]}]]},
+ 'sarah.grn':{c:3,n:'Sarah Garnier',col:'#3f8f5a',av:'cake',cv:'nantes',bio:'Nantes 💙 Maman de Noé. Infirmière de nuit.',posts:[
+  ['16 déc.','[[Ça y est ! Sa longue mission à Rennes est finie : papa rentre à la maison pour de bon 🏡|retour]]',{ph:'nantesp',cm:[['y.marchand44','Enfin chez nous. Pour de bon.',11],['manon.nts','Enfin réunis !! Noé doit être fou de joie 🥹',7]]}],
+  ['12 nov.','[[Noé a 4 ans 🎂 Son papa a réussi à se libérer de sa mission à Rennes pour souffler les bougies avec nous.|noe]]',{ph:'cakep',cm:[['y.marchand44','Mes deux amours ❤️',19],['manon.nts','Joyeux anniversaire mon grand !',4]]}],
+  ['3 oct.','Encore un week-end sans lui. Vivement que cette mission à Rennes se termine 😔',{cm:[['y.marchand44','Bientôt, promis ❤️',2]]}]]},
+ 'y.marchand44':{c:3,n:'Y. Marchand',col:'#4f63a0',av:'nantes',bio:'[[Papa de Noé 💙 · Nantes · Membre depuis 2019|compte2]]',posts:[['17 déc.','Enfin chez moi.',{cm:[['sarah.grn','❤️',0]]}]]},
 
  'chloe.vrn':{c:4,n:'Chloé Vernet',col:'#7a5ac9',av:'laptop',cv:'laptop',bio:'Cheffe de projet.',posts:[
   ['11 déc.','Séminaire à Lyon tout le week-end, très studieux !',{cm:[['nathan.grd','Bon courage ma chérie ❤️',1]]}]],arch:[['11 déc.','[[Week-end au soleil avec @max.riviera|archmax]]. Personne ne sait, chut.']]},
@@ -173,7 +190,7 @@ const P={
  'clara.ptt':{c:6,n:'Clara Petit',col:'#4f63a0',av:'flowers',cv:'flowers',bio:'Infirmière. Grande sœur de @lea.ptt.',posts:[['20 déc.','Léa, si tu lis ça, rappelle-moi s’il te plaît.',{cm:[['zoe.ill','Elle m’avait parlé d’une résidence d’artistes… je ne sais plus où.',6]]}]]},
  'atelier_ecume':{c:6,n:'Résidence L’Écume',col:'#1f7a8c',av:'cliffs',cv:'cliffs',bio:'Résidence d’artistes face à la mer. Pas de réseau, c’est le principe.',posts:[['17 déc.','Nos résidents d’hiver arrivent demain, [[par le bateau de 8 h 30 au départ de Quiberon|bateau]]. Phare, tempêtes et encre de Chine au programme.',{ph:'cliffp'}]]}
 };
-const PHC=[["archi", "Architectural drawings (Unsplash)", "Sergey Zolkin", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Architectural_drawings_%28Unsplash%29.jpg"], ["board", "Tableau noir avec maths à Thiès - 01", "GastelEtzwane", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Tableau_noir_avec_maths_%C3%A0_Thi%C3%A8s_-_01.jpg"], ["books", "Old books on a shelf (Unsplash)", "Roman Kraft", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Old_books_on_a_shelf_%28Unsplash%29.jpg"], ["cat", "Cat napping by the window (Unsplash)", "Yanko Peyankov", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Cat_napping_by_the_window_%28Unsplash%29.jpg"], ["cat2", "Cat August 2010-3", "Alvesgaspar", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Cat_August_2010-3.jpg"], ["cham", "Mont Blanc depuis Chamonix", "Aiguille", "CC0", "https://commons.wikimedia.org/wiki/File:Mont_Blanc_depuis_Chamonix.JPG"], ["cliffs", "Falaises Etretat", "Dooblem", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Falaises_Etretat.jpg"], ["console", "Game-Boy-Color-Yellow", "Evan-Amos", "Domaine public", "https://commons.wikimedia.org/wiki/File:Game-Boy-Color-Yellow.jpg"], ["consoles", "Consoles-computerspielemuseum", "Hanno Böck", "CC0", "https://commons.wikimedia.org/wiki/File:Consoles-computerspielemuseum.jpg"], ["cook", "Woman prepares vegetables in kitchen with cutting board and knife during meal preparation", "Shixart1985", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Woman_prepares_vegetables_in_kitchen_with_cutting_board_and_knife_during_meal_preparation.jpg"], ["flowers", "Tulip-bouquet-vienna (Unsplash)", "Gábor Juhász", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Tulip-bouquet-vienna_%28Unsplash%29.jpg"], ["gloves", "Football goalkeeper gloves Select 34", "Santeri Viinamäki", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Football_goalkeeper_gloves_Select_34.jpg"], ["gym", "Pair of 8kg dumbbells (Unsplash)", "Cyril Saulnier", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Pair_of_8kg_dumbbells_%28Unsplash%29.jpg"], ["hosp", "Corridor in Arrowe Park Hospital", "Rodhullandemu", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Corridor_in_Arrowe_Park_Hospital.jpg"], ["knit", "Knitting needles", "Danielle Keller", "Domaine public", "https://commons.wikimedia.org/wiki/File:Knitting_needles.jpg"], ["laptop", "Laptop on a desk (Unsplash)", "Aleksi Tappura", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Laptop_on_a_desk_%28Unsplash%29.jpg"], ["lens", "Long-lens camera in close-up (Unsplash)", "Matthew Hamilton", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Long-lens_camera_in_close-up_%28Unsplash%29.jpg"], ["lyon", "Lyon basilique de fourvière", "Imbolcus", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Lyon_basilique_de_fourvi%C3%A8re.jpg"], ["mtl", "Montreal Winter Snowing", "Wiki-asd-97", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Montreal_Winter_Snowing.jpg"], ["nice", "Promenade des Anglais (22261311858)", "piet theisohn", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Promenade_des_Anglais_%2822261311858%29.jpg"], ["nice2", "Nice Sunset2", "miketnorton", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Nice_Sunset2.jpg"], ["office", "Laptop on a neat desk (Unsplash)", "Norbert Levajsics", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Laptop_on_a_neat_desk_%28Unsplash%29.jpg"], ["palais", "Feux du Palais", "Patrice78500", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Feux_du_Palais.jpg"], ["palais2", "Belle-ile Le Palais entree du port et sa citadelle", "Remi Jouan", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Belle-ile_Le_Palais_entree_du_port_et_sa_citadelle.JPG"], ["pitch", "Football pitch", "LensEye Media", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Football_pitch.jpg"], ["risotto", "Risotto alla Milanese", "Number55", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Risotto_alla_Milanese.JPG"], ["shop", "Used Consoles in Retro Game Camp Dungeon", "Ominae", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Used_Consoles_in_Retro_Game_Camp_Dungeon.jpg"], ["sketch", "Pencil shavings on a notebook (Unsplash)", "Angelina Litvin", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Pencil_shavings_on_a_notebook_%28Unsplash%29.jpg"], ["toys", "Wooden toys (cropped)", "Pratheepps", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Wooden_toys_%28cropped%29.JPG"], ["wheel", "Ship's Wheel (28095240538)", "daryl_mitchell", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Ship%27s_Wheel_%2828095240538%29.jpg"]];
+const PHC=[["board", "Tableau noir avec maths à Thiès - 01", "GastelEtzwane", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Tableau_noir_avec_maths_%C3%A0_Thi%C3%A8s_-_01.jpg"], ["books", "Old books on a shelf (Unsplash)", "Roman Kraft", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Old_books_on_a_shelf_%28Unsplash%29.jpg"], ["cat", "Cat napping by the window (Unsplash)", "Yanko Peyankov", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Cat_napping_by_the_window_%28Unsplash%29.jpg"], ["cat2", "Cat August 2010-3", "Alvesgaspar", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Cat_August_2010-3.jpg"], ["cham", "Mont Blanc depuis Chamonix", "Aiguille", "CC0", "https://commons.wikimedia.org/wiki/File:Mont_Blanc_depuis_Chamonix.JPG"], ["cliffs", "Falaises Etretat", "Dooblem", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Falaises_Etretat.jpg"], ["console", "Game-Boy-Color-Yellow", "Evan-Amos", "Domaine public", "https://commons.wikimedia.org/wiki/File:Game-Boy-Color-Yellow.jpg"], ["consoles", "Consoles-computerspielemuseum", "Hanno Böck", "CC0", "https://commons.wikimedia.org/wiki/File:Consoles-computerspielemuseum.jpg"], ["cook", "Woman prepares vegetables in kitchen with cutting board and knife during meal preparation", "Shixart1985", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Woman_prepares_vegetables_in_kitchen_with_cutting_board_and_knife_during_meal_preparation.jpg"], ["flowers", "Tulip-bouquet-vienna (Unsplash)", "Gábor Juhász", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Tulip-bouquet-vienna_%28Unsplash%29.jpg"], ["gloves", "Football goalkeeper gloves Select 34", "Santeri Viinamäki", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Football_goalkeeper_gloves_Select_34.jpg"], ["gym", "Pair of 8kg dumbbells (Unsplash)", "Cyril Saulnier", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Pair_of_8kg_dumbbells_%28Unsplash%29.jpg"], ["hosp", "Corridor in Arrowe Park Hospital", "Rodhullandemu", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Corridor_in_Arrowe_Park_Hospital.jpg"], ["knit", "Knitting needles", "Danielle Keller", "Domaine public", "https://commons.wikimedia.org/wiki/File:Knitting_needles.jpg"], ["laptop", "Laptop on a desk (Unsplash)", "Aleksi Tappura", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Laptop_on_a_desk_%28Unsplash%29.jpg"], ["lens", "Long-lens camera in close-up (Unsplash)", "Matthew Hamilton", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Long-lens_camera_in_close-up_%28Unsplash%29.jpg"], ["lyon", "Lyon basilique de fourvière", "Imbolcus", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Lyon_basilique_de_fourvi%C3%A8re.jpg"], ["mtl", "Montreal Winter Snowing", "Wiki-asd-97", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Montreal_Winter_Snowing.jpg"], ["nice", "Promenade des Anglais (22261311858)", "piet theisohn", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Promenade_des_Anglais_%2822261311858%29.jpg"], ["nice2", "Nice Sunset2", "miketnorton", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Nice_Sunset2.jpg"], ["office", "Laptop on a neat desk (Unsplash)", "Norbert Levajsics", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Laptop_on_a_neat_desk_%28Unsplash%29.jpg"], ["palais", "Feux du Palais", "Patrice78500", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Feux_du_Palais.jpg"], ["palais2", "Belle-ile Le Palais entree du port et sa citadelle", "Remi Jouan", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Belle-ile_Le_Palais_entree_du_port_et_sa_citadelle.JPG"], ["pitch", "Football pitch", "LensEye Media", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Football_pitch.jpg"], ["risotto", "Risotto alla Milanese", "Number55", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Risotto_alla_Milanese.JPG"], ["shop", "Used Consoles in Retro Game Camp Dungeon", "Ominae", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Used_Consoles_in_Retro_Game_Camp_Dungeon.jpg"], ["sketch", "Pencil shavings on a notebook (Unsplash)", "Angelina Litvin", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Pencil_shavings_on_a_notebook_%28Unsplash%29.jpg"], ["toys", "Wooden toys (cropped)", "Pratheepps", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Wooden_toys_%28cropped%29.JPG"], ["wheel", "Ship's Wheel (28095240538)", "daryl_mitchell", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Ship%27s_Wheel_%2828095240538%29.jpg"], ["cake", "Happy birthday candles (Unsplash)", "Stephanie McCabe", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Happy_birthday_candles_%28Unsplash%29.jpg"], ["empty", "Empty apartment room with extension cord", "aismallard", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Empty_apartment_room_with_extension_cord.jpg"], ["nantes", "Château des ducs de Bretagne Nantes 01", "jean-louis Zimmermann", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_des_ducs_de_Bretagne_Nantes_01.jpg"], ["rennes", "La Place des Lices - Rennes - 03", "Erwan Corre", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:La_Place_des_Lices_-_Rennes_-_03.jpg"]];
 const M={
  w0:{f:'Nadia Ferhat',a:'nadia@pistes.fr',s:'Ta méthode, petit rappel',d:'14 déc.',b:`Salut Alex,
 
@@ -224,17 +241,19 @@ Je vous ai transféré ma conversation privée avec le vendeur, vous la trouvere
 
 Merci d’avance,
 Marc (@marc.dms)`},
- c3:{c:3,f:'Dorian Faure',a:'dorian.f@velomail.fr',s:'Mission bien payée',d:'17 déc.',b:`Salut,
+ c3:{c:3,f:'Lina Haddad',a:'lina.haddad@pigeonmail.fr',s:'Il a disparu le lendemain de nos 3 ans',d:'17 déc.',b:`Bonsoir,
 
-Ma copine Emma (@emma.lrt) est bizarre depuis une semaine, elle ne répond plus à mes messages.
+Mardi, on fêtait nos trois ans avec Yanis (@yanis.mrc). Mercredi matin, il est parti au travail comme d’habitude. Le soir, la moitié de l’appartement était vide. Son compte Flux est supprimé, son numéro ne répond plus.
 
-Je veux que tu installes une appli espion sur son téléphone pour lire ses conversations. Je peux te le passer pendant qu’elle dort. Je paie le double de ton tarif.
+Trois ans. Je ne connais même pas sa mère : il allait la voir « à Nantes, un week-end sur deux, parce qu’elle est malade ».
 
-Je t’ai transféré nos derniers messages (messagerie de Flux), tu verras qu’elle est bizarre.
+J’ai pensé me connecter à sa banque en ligne avec un ancien code qu’il m’avait donné. Ma sœur m’a dit que c’était illégal, alors je ne l’ai pas fait. Je vous envoie seulement le relevé de notre compte commun, qui est aussi à mon nom.
 
-C’est quand tu veux.
+Je vous ai aussi transféré nos derniers messages (messagerie de Flux). Mon profil : @lina.hdd.
 
-Dorian`},
+Je veux juste comprendre.
+
+Lina`,doc:'releve'},
  c4:{c:4,f:'Nathan Girard',a:'nathan.girard@pigeonmail.fr',s:'Je veux juste la vérité',d:'18 déc.',b:`Bonsoir,
 
 Le week-end dernier, ma compagne Chloé (@chloe.vrn) était « en séminaire à Lyon ». Depuis, elle est distante, elle évite mes appels. Samedi soir, elle m’a envoyé cette photo, « la vue de son hôtel ».
@@ -277,13 +296,15 @@ Sophie`},
 Merci, vraiment.
 
 Marc`},
- ok3:{f:'Dorian Faure',a:'dorian.f@velomail.fr',s:'Re : Mission bien payée',d:'18 déc.',b:`Ok… J’ai lu ce que tu m’as envoyé sur la loi. Et j’ai vu son post : elle rendait un projet d’école.
+ ok3:{f:'Lina Haddad',a:'lina.haddad@pigeonmail.fr',s:'Re : Il a disparu le lendemain de nos 3 ans',d:'18 déc.',b:`J’ai lu votre rapport trois fois.
 
-Je lui ai juste demandé comment elle allait. Elle m’a répondu en dix minutes.
+Puis j’ai écrit à Sarah. Elle ne savait rien. Pour elle, Yanis était « en mission à Rennes » depuis trois ans, et rentrait un week-end sur deux.
 
-Merci de m’avoir dit non.
+On a parlé deux heures au téléphone. Deux femmes, le même homme, la même histoire de « mère malade ». Elle l’a mis dehors ce soir.
 
-Dorian`},
+Je ne sais pas encore ce que je ressens. Mais au moins, je sais. Merci.
+
+Lina`},
  ok4:{f:'Nathan Girard',a:'nathan.girard@pigeonmail.fr',s:'Merci pour votre honnêteté',d:'19 déc.',b:`Ça fait mal, mais je préfère savoir. Je vais lui parler calmement à son retour.
 
 Merci de l’avoir fait sans fouiller dans son téléphone. Je n’aurais pas voulu ça.
@@ -572,13 +593,22 @@ function rMail(b){
     <div class="mr sc">${m?readMsg(m):`<div class="mempty"><div>${SV.empty}<br>Sélectionne un message pour le lire</div></div>`}</div>
    </div></div>`;
 }
+function releve(){
+  const L=[['02/11','VIR SALAIRE · Y. MARCHAND','','2 140,00'],['02/11','VIR SALAIRE · L. HADDAD','','1 980,00'],['03/11','PRLV LOYER · RENNES CENTRE IMMOBILIER','1 150,00',''],['05/11','CB CARREFOUR CITY RENNES','62,40',''],
+   ['06/11','[[CB SNCF CONNECT · RENNES > NANTES (A/R)|train]]','46,00',''],['07/11','[[CB JOUECLUB NANTES ATLANTIS|jouet]]','54,90',''],['07/11','CB BOULANGERIE DU CHATEAU NANTES','8,20',''],['09/11','PRLV FREE MOBILE','19,99',''],
+   ['11/11','CB SNCF CONNECT · RENNES > NANTES (A/R)','46,00',''],['12/11','[[VIR SEPA ÉMIS · Y. MARCHAND → S. GARNIER · « Pour Noé 4 ans 🎂 »|garnier]]','150,00',''],['14/11','CB PHARMACIE SAINTE-ANNE RENNES','12,30',''],
+   ['20/11','CB SNCF CONNECT · RENNES > NANTES (A/R)','46,00',''],['21/11','CB CREPERIE LE BOUFFAY NANTES','31,50',''],['24/11','CB RESTAURANT LE PICCADILLY RENNES','58,00',''],['27/11','CB FNAC RENNES','19,99','']];
+  return `<div class="bank"><div class="bkh"><b>Banque Horizon</b><span>Relevé de compte n° 11</span></div><div class="bki"><div><small>Titulaires</small>M. Yanis MARCHAND ou Mme Lina HADDAD</div><div><small>Compte joint</small>FR76 •••• •••• •••• 4521</div><div><small>Période</small>du 01/11 au 30/11</div></div>
+  <table><thead><tr><th>Date</th><th>Opération</th><th>Débit (€)</th><th>Crédit (€)</th></tr></thead><tbody>${L.map(([d,o,db,cr])=>`<tr><td>${d}</td><td>${rich(o)}</td><td>${db}</td><td>${cr}</td></tr>`).join('')}</tbody></table>
+  <div class="bkf">Document transmis par Mme Lina Haddad, cotitulaire du compte. Aucune donnée n’a été obtenue sans son accord.</div></div>`;
+}
 function readMsg(m){
   const me=m.me,from=me?nm():m.f,addr=me?nm().toLowerCase()+'@pistes.fr':m.a,to=me?`${m.f} <${m.a}>`:'moi';
   return `<div class="rb"><button data-back="1" class="mback">${SV.back}Retour</button><button data-rep="1">${SV.reply}Répondre</button><button data-mt="fwd">${SV.fwdm}Transférer</button><button data-mt="arch">${SV.arch}Archiver</button><button data-mt="del">${SV.del}Supprimer</button></div>
   <div class="ms"><h2>${esc(m.s.replaceAll('Alex',nm()))}</h2>
   <div class="snd">${avM(from,1)}<div class="who"><b>${esc(from)}</b> <span>&lt;${esc(addr)}&gt;</span><small>À : ${esc(to)}</small></div><time>${esc(m.d)} · ${mtime(m.id)}</time></div>
   <div class="body">${rich(m.b.replaceAll('Alex',nm()))}</div>
-  ${m.ph?`<div class="att">${SV.img}<div><b>IMG_${2000+num(m.ph)%8000}.jpg</b><small>${(1+num(m.ph)%30/10).toFixed(1).replace('.',',')} Mo · pièce jointe</small></div></div>${photo(m.ph)}`:''}
+  ${m.ph?`<div class="att">${SV.img}<div><b>IMG_${2000+num(m.ph)%8000}.jpg</b><small>${(1+num(m.ph)%30/10).toFixed(1).replace('.',',')} Mo · pièce jointe</small></div></div>${photo(m.ph)}`:''}${m.doc==='releve'?`<div class="att">${SV.clip}<div><b>Releve_compte_joint_novembre.pdf</b><small>184 Ko · pièce jointe</small></div></div>${releve()}`:''}
   ${m.c!=null?report(m.c):''}</div>`;
 }
 function report(k){
@@ -606,12 +636,7 @@ function submit(f){
   }else{
     const id='r'+k+'_'+Date.now();
     let t;
-    if(k===3)t={f:'Nadia Ferhat',a:'nadia@pistes.fr',s:'Alex, sérieusement ?',b:`J’ai vu ton brouillon de réponse à Dorian. Installer une appli espion ou deviner le mot de passe de quelqu’un sans son accord, c’est illégal, et c’est exactement ce qu’on ne fait jamais.
-
-Réécris-lui.
-
-Nadia`};
-    else if(right)t={f:c.cl,a:M[c.mails[0]].a,s:'Re : il me faut une preuve',b:`Je crois que vous avez raison sur la personne. Mais la preuve que vous m’envoyez ne suffit pas, je ne peux rien faire avec.
+    if(right)t={f:c.cl,a:M[c.mails[0]].a,s:'Re : il me faut une preuve',b:`Je crois que vous avez raison sur la personne. Mais la preuve que vous m’envoyez ne suffit pas, je ne peux rien faire avec.
 
 ${c.need}
 
@@ -630,12 +655,12 @@ Pouvez-vous revérifier ? (Réputation −1)`}}
 /* ---- Navigateur + Flux ---- */
 let fq='',fp=null,fBack=[],fFwd=[],fLoad=false,fTab='pub',lbS=null;const fFol=new Set();
 const avail=()=>Object.keys(P).filter(h=>P[h].c<=Math.max(S.arrived,0));
-function av(h,big){const p=P[h];if(!p)return `<span class="av${big?' xl':''}" style="background:${hcol(h)}">${esc(h.replace(/[^a-z]/gi,'').slice(0,1).toUpperCase())}</span>`;
+function av(h,big){const p=P[h];if(p?.del||h==='Compte supprimé')return `<span class="av${big?' xl':''}" style="background:#c4c4cc">?</span>`;if(!p)return `<span class="av${big?' xl':''}" style="background:${hcol(h)}">${esc(h.replace(/[^a-z]/gi,'').slice(0,1).toUpperCase())}</span>`;
   return p.av?`<span class="av ph${big?' xl':''}"><img src="photos/${p.av}.jpg" alt="" loading="lazy"></span>`:`<span class="av${big?' xl':''}" style="background:${p.col}">${esc(ini(p.n))}</span>`}
 function cmts(cm){
   if(!cm||!cm.length)return '';
-  return `<div class="cms"><div class="cmh">${cm.length} commentaire${cm.length>1?'s':''}</div>${cm.map(([w,t,l],i)=>{const q=P[w];
-    return `<div class="cm">${av(w)}<div class="cb"><div class="bub"><b ${q?`class="men" role="link" tabindex="0" data-h="${w}"`:''}>${esc(q?q.n:w)}</b>${q?'':`<small> @${esc(w)}</small>`}<div>${rich(t)}</div></div><div class="cmf"><span>${['2 h','5 h','1 j','2 j','3 j'][(i*2+t.length)%5]}</span><span>J’aime${l?` · ${l}`:''}</span><span>Répondre</span></div></div></div>`}).join('')}
+  return `<div class="cms"><div class="cmh">${cm.length} commentaire${cm.length>1?'s':''}</div>${cm.map(([w,t,l],i)=>{const q=P[w]&&!P[w].del?P[w]:null;if(P[w]?.del)w='Compte supprimé';
+    return `<div class="cm">${av(w)}<div class="cb"><div class="bub"><b ${q?`class="men" role="link" tabindex="0" data-h="${w}"`:''}>${esc(q?q.n:w)}</b>${q||w==='Compte supprimé'?'':`<small> @${esc(w)}</small>`}<div>${rich(t)}</div></div><div class="cmf"><span>${['2 h','5 h','1 j','2 j','3 j'][(i*2+t.length)%5]}</span><span>J’aime${l?` · ${l}`:''}</span><span>Répondre</span></div></div></div>`}).join('')}
     <div class="cmi"><span class="av me" style="background:${hcol(nm())}">${esc(ini(nm()))}</span><span class="fake">Écrire un commentaire…</span></div></div>`;
 }
 const num=h=>[...h].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);
@@ -665,6 +690,8 @@ function rFlux(b){
   else if(fp?.startsWith('__dm:')){h+=rDM(fp.slice(5))}
   else if(fp==='__credits'){
     h+=`<div class="fcard pad cred"><h4>Crédits photos</h4><p class="hint">Toutes les photos du jeu sont des photos réelles sous licence libre, hébergées sur Wikimedia Commons. Les personnes et les comptes du jeu sont fictifs : les photos n’ont aucun lien avec les auteurs ni avec les lieux réels.</p>${PHC.map(([k,f,a,l,u])=>`<a class="crl" href="${u}" target="_blank" rel="noopener"><img src="photos/${k}.jpg" alt="" loading="lazy"><span><b>${esc(f)}</b><small>${esc(a)} · ${esc(l)}</small></span></a>`).join('')}</div>`;
+  }else if(fp&&P[fp]&&P[fp].del){
+    h+=`<div class="fcard pad gone"><div class="gi">?</div><h3>Ce compte n’existe plus</h3><p class="hint">Le lien que vous avez suivi est peut-être rompu, ou le compte @${esc(fp)} a été supprimé.</p><button class="pbtn" data-home="1">Retour à l’accueil</button></div>`;
   }else if(fp&&P[fp]){
     const p=P[fp],nh=num(fp),fol=fFol.has(fp);
     h+=`<div class="fcard"><div class="cover${p.cv?' img':''}" style="--c:${p.col}">${p.cv?`<img src="photos/${p.cv}.jpg" alt="">`:''}</div><div class="prf"><div class="top">${av(fp,1)}<span class="pbt">${(()=>{const dk=dmOn().find(k=>DMS[k].w===fp&&DMS[k].q);return dk?`<button class="fmsg" data-dmo="${dk}">Message</button>`:''})()}<button class="fol${fol?' on':''}" data-fol="${fp}">${fol?'Abonné':'Suivre'}</button></span></div>
@@ -737,10 +764,15 @@ const DMS={
  dylan:{c:2,w:'dylan.fcr',st:'Actif il y a 12 min',q:[
   ['Bonjour Dylan, vous jouez au FC Rivière avec Kevin Morel ?',['Ouais c’est notre gardien. Pourquoi ? Il a fait une connerie ? 😅']],
   ['Est-ce qu’il vend des choses sur Flux ?',['Kevin ? Il vend tout et n’importe quoi 😂','[[Il a un deuxième compte pour ça je crois, il nous a jamais dit le nom|deux]]','Il est toujours au club le samedi, impossible de le rater. Bon après je veux pas d’embrouilles hein.']]]},
- dorian:{c:3,w:'emma.lrt',o:'dorian.f',sh:'Dorian Faure',st:'Actif il y a 3 j',end:'Distribué',m:[
-  ['d','Lun. 14 déc., 22:41'],['a','T’es où ?'],['a','Tu réponds plus ?'],['b','À l’atelier de l’école, je t’ai dit, rendu le 22 😵'],['a','Avec qui ?'],['b','Toute la promo. On est 30.'],['a','T’as mis 14 min à répondre.'],
-  ['d','Mar. 15 déc., 02:12'],['b','[[Dorian je t’aime mais j’ai besoin de bosser. Je mets mon téléphone en avion jusqu’au rendu. On se voit le 22 ❤️|emma2]]'],
-  ['d','Mer. 16 déc., 23:55'],['a','Pourquoi ton téléphone est éteint'],['a','Réponds'],['a','Je sais que tu me caches quelque chose']]},
+ lina:{c:3,w:'yanis.mrc',o:'lina.hdd',sh:'Lina Haddad',st:'',blk:1,m:[
+  ['d','Ven. 4 déc., 18:02'],['b','Je pars chez ma mère ce week-end, elle va pas bien 😔'],['a','Encore ? Ça fait deux week-ends sur quatre…'],['a','Je peux venir avec toi cette fois ? J’aimerais tellement la rencontrer'],['b','Non, elle est pas prête à rencontrer quelqu’un. Bientôt, promis ❤️'],
+  ['d','Mar. 15 déc., 12:30'],['a','3 ans aujourd’hui ❤️❤️❤️'],['b','3 ans… merci pour tout Lina.'],['a','« Merci pour tout » ? On dirait un adieu 😂'],['b','Haha non. Ce soir 20 h, resto ❤️',{r:'❤️'}],
+  ['d','Mer. 16 déc., 18:47'],['a','Yanis ?? Où sont tes affaires ?'],['a','L’appart est à moitié vide'],['a','Réponds-moi stp'],['s','Ce compte n’existe plus.']]},
+ nour:{c:3,w:'nour.bk',st:'Actif il y a 5 min',q:[
+  ['Bonjour Nour, je travaille pour Lina. Vous connaissiez bien Yanis ?',['Trois ans que je le voyais toutes les semaines…','Et en fait je le connaissais pas du tout, apparemment 😶','Il était adorable avec Lina. Sauf qu’il disparaissait un week-end sur deux, « chez sa mère à Nantes ».']],
+  ['Vous avez déjà rencontré sa mère ?',['Jamais. Personne. Lina non plus.','[[Une fois, je l’ai entendu au téléphone dire « papa arrive bientôt, mon grand ». Il m’a dit que c’était son filleul.|filleul]]','Sur le coup j’ai trouvé ça mignon. Maintenant ça me glace.']]]},
+ immo:{c:3,w:'immo_rennes',st:'Répond en général en 1 jour',q:[
+  ['Bonjour, je travaille pour Mme Haddad, cotitulaire du bail rue Saint-Michel. M. Marchand a-t-il donné son congé ?',['Bonjour. Nous ne communiquons pas d’informations personnelles sur nos locataires, ni de nouvelle adresse.','Nous pouvons en revanche confirmer à la cotitulaire du bail que [[le préavis de M. Marchand a été envoyé le 13 novembre|preavis]].','Mme Haddad peut nous appeler pour la suite, le bail reste valable pour elle.']]]},
  maman:{c:4,w:'martine.vrn',st:'Actif il y a 1 j',q:[
   ['Bonjour Madame, je travaille avec Nathan, le compagnon de Chloé. Chloé était-elle chez vous le week-end du 12 ?',['Bonjour Monsieur. Non hélas.','[[Elle devait venir déjeuner le samedi mais elle a annulé, à cause d’un séminaire à Lyon.|maman]]','Il y a un souci avec Chloé ? Nathan est un garçon tellement gentil…']]]},
  mireille:{c:5,w:'mireille.d',st:'Actif il y a 3 h',q:[
@@ -784,9 +816,9 @@ function dmMsgs(k){const d=DMS[k];if(d.m)return d.m;
 function rDM(k){
   const d=DMS[k],p=P[d.w],ms=dmMsgs(k),me=d.o||null;
   const nm2=w=>w==='a'?(me?P[me].n:nm()):p.n;
-  let h=`<div class="fcard dmv"><div class="dmh"><button data-dml="1" aria-label="Retour aux messages">${SV.back}</button>${av(d.w)}<div class="dmn"><b>${esc(p.n)}</b><small>${d.blk?'Compte indisponible':esc(d.st)}</small></div><span class="dmi"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l3 3-2 2.2a12 12 0 007.7 7.7l2.2-2 3 3-2.2 2.5C10.6 19.4 4.6 13.4 4.1 5.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div>`;
+  let h=`<div class="fcard dmv"><div class="dmh"><button data-dml="1" aria-label="Retour aux messages">${SV.back}</button>${av(d.w)}<div class="dmn"><b>${esc(p.del?'Utilisateur Flux':p.n)}</b><small>${d.blk?(P[d.w].del?'Compte supprimé':'Compte indisponible'):esc(d.st)}</small></div><span class="dmi"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l3 3-2 2.2a12 12 0 007.7 7.7l2.2-2 3 3-2.2 2.5C10.6 19.4 4.6 13.4 4.1 5.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div>`;
   if(d.sh)h+=`<div class="dmsh">Conversation transférée par <b>${esc(d.sh)}</b>, depuis sa propre messagerie. Lecture seule.</div>`;
-  h+=`<div class="dmpro">${av(d.w,1)}<b>${esc(p.n)}</b><small>@${esc(d.w)} · Flux</small><button class="men" data-h="${d.w}">Voir le profil</button></div><div class="dmb">`;
+  h+=`<div class="dmpro">${av(d.w,1)}<b>${esc(p.del?'Utilisateur Flux':p.n)}</b><small>@${esc(d.w)} · Flux</small><button class="men" data-h="${d.w}">Voir le profil</button></div><div class="dmb">`;
   ms.forEach((x,i)=>{const [w,t,o]=x;
     if(w==='d'){h+=`<div class="dmd">${esc(t)}</div>`;return}
     if(w==='s'){h+=`<div class="dmsys">${esc(t)}</div>`;return}
@@ -796,7 +828,7 @@ function rDM(k){
   const lastW=ms.filter(x=>x[0]==='a'||x[0]==='b').pop();
   if(!d.blk&&lastW&&lastW[0]==='a'&&!(dmA&&dmA.k===k))h+=`<div class="dmseen">${esc(d.end||'Vu')}</div>`;
   h+='</div>';
-  if(d.sh||d.blk)h+=`<div class="dmf ro">${d.blk?'Ce compte a bloqué '+esc(d.sh.split(' ')[0])+'.':'Tu ne peux pas écrire dans une conversation transférée.'}</div>`;
+  if(d.sh||d.blk)h+=`<div class="dmf ro">${d.blk?(P[d.w].del?'Conversation transférée par '+esc(d.sh)+'. Lecture seule.':'Ce compte a bloqué '+esc(d.sh.split(' ')[0])+'.'):'Tu ne peux pas écrire dans une conversation transférée.'}</div>`;
   else{const asked=S.dm[k]||[],left=d.q.map((q,i)=>i).filter(i=>!asked.includes(i)),busy=dmA&&dmA.k===k;
     h+=`<div class="dmf">${left.length?`<div class="dmsug">${left.map(i=>`<button data-dmq="${k}|${i}" ${busy?'disabled':''}>${esc(plain(d.q[i][0]))}</button>`).join('')}</div>`:'<div class="dmdone">Tu as posé toutes tes questions.</div>'}<div class="dmin"><span>Votre message…</span><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-7z" fill="currentColor"/></svg></div></div>`}
   return h+'</div>';
@@ -805,7 +837,7 @@ function rDMList(){
   const ks=dmOn().reverse();
   return `<div class="fcard dml"><div class="dmlh"><h4>Messages</h4><span class="hint">${nm()}</span></div>${ks.length?ks.map(k=>{const d=DMS[k],ms=dmMsgs(k).filter(x=>x[0]==='a'||x[0]==='b'),l=ms[ms.length-1],u=!!d.m&&!S.dmSeen.includes(k);
     const pv=l?(l[0]==='a'?(d.o?'':'Vous : '):'')+(l[2]?.ph?'Photo':plain(l[1])):(d.q?'Écrire un message…':'');
-    return `<button class="dmit${u?' u':''}" data-dmo="${k}">${av(d.w)}<span><b>${esc(P[d.w].n)}</b>${d.sh?`<em>transférée par ${esc(d.sh.split(' (')[0])}</em>`:''}<small>${esc(pv)}</small></span>${u?'<i class="dot"></i>':''}</button>`}).join(''):'<p class="hint" style="padding:0 16px 14px">Aucun message.</p>'}</div>`;
+    return `<button class="dmit${u?' u':''}" data-dmo="${k}">${av(d.w)}<span><b>${esc(P[d.w].del?'Utilisateur Flux':P[d.w].n)}</b>${d.sh?`<em>transférée par ${esc(d.sh.split(' (')[0])}</em>`:''}<small>${esc(pv)}</small></span>${u?'<i class="dot"></i>':''}</button>`}).join(''):'<p class="hint" style="padding:0 16px 14px">Aucun message.</p>'}</div>`;
 }
 function dmAsk(k,qi){
   if(dmA)return;const d=DMS[k];(S.dm[k]=S.dm[k]||[]).push(qi);save();
@@ -1011,7 +1043,7 @@ function init(){
 let playSec=0;setInterval(()=>{if(document.visibilityState==='visible'&&S.started){playSec+=10;const m=playSec/60;if([5,15,30,60].includes(m))track('temps-'+m+'min')}},10000);
 function start(d){
   if(d&&d.v)S=Object.assign(fresh(),d);
-  else{try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v)S=Object.assign(fresh(),j)}catch(e){}}
+  else{try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v){S=Object.assign(fresh(),j);S.clues=S.clues.filter(k=>CL[k]);S.seen=S.seen.filter(h=>P[h]);S.dmSeen=S.dmSeen.filter(k=>DMS[k])}}catch(e){}}
   window.claude?.hot?.snapshot?.(()=>S);
   init();
   if(window.Room)bindRoom();else addEventListener('room-ready',bindRoom);
