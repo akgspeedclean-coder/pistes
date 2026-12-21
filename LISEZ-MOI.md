@@ -35,3 +35,7 @@ Sur téléphone, « Ajouter à l'écran d'accueil » le transforme en icône, co
 Les statistiques sont anonymes : pas de nom, pas d'e-mail, pas de cookies.
 Tu sais combien de personnes jouent, quand et combien de temps, mais pas qui elles sont.
 GoatCounter est gratuit pour un usage personnel ou non commercial.
+
+## Photos
+
+Les photos du jeu sont de vraies photos sous licence libre (CC0, CC BY, CC BY-SA, domaine public), venant de Wikimedia Commons. La liste complète des auteurs et des licences est dans le jeu : Navigateur → bas de la page Flux → « Crédits photos ». Les personnes et comptes du jeu sont fictifs.

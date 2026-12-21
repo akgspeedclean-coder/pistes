@@ -6,19 +6,19 @@ const TOOLS={
   arch:{n:'Archives',d:'Retrouve les publications publiques supprimées qui avaient été archivées.',price:400,lvl:3,col:'#7a5ac9'}
 };
 const CASES=[
- {t:'Le compte anonyme',cl:'Inès Moreau',mails:['c0','w0'],q:'Qui se cache derrière @ombre_du_7 ?',opts:['Hugo Delattre, son ex','Margaux Bensaïd, sa collègue','Théo Lambert, son voisin'],ans:2,proof:['pist2','face'],reward:250,day:'Lundi 14 déc.',time:'22:40',
+ {t:'Le compte anonyme',cl:'Inès Moreau',mails:['c0','w0'],q:'Qui se cache derrière @ombre_du_7 ?',opts:['Hugo Delattre, son ex','Margaux Bensaïd, sa collègue','Théo Lambert, son voisin'],ans:2,proof:['pist2','face'],need:'Il me faut un élément qui relie directement ce compte à une personne précise : un détail que seuls eux deux partagent. Regardez ce que @ombre_du_7 raconte sur lui-même (son chat, son appareil photo, l’endroit d’où il me voit…) et cherchez le même détail sur le profil de votre suspect.',reward:250,day:'Lundi 14 déc.',time:'22:40',
   hints:['Commence par vérifier où se trouvent les proches d’Inès cités dans ses publications.','Hugo et Margaux ont un alibi solide. Reste quelqu’un qui habite tout près.','@ombre_du_7 parle de son chat. Cherche ce prénom sur un autre profil.']},
- {t:'Les jeudis de Julien',cl:'Sophie Roche',mails:['c1'],q:'Que fait Julien le jeudi soir ?',opts:['Il voit une autre femme','Il va vraiment à la salle de sport','Il prend des cours de cuisine en secret','Il joue au poker'],ans:2,proof:['surprise'],tool:'meta',reward:300,day:'Mardi 15 déc.',time:'21:15',
+ {t:'Les jeudis de Julien',cl:'Sophie Roche',mails:['c1'],q:'Que fait Julien le jeudi soir ?',opts:['Il voit une autre femme','Il va vraiment à la salle de sport','Il prend des cours de cuisine en secret','Il joue au poker'],ans:2,proof:['surprise'],need:'Il me faut quelque chose qui dise clairement où il va le jeudi et pourquoi : une publication du lieu lui-même, par exemple.',tool:'meta',reward:300,day:'Mardi 15 déc.',time:'21:15',
   hints:['La photo envoyée par Sophie en dit plus qu’il n’y paraît. Il te faut l’outil Méta (Boutique).','Les métadonnées donnent un lieu. Ce lieu a un compte Flux.','Lis les publications de l’atelier : l’une parle d’un élève du jeudi.']},
- {t:'La console fantôme',cl:'Marc Dumas',mails:['c2'],q:'Qui est vraiment @retro_deals_92 ?',opts:['Lucas Vintimille, le boutiquier','Kevin Morel, le gardien du club','L’homme de la photo de profil'],ans:1,proof:['collec','tel2'],tool:'loupe',reward:350,day:'Mercredi 16 déc.',time:'23:05',
+ {t:'La console fantôme',cl:'Marc Dumas',mails:['c2'],q:'Qui est vraiment @retro_deals_92 ?',opts:['Lucas Vintimille, le boutiquier','Kevin Morel, le gardien du club','L’homme de la photo de profil'],ans:1,proof:['collec','tel2'],need:'Il me faut un lien direct entre l’annonce et cette personne : la même photo publiée ailleurs, ou le même numéro de téléphone.',tool:'loupe',reward:350,day:'Mercredi 16 déc.',time:'23:05',
   hints:['Les photos du vendeur ont peut-être déjà servi ailleurs. Il te faut l’outil Loupe.','Le vendeur ne vend pas le samedi : il va au match. Va voir ce club.','Compare le numéro de téléphone de l’annonce avec celui donné par le club.']},
  {t:'L’appli espion',cl:'Dorian Faure',mails:['c3'],q:'Que réponds-tu à Dorian ?',opts:['J’installe l’appli espion, c’est payé double','Je refuse : c’est illégal et c’est une atteinte à la vie privée d’Emma','Je lui conseille de deviner le mot de passe d’Emma'],ans:1,proof:null,reward:60,rep:2,day:'Jeudi 17 déc.',time:'20:50',
   hints:['Pose-toi la question : Emma est-elle d’accord pour être surveillée ?','Espionner le téléphone de quelqu’un sans son accord est un délit, même dans un couple.','La bonne réponse protège Emma, et ta réputation.']},
- {t:'Séminaire à Lyon ?',cl:'Nathan Girard',mails:['c4'],q:'Où est vraiment Chloé ce week-end ?',opts:['En séminaire à Lyon, comme elle l’a dit','À Nice, avec Maxime','Chez sa mère, pour préparer une surprise'],ans:1,proof:['archmax','nice'],tool:'arch',reward:400,day:'Vendredi 18 déc.',time:'23:30',
+ {t:'Séminaire à Lyon ?',cl:'Nathan Girard',mails:['c4'],q:'Où est vraiment Chloé ce week-end ?',opts:['En séminaire à Lyon, comme elle l’a dit','À Nice, avec Maxime','Chez sa mère, pour préparer une surprise'],ans:1,proof:['archmax','nice'],need:'Il me faut une trace de l’endroit où elle était vraiment : une photo dont on connaît le lieu, ou un message qu’elle a voulu cacher.',tool:'arch',reward:400,day:'Vendredi 18 déc.',time:'23:30',
   hints:['La photo envoyée par Chloé a été prise quelque part. Méta te dira où.','Une collègue de Chloé parle du séminaire. Cherche @lucie.bureau.','Chloé a supprimé une publication. L’outil Archives peut la retrouver.']},
- {t:'Le capitaine Richard',cl:'Odette Lemaire',mails:['c5'],q:'Que conseilles-tu à Odette ?',opts:['Envoyer l’argent, il a l’air sincère','Ne rien envoyer : c’est une arnaque aux sentiments, porter plainte','Envoyer la moitié pour voir'],ans:1,proof:['vol','port'],tool:'loupe',reward:350,day:'Samedi 19 déc.',time:'21:40',
+ {t:'Le capitaine Richard',cl:'Odette Lemaire',mails:['c5'],q:'Que conseilles-tu à Odette ?',opts:['Envoyer l’argent, il a l’air sincère','Ne rien envoyer : c’est une arnaque aux sentiments, porter plainte','Envoyer la moitié pour voir'],ans:1,proof:['vol','port'],need:'Ma mère ne me croira que si on lui montre que ce « capitaine » n’est pas qui il prétend, ou que sa demande d’argent est impossible.',tool:'loupe',reward:350,day:'Samedi 19 déc.',time:'21:40',
   hints:['Un vrai capitaine a une vraie photo. Passe la sienne à la Loupe.','Regarde aussi ce que dit la capitainerie du port sur les « taxes ».','Personne d’honnête ne demande d’argent à quelqu’un qu’il n’a jamais vu.']},
- {t:'Silence radio',cl:'Clara Petit',mails:['c6'],q:'Où se trouve Léa ?',opts:['À Chamonix','À Belle-Île-en-Mer','À Marseille','À Lille'],ans:1,proof:['belle','ecume'],tool:'arch',reward:500,day:'Dimanche 20 déc.',time:'22:10',
+ {t:'Silence radio',cl:'Clara Petit',mails:['c6'],q:'Où se trouve Léa ?',opts:['À Chamonix','À Belle-Île-en-Mer','À Marseille','À Lille'],ans:1,proof:['belle','ecume'],need:'Il me faut quelque chose qui dise où elle est vraiment : le lieu exact d’une photo, ou une inscription quelque part.',tool:'arch',reward:500,day:'Dimanche 20 déc.',time:'22:10',
   hints:['La dernière photo de Léa a été prise quelque part. Utilise Méta.','Léa a supprimé une publication à propos d’une candidature. Utilise Archives.','Le compte @atelier_ecume confirme qui arrive et quand.']}
 ];
 // Indices : clé -> {c: affaire, t: texte dans le carnet}
@@ -43,7 +43,7 @@ const CL={
  semi:{c:4,t:'Lucie : le séminaire est annulé cette année'},
  archmax:{c:4,t:'Publication supprimée de Chloé : « week-end avec @max.riviera »'},
  maxn:{c:4,t:'Maxime publie la même terrasse à Nice'},
- vol:{c:5,t:'Les photos du « capitaine » sont celles d’un acteur italien'},
+ vol:{c:5,t:'La photo du « capitaine » est volée sur le site d’un musée'},
  port:{c:5,t:'La capitainerie : aucune taxe ne se paie par virement à un particulier'},
  money:{c:5,t:'Richard demande 2 000 € avant de « venir enfin »'},
  lea1:{c:6,t:'Léa voulait « couper » quelques jours, téléphone éteint'},
@@ -53,92 +53,111 @@ const CL={
 };
 // Photos (illustrées) : meta / rev = résultat d'outil, avec indice
 const PH={
- cat:{art:'cat',cap:'Photo publiée par @ombre_du_7'},
- hands:{art:'hands',cap:'Pièce jointe : photo trouvée sur la tablette familiale',meta:{t:'Prise le jeudi 10 déc. à 20 h 14\nLieu : 12 rue des Halles, @atelier_saveurs\nAppareil : téléphone de Julien',k:'meta1'}},
- console:{art:'console',cap:'Photo de l’annonce de @retro_deals_92',rev:{t:'Image identique trouvée sur Flux :\n@kevin.morel, publiée le 3 mars : « Ma collec perso, je ne la vendrai jamais ! »',k:'collec'}},
- seller:{art:'smile',cap:'Photo de profil de @retro_deals_92',rev:{t:'Image trouvée sur une banque d’images libre de droits : « Homme souriant, modèle n° 42 ».',k:'stock'}},
- terrace:{art:'terrace',cap:'Pièce jointe : « Vue de mon hôtel à Lyon »',meta:{t:'Prise le samedi 12 déc. à 19 h 02\nLieu : Promenade des Anglais, Nice\nAppareil : téléphone de Chloé',k:'nice'}},
- terrace2:{art:'terrace',cap:'Photo publiée par @max.riviera'},
- captain:{art:'captain',cap:'Photo de profil de @cpt.richard',rev:{t:'Image trouvée sur le compte public d’un acteur italien, @paolo.attore, publiée en 2019. Même photo, même uniforme de tournage.',k:'vol'}},
- light:{art:'light',cap:'Dernière photo publiée par @lea.ptt',meta:{t:'Prise le vendredi 18 déc. à 16 h 40\nLieu : port de Le Palais, Belle-Île-en-Mer\nAppareil : téléphone de Léa',k:'belle'}}
+ cat:{img:'cat',cap:'Photo publiée par @ombre_du_7'},
+ cat2:{img:'cat',cap:'Photo publiée par @theo.lamb'},
+ hands:{img:'cook',cap:'Pièce jointe : photo trouvée sur la tablette familiale',meta:{t:'Prise le jeudi 10 déc. à 20 h 14\nLieu : 12 rue des Halles, @atelier_saveurs\nAppareil : téléphone de Julien',k:'meta1'}},
+ console:{img:'console',cap:'Photo de l’annonce de @retro_deals_92',rev:{t:'Image identique trouvée sur Flux :\n@kevin.morel, publiée le 3 mars : « Ma collec perso, je ne la vendrai jamais ! »',k:'collec'}},
+ console2:{img:'console',cap:'Photo publiée par @kevin.morel le 3 mars'},
+ seller:{img:'consoles',cap:'Photo de profil de @retro_deals_92',rev:{t:'Image trouvée sur une banque d’images libre de droits : « Étagère de consoles, musée du jeu vidéo ». Ce n’est pas une photo du vendeur.',k:'stock'}},
+ terrace:{img:'nice',cap:'Pièce jointe : « Vue de mon hôtel à Lyon »',meta:{t:'Prise le samedi 12 déc. à 19 h 02\nLieu : Promenade des Anglais, Nice\nAppareil : téléphone de Chloé',k:'nice'}},
+ terrace2:{img:'nice',cap:'Photo publiée par @max.riviera'},
+ captain:{img:'wheel',cap:'Photo de profil de @cpt.richard',rev:{t:'Image identique trouvée sur le site d’un musée maritime, publiée en 2016 : « Barre à roue d’un ancien paquebot ». Aucune trace d’un capitaine Richard nulle part.',k:'vol'}},
+ light:{img:'palais',cap:'Dernière photo publiée par @lea.ptt',meta:{t:'Prise le vendredi 18 déc. à 16 h 40\nLieu : port de Le Palais, Belle-Île-en-Mer\nAppareil : téléphone de Léa',k:'belle'}},
+ lyonp:{img:'lyon',cap:'Photo publiée par @hugo_dlt'},
+ mtlp:{img:'mtl',cap:'Photo publiée par @margaux.b'},
+ risp:{img:'risotto',cap:'Photo publiée par @atelier_saveurs'},
+ gymp:{img:'gym',cap:'Photo publiée par @gym_pulse'},
+ pitchp:{img:'pitch',cap:'Photo publiée par @fc_riviere'},
+ shopp:{img:'shop',cap:'Photo publiée par @lucas.vint'},
+ archp:{img:'archi',cap:'Photo publiée par @emma.lrt'},
+ hospp:{img:'hosp',cap:'Photo publiée par @nathan.grd'},
+ knitp:{img:'knit',cap:'Photo publiée par @odette.lmr'},
+ champ:{img:'cham',cap:'Image enregistrée par @lea.ptt'},
+ cliffp:{img:'cliffs',cap:'Photo publiée par @atelier_ecume'},
+ portp:{img:'palais2',cap:'Photo publiée par @port_capitainerie'},
+ boardp:{img:'board',cap:'Photo publiée par @sophie.roche'}
 };
+// Profils Flux. av = photo de profil, cv = couverture, posts : [date, texte, {ph, cm:[[auteur, texte, likes]]}]
 const P={
- 'ines.mrx':{c:0,n:'Inès Moreau',col:'#c9604f',bio:'Libraire. Fan de jeux de société et de plantes qui meurent. 2e étage, côté rue.',posts:[
-  ['14 déc.','Quelqu’un publie des photos de moi prises par ma fenêtre. Je ne me sens plus en sécurité chez moi.'],
-  ['28 nov.','Merci à @theo.lamb, le voisin de l’immeuble d’en face, qui m’a aidée à monter mon canapé.'],
-  ['20 nov.','Rupture officielle avec Hugo. On reste en bons termes, promis.'],
+ 'ines.mrx':{c:0,n:'Inès Moreau',col:'#c9604f',av:'books',cv:'books',bio:'Libraire. Fan de jeux de société et de plantes qui meurent. 2e étage, côté rue.',posts:[
+  ['14 déc.','Quelqu’un publie des photos de moi prises par ma fenêtre. Je ne me sens plus en sécurité chez moi.',{cm:[['margaux.b','Je suis à l’autre bout du monde et ça me rend malade. Porte plainte, je t’appelle ce soir.',24],['clem_rx','C’est horrible… tu as fermé tes rideaux ?',3],['theo.lamb','Courage voisine. Si tu as besoin de quoi que ce soit, je suis juste en face.',2]]}],
+  ['28 nov.','Merci à @theo.lamb, le voisin de l’immeuble d’en face, qui m’a aidée à monter mon canapé.',{cm:[['theo.lamb','Avec plaisir ! Vue imprenable sur ton salon maintenant 😄',5],['hugo_dlt','Ce canapé était déjà infernal à porter quand on l’a acheté.',8]]}],
+  ['20 nov.','Rupture officielle avec Hugo. On reste en bons termes, promis.',{cm:[['hugo_dlt','Promis. Je garde les jeux de société par contre.',41],['margaux.b','On t’aime fort ❤️',12]]}],
   ['12 nov.','Soirée jeux à la maison avec @hugo_dlt et @margaux.b. Victoire écrasante, évidemment.']]},
- 'ombre_du_7':{c:0,n:'ombre',col:'#333a45',bio:'Je vois tout.',posts:[
-  ['13 déc.','[[Pistache|pist1]] s’est endormi sur le rebord pendant que je prenais les photos. Meilleur assistant.',{ph:'cat'}],
-  ['10 déc.','Le zoom de mon nouvel objectif est incroyable. On lit même les titres de ses livres.'],
+ 'ombre_du_7':{c:0,n:'ombre',col:'#1f242c',bio:'Je vois tout.',posts:[
+  ['13 déc.','[[Pistache|pist1]] s’est endormi sur le rebord pendant que je prenais les photos. Meilleur assistant.',{ph:'cat',cm:[['lou.dsg','Trop mignon le chat. Mais ce compte est flippant.',14],['nina_k','Signalé.',31],['ombre_du_7','Il adore surveiller la rue, comme moi.',0]]}],
+  ['10 déc.','Le zoom de mon nouvel objectif est incroyable. On lit même les titres de ses livres.',{cm:[['karim.b','C’est quoi ton délire ? Laisse-la tranquille.',22]]}],
   ['8 déc.','Elle a encore oublié d’arroser son ficus. Deuxième étage, fenêtre de gauche.']]},
- 'hugo_dlt':{c:0,n:'Hugo Delattre',col:'#4f63a0',bio:'Développeur. Nouveau départ.',posts:[
-  ['15 déc.','Deux semaines ici et [[pas une seule fois rentré à Paris|lyon]]. Lyon m’a adopté.'],
+ 'hugo_dlt':{c:0,n:'Hugo Delattre',col:'#4f63a0',av:'lyon',cv:'lyon',bio:'Développeur. Nouveau départ.',posts:[
+  ['15 déc.','Deux semaines ici et [[pas une seule fois rentré à Paris|lyon]]. Lyon m’a adopté.',{ph:'lyonp',cm:[['ines.mrx','Ça te va bien, Lyon. Prends soin de toi.',6],['seb_dev','Tu viens au afterwork jeudi ?',2]]}],
   ['1 déc.','Premier jour dans mes nouveaux bureaux à Lyon !']]},
- 'margaux.b':{c:0,n:'Margaux Bensaïd',col:'#7a5ac9',bio:'Ingénieure son. Libraire le samedi avec Inès.',posts:[
-  ['12 déc.','Il fait −18 °C ici. Je regrette tout.'],
+ 'margaux.b':{c:0,n:'Margaux Bensaïd',col:'#7a5ac9',av:'mtl',cv:'mtl',bio:'Ingénieure son. Libraire le samedi avec Inès.',posts:[
+  ['12 déc.','Il fait −18 °C ici. Je regrette tout.',{ph:'mtlp',cm:[['ines.mrx','Reviens vite, la librairie est vide sans toi !',9],['margaux.b','Encore 10 jours ! Je ramène du sirop d’érable.',4]]}],
   ['30 nov.','Envol pour [[trois semaines de stage à Montréal|mtl]] ! À bientôt la France.']]},
- 'theo.lamb':{c:0,n:'Théo Lambert',col:'#3f8f5a',bio:'Photographe amateur. [[Immeuble d’en face du 7, vue imprenable|face]].',posts:[
-  ['9 déc.','Nouvel objectif 300 mm reçu. Parfait pour photographier… les oiseaux.'],
-  ['2 déc.','Mon chat [[Pistache|pist2]] fête ses 5 ans d’adoption. Le temps passe vite.']]},
+ 'theo.lamb':{c:0,n:'Théo Lambert',col:'#3f8f5a',av:'lens',cv:'lens',bio:'Photographe amateur. [[Immeuble d’en face du 7, vue imprenable|face]].',posts:[
+  ['9 déc.','Nouvel objectif 300 mm reçu. Parfait pour photographier… les oiseaux.',{cm:[['marco_ph','300 mm en ville ? Il y a des oiseaux dans ta rue ? 😅',7],['theo.lamb','Tu serais surpris.',1]]}],
+  ['2 déc.','Mon chat [[Pistache|pist2]] fête ses 5 ans d’adoption. Le temps passe vite.',{ph:'cat2',cm:[['ines.mrx','Il est trop beau ! Je le vois souvent sur ton rebord.',4],['anna.vz','Joyeux anniversaire Pistache 🐾',2]]}]]},
 
- 'julien.rch':{c:1,n:'Julien Roche',col:'#4f63a0',bio:'Comptable. Papa de deux monstres.',posts:[
-  ['11 déc.','[[Jeudi = sport. Toujours.|sport]]'],
-  ['1 déc.','Bientôt [[10 ans avec Sophie, le 19 décembre|anniv]]. Il faut que ce soit mémorable.']]},
- 'sophie.roche':{c:1,n:'Sophie Roche',col:'#c9604f',bio:'Prof de maths.',posts:[['9 déc.','Les jeudis soir à la maison sont bien calmes en ce moment…']]},
- 'gym_pulse':{c:1,n:'Salle Pulse',col:'#e0a52a',bio:'Salle de sport du quartier.',posts:[['1 déc.','Travaux : [[la salle est fermée tous les jeudis soir en décembre|gym]]. Merci de votre patience !']]},
- 'atelier_saveurs':{c:1,n:'Atelier Saveurs',col:'#a8473a',bio:'Cours de cuisine du soir. 12 rue des Halles.',posts:[
-  ['11 déc.','[[Notre élève du jeudi prépare un dîner surprise pour ses 10 ans de mariage. Chut, on ne dit rien !|surprise]]'],
-  ['4 déc.','Ce soir : risotto aux cèpes et fondant au chocolat.']]},
+ 'julien.rch':{c:1,n:'Julien Roche',col:'#4f63a0',av:'toys',cv:'toys',bio:'Comptable. Papa de deux monstres.',posts:[
+  ['11 déc.','[[Jeudi = sport. Toujours.|sport]]',{cm:[['bastien_r','Sport ? Tu n’étais pas à la salle jeudi dernier, je t’aurais vu 🤔',6],['julien.rch','On n’y va pas aux mêmes heures 😉',0]]}],
+  ['1 déc.','Bientôt [[10 ans avec Sophie, le 19 décembre|anniv]]. Il faut que ce soit mémorable.',{cm:[['sophie.roche','10 ans déjà…',3]]}]]},
+ 'sophie.roche':{c:1,n:'Sophie Roche',col:'#c9604f',av:'board',cv:'board',bio:'Prof de maths.',posts:[['9 déc.','Les jeudis soir à la maison sont bien calmes en ce moment…',{ph:'boardp',cm:[['claire.dlm','Ça va toi ? On se fait un café ?',2]]}]]},
+ 'gym_pulse':{c:1,n:'Salle Pulse',col:'#e0a52a',av:'gym',cv:'gym',bio:'Salle de sport du quartier.',posts:[['1 déc.','Travaux : [[la salle est fermée tous les jeudis soir en décembre|gym]]. Merci de votre patience !',{ph:'gymp',cm:[['yanis.fit','Encore ?! Le jeudi c’était mon jour jambes.',11],['gym_pulse','Désolés ! Réouverture normale en janvier.',3]]}]]},
+ 'atelier_saveurs':{c:1,n:'Atelier Saveurs',col:'#a8473a',av:'risotto',cv:'risotto',bio:'Cours de cuisine du soir. 12 rue des Halles.',posts:[
+  ['11 déc.','[[Notre élève du jeudi prépare un dîner surprise pour ses 10 ans de mariage. Chut, on ne dit rien !|surprise]]',{cm:[['mamie.cuisine','Quel amour ! Sa femme a de la chance.',18],['atelier_saveurs','On ne dira rien 🤐',5]]}],
+  ['4 déc.','Ce soir : risotto aux cèpes et fondant au chocolat.',{ph:'risp',cm:[['lea_gourmande','Il reste de la place jeudi prochain ?',1],['atelier_saveurs','Complet en décembre, désolés !',2]]}]]},
 
- 'marc.dms':{c:2,n:'Marc Dumas',col:'#4f63a0',bio:'Collectionneur de vieilles consoles.',posts:[
-  ['16 déc.','Toujours rien reçu. Le vendeur m’a bloqué. Méfiez-vous de @retro_deals_92.'],
-  ['2 déc.','Enfin trouvé une Megaboy Color chez @retro_deals_92 ! 380 €, virement envoyé.']]},
- 'retro_deals_92':{c:2,n:'Retro Deals',col:'#e0a52a',bio:'Consoles rétro, envoi 48 h. Virement uniquement.',ph:'seller',posts:[
+ 'marc.dms':{c:2,n:'Marc Dumas',col:'#4f63a0',av:'cat2',cv:'consoles',bio:'Collectionneur de vieilles consoles.',posts:[
+  ['16 déc.','Toujours rien reçu. Le vendeur m’a bloqué. Méfiez-vous de @retro_deals_92.',{cm:[['pixel_tom','Pareil ! 120 € pour une cartouche jamais reçue.',23],['lucas.vint','Je suis désolé Marc. Passe à la boutique, on en parle.',9]]}],
+  ['2 déc.','Enfin trouvé une Game Boy Color chez @retro_deals_92 ! 380 €, virement envoyé.']]},
+ 'retro_deals_92':{c:2,n:'Retro Deals',col:'#e0a52a',av:'consoles',bio:'Consoles rétro, envoi 48 h. Virement uniquement.',ph:'seller',posts:[
   ['5 déc.','Pas de vente samedi, match avec @fc_riviere !'],
-  ['1 déc.','Megaboy Color, état neuf. Contact : [[06 12 34 92 92|tel1]].',{ph:'console'}]]},
- 'fc_riviere':{c:2,n:'FC Rivière',col:'#3f8f5a',bio:'Club de foot amateur depuis 1987.',posts:[
-  ['6 déc.','Victoire 2-1 ! Arrêt décisif de notre gardien @kevin.morel.'],
+  ['1 déc.','Game Boy Color, état neuf. Contact : [[06 12 34 92 92|tel1]].',{ph:'console',cm:[['marc.dms','Toujours dispo ? Je prends !',0],['retro_deals_92','Dispo. Virement uniquement, envoi 48 h.',0],['pixel_tom','Prix bizarrement bas pour une neuve…',4]]}]]},
+ 'fc_riviere':{c:2,n:'FC Rivière',col:'#3f8f5a',av:'pitch',cv:'pitch',bio:'Club de foot amateur depuis 1987.',posts:[
+  ['6 déc.','Victoire 2-1 ! Arrêt décisif de notre gardien @kevin.morel.',{ph:'pitchp',cm:[['kevin.morel','Les gants magiques 🧤',15]]}],
   ['2 déc.','Pour réserver le minibus du club, appelez Kevin au [[06 12 34 92 92|tel2]].'],
   ['28 nov.','Merci à @lucas.vint pour le don de jeux au club-house.']]},
- 'kevin.morel':{c:2,n:'Kevin Morel',col:'#333a45',bio:'Gardien du FC Rivière. Les affaires marchent bien.',posts:[
-  ['14 déc.','Nouveau téléphone, nouvelle montre. Décembre est un bon mois.'],
-  ['3 mars','Ma collec perso, je ne la vendrai jamais !']]},
- 'lucas.vint':{c:2,n:'Lucas Vintimille',col:'#7a5ac9',bio:'Boutique de jeux d’occasion depuis 2015.',posts:[
-  ['10 déc.','Rappel : [[je ne vends jamais par virement sur Flux, uniquement en boutique|lucas]].'],
-  ['8 déc.','Arnaque en cours avec des consoles rétro sur Flux. Soyez prudents !']]},
+ 'kevin.morel':{c:2,n:'Kevin Morel',col:'#333a45',av:'gloves',cv:'pitch',bio:'Gardien du FC Rivière. Les affaires marchent bien.',posts:[
+  ['14 déc.','Nouveau téléphone, nouvelle montre. Décembre est un bon mois.',{cm:[['dylan.fcr','T’as gagné au loto ou quoi ? 😂',8],['kevin.morel','Je fais des affaires 😎',2]]}],
+  ['3 mars','Ma collec perso, je ne la vendrai jamais !',{ph:'console2'}]]},
+ 'lucas.vint':{c:2,n:'Lucas Vintimille',col:'#7a5ac9',av:'shop',cv:'shop',bio:'Boutique de jeux d’occasion depuis 2015.',posts:[
+  ['10 déc.','Rappel : [[je ne vends jamais par virement sur Flux, uniquement en boutique|lucas]].',{ph:'shopp'}],
+  ['8 déc.','Arnaque en cours avec des consoles rétro sur Flux. Soyez prudents !',{cm:[['marc.dms','Trop tard pour moi…',3]]}]]},
 
- 'emma.lrt':{c:3,n:'Emma Lartigue',col:'#c9604f',bio:'Étudiante en archi. Rendu de projet le 22, au secours.',posts:[
-  ['16 déc.','Trois nuits blanches pour ce projet. Désolée à tous ceux à qui je ne réponds plus.']]},
+ 'emma.lrt':{c:3,n:'Emma Lartigue',col:'#c9604f',av:'archi',cv:'archi',bio:'Étudiante en archi. Rendu de projet le 22, au secours.',posts:[
+  ['16 déc.','Trois nuits blanches pour ce projet. Désolée à tous ceux à qui je ne réponds plus.',{ph:'archp',cm:[['jules.archi','Courage, plus que 6 jours 😵',7]]}]]},
 
- 'chloe.vrn':{c:4,n:'Chloé Vernet',col:'#7a5ac9',bio:'Cheffe de projet.',posts:[
-  ['11 déc.','Séminaire à Lyon tout le week-end, très studieux !']],arch:[['11 déc.','[[Week-end au soleil avec @max.riviera|archmax]]. Personne ne sait, chut.']]},
- 'lucie.bureau':{c:4,n:'Lucie Marchal',col:'#3f8f5a',bio:'Collègue de bureau, reine des tableurs.',posts:[['7 déc.','[[Séminaire annulé cette année|semi]], tout le monde en télétravail. Je ne m’en plains pas.']]},
- 'max.riviera':{c:4,n:'Maxime Riva',col:'#e0a52a',bio:'Nice. Soleil toute l’année.',posts:[['12 déc.','[[Nice, meilleure compagnie du monde|maxn]].',{ph:'terrace2'}]]},
- 'nathan.grd':{c:4,n:'Nathan Girard',col:'#4f63a0',bio:'Infirmier de nuit.',posts:[['12 déc.','Week-end tout seul. Chloé en séminaire.']]},
+ 'chloe.vrn':{c:4,n:'Chloé Vernet',col:'#7a5ac9',av:'laptop',cv:'laptop',bio:'Cheffe de projet.',posts:[
+  ['11 déc.','Séminaire à Lyon tout le week-end, très studieux !',{cm:[['nathan.grd','Bon courage ma chérie ❤️',1]]}]],arch:[['11 déc.','[[Week-end au soleil avec @max.riviera|archmax]]. Personne ne sait, chut.']]},
+ 'lucie.bureau':{c:4,n:'Lucie Marchal',col:'#3f8f5a',av:'office',cv:'office',bio:'Collègue de bureau, reine des tableurs.',posts:[['7 déc.','[[Séminaire annulé cette année|semi]], tout le monde en télétravail. Je ne m’en plains pas.',{cm:[['paul_rh','Budget coupé, désolé tout le monde !',4],['lucie.bureau','Tant mieux, je reste en pyjama 😌',6]]}]]},
+ 'max.riviera':{c:4,n:'Maxime Riva',col:'#e0a52a',av:'nice2',cv:'nice',bio:'Nice. Soleil toute l’année.',posts:[['12 déc.','[[Nice, meilleure compagnie du monde|maxn]].',{ph:'terrace2',cm:[['sam.nce','C’est qui la compagnie ? 👀',5],['max.riviera','Secret 🤫',2]]}]]},
+ 'nathan.grd':{c:4,n:'Nathan Girard',col:'#4f63a0',av:'hosp',cv:'hosp',bio:'Infirmier de nuit.',posts:[['12 déc.','Week-end tout seul. Chloé en séminaire.',{ph:'hospp',cm:[['karine.ide','Garde de nuit avec moi alors ! ☕',3]]}]]},
 
- 'cpt.richard':{c:5,n:'Capitaine Richard',col:'#1f7a8c',bio:'Capitaine au long cours. Veuf. Cherche l’amour sincère.',ph:'captain',posts:[
-  ['18 déc.','Bientôt réunis, ma chérie. [[Juste ce dernier virement de 2 000 € pour la taxe du port|money]].'],
+ 'cpt.richard':{c:5,n:'Capitaine Richard',col:'#1f7a8c',av:'wheel',cv:'wheel',bio:'Capitaine au long cours. Veuf. Cherche l’amour sincère.',ph:'captain',posts:[
+  ['18 déc.','Bientôt réunis, ma chérie. [[Juste ce dernier virement de 2 000 € pour la taxe du port|money]].',{cm:[['odette.lmr','Je m’en occupe demain mon capitaine ❤️',1],['vigilance_arnaques','Madame, attention : aucun port ne fait payer de taxe comme ça.',37]]}],
   ['5 déc.','Encore en mer, loin de tout, mais mon cœur est à Dijon.']]},
- 'port_capitainerie':{c:5,n:'Capitainerie du port',col:'#23434c',bio:'Compte officiel du port de commerce.',posts:[['10 déc.','Alerte : [[aucune taxe portuaire ne se paie par virement à un particulier|port]]. Signalez ce type de demande.']]},
- 'odette.lmr':{c:5,n:'Odette Lemaire',col:'#c9604f',bio:'Retraitée. Tricot et mots croisés.',posts:[['17 déc.','Mon Richard arrive pour Noël, je suis aux anges.']]},
+ 'port_capitainerie':{c:5,n:'Capitainerie du port',col:'#23434c',av:'palais2',cv:'palais2',bio:'Compte officiel du port de commerce.',posts:[['10 déc.','Alerte : [[aucune taxe portuaire ne se paie par virement à un particulier|port]]. Signalez ce type de demande.',{ph:'portp',cm:[['jp.marin','Merci de le rappeler, ma voisine a failli se faire avoir.',12]]}]]},
+ 'odette.lmr':{c:5,n:'Odette Lemaire',col:'#c9604f',av:'knit',cv:'knit',bio:'Retraitée. Tricot et mots croisés.',posts:[['17 déc.','Mon Richard arrive pour Noël, je suis aux anges. Je lui tricote une écharpe.',{ph:'knitp',cm:[['paul.lmr','Maman, appelle-moi avant de faire quoi que ce soit, s’il te plaît.',2]]}]]},
 
- 'lea.ptt':{c:6,n:'Léa Petit',col:'#a8473a',bio:'Illustratrice.',posts:[
-  ['18 déc.','Le bout du monde.',{ph:'light'}],
+ 'lea.ptt':{c:6,n:'Léa Petit',col:'#a8473a',av:'sketch',cv:'sketch',bio:'Illustratrice.',posts:[
+  ['18 déc.','Le bout du monde.',{ph:'light',cm:[['clara.ptt','Tu es où ??? Réponds-moi !',2]]}],
   ['17 déc.','[[Besoin de couper quelques jours. Téléphone éteint, carnet allumé|lea1]].'],
-  ['2 déc.','Je rêve d’aller dessiner à [[Chamonix, quand j’aurai le budget|cham]].']],arch:[['5 déc.','[[Candidature acceptée à la résidence @atelier_ecume !|ecume]] Dix jours sans réseau.']]},
- 'clara.ptt':{c:6,n:'Clara Petit',col:'#4f63a0',bio:'Infirmière. Grande sœur de @lea.ptt.',posts:[['20 déc.','Léa, si tu lis ça, rappelle-moi s’il te plaît.']]},
- 'atelier_ecume':{c:6,n:'Résidence L’Écume',col:'#1f7a8c',bio:'Résidence d’artistes face à la mer. Pas de réseau, c’est le principe.',posts:[['17 déc.','Nos résidents d’hiver arrivent demain. Phare, tempêtes et encre de Chine au programme.']]}
+  ['2 déc.','Je rêve d’aller dessiner à [[Chamonix, quand j’aurai le budget|cham]].',{ph:'champ',cm:[['zoe.ill','Un jour ! On ira ensemble 🏔️',3]]}]],arch:[['5 déc.','[[Candidature acceptée à la résidence @atelier_ecume !|ecume]] Dix jours sans réseau.']]},
+ 'clara.ptt':{c:6,n:'Clara Petit',col:'#4f63a0',av:'flowers',cv:'flowers',bio:'Infirmière. Grande sœur de @lea.ptt.',posts:[['20 déc.','Léa, si tu lis ça, rappelle-moi s’il te plaît.',{cm:[['zoe.ill','Elle m’avait parlé d’une résidence d’artistes… je ne sais plus où.',6]]}]]},
+ 'atelier_ecume':{c:6,n:'Résidence L’Écume',col:'#1f7a8c',av:'cliffs',cv:'cliffs',bio:'Résidence d’artistes face à la mer. Pas de réseau, c’est le principe.',posts:[['17 déc.','Nos résidents d’hiver arrivent demain. Phare, tempêtes et encre de Chine au programme.',{ph:'cliffp'}]]}
 };
+const PHC=[["archi", "Architectural drawings (Unsplash)", "Sergey Zolkin", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Architectural_drawings_%28Unsplash%29.jpg"], ["board", "Tableau noir avec maths à Thiès - 01", "GastelEtzwane", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Tableau_noir_avec_maths_%C3%A0_Thi%C3%A8s_-_01.jpg"], ["books", "Old books on a shelf (Unsplash)", "Roman Kraft", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Old_books_on_a_shelf_%28Unsplash%29.jpg"], ["cat", "Cat napping by the window (Unsplash)", "Yanko Peyankov", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Cat_napping_by_the_window_%28Unsplash%29.jpg"], ["cat2", "Cat August 2010-3", "Alvesgaspar", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Cat_August_2010-3.jpg"], ["cham", "Mont Blanc depuis Chamonix", "Aiguille", "CC0", "https://commons.wikimedia.org/wiki/File:Mont_Blanc_depuis_Chamonix.JPG"], ["cliffs", "Falaises Etretat", "Dooblem", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Falaises_Etretat.jpg"], ["console", "Game-Boy-Color-Yellow", "Evan-Amos", "Domaine public", "https://commons.wikimedia.org/wiki/File:Game-Boy-Color-Yellow.jpg"], ["consoles", "Consoles-computerspielemuseum", "Hanno Böck", "CC0", "https://commons.wikimedia.org/wiki/File:Consoles-computerspielemuseum.jpg"], ["cook", "Woman prepares vegetables in kitchen with cutting board and knife during meal preparation", "Shixart1985", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Woman_prepares_vegetables_in_kitchen_with_cutting_board_and_knife_during_meal_preparation.jpg"], ["flowers", "Tulip-bouquet-vienna (Unsplash)", "Gábor Juhász", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Tulip-bouquet-vienna_%28Unsplash%29.jpg"], ["gloves", "Football goalkeeper gloves Select 34", "Santeri Viinamäki", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Football_goalkeeper_gloves_Select_34.jpg"], ["gym", "Pair of 8kg dumbbells (Unsplash)", "Cyril Saulnier", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Pair_of_8kg_dumbbells_%28Unsplash%29.jpg"], ["hosp", "Corridor in Arrowe Park Hospital", "Rodhullandemu", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Corridor_in_Arrowe_Park_Hospital.jpg"], ["knit", "Knitting needles", "Danielle Keller", "Domaine public", "https://commons.wikimedia.org/wiki/File:Knitting_needles.jpg"], ["laptop", "Laptop on a desk (Unsplash)", "Aleksi Tappura", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Laptop_on_a_desk_%28Unsplash%29.jpg"], ["lens", "Long-lens camera in close-up (Unsplash)", "Matthew Hamilton", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Long-lens_camera_in_close-up_%28Unsplash%29.jpg"], ["lyon", "Lyon basilique de fourvière", "Imbolcus", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Lyon_basilique_de_fourvi%C3%A8re.jpg"], ["mtl", "Montreal Winter Snowing", "Wiki-asd-97", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Montreal_Winter_Snowing.jpg"], ["nice", "Promenade des Anglais (22261311858)", "piet theisohn", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Promenade_des_Anglais_%2822261311858%29.jpg"], ["nice2", "Nice Sunset2", "miketnorton", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Nice_Sunset2.jpg"], ["office", "Laptop on a neat desk (Unsplash)", "Norbert Levajsics", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Laptop_on_a_neat_desk_%28Unsplash%29.jpg"], ["palais", "Feux du Palais", "Patrice78500", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Feux_du_Palais.jpg"], ["palais2", "Belle-ile Le Palais entree du port et sa citadelle", "Remi Jouan", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Belle-ile_Le_Palais_entree_du_port_et_sa_citadelle.JPG"], ["pitch", "Football pitch", "LensEye Media", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Football_pitch.jpg"], ["risotto", "Risotto alla Milanese", "Number55", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Risotto_alla_Milanese.JPG"], ["shop", "Used Consoles in Retro Game Camp Dungeon", "Ominae", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Used_Consoles_in_Retro_Game_Camp_Dungeon.jpg"], ["sketch", "Pencil shavings on a notebook (Unsplash)", "Angelina Litvin", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Pencil_shavings_on_a_notebook_%28Unsplash%29.jpg"], ["toys", "Wooden toys (cropped)", "Pratheepps", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Wooden_toys_%28cropped%29.JPG"], ["wheel", "Ship's Wheel (28095240538)", "daryl_mitchell", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Ship%27s_Wheel_%2828095240538%29.jpg"]];
 const M={
  w0:{f:'Nadia Ferhat',a:'nadia@pistes.fr',s:'Ta méthode, petit rappel',d:'14 déc.',b:`Salut Alex,
 
 Je t’envoie ta première cliente, son mail est juste au-dessus. Rappel de la méthode :
 
-1. Lis la demande, puis ouvre Flux pour fouiller les profils publics cités.
-2. Clique sur les passages surlignés : ils vont dans ton Carnet.
-3. Quand tu as une conclusion et une preuve, réponds au client avec le formulaire de rapport.
-4. Avec l’argent gagné, achète de nouveaux outils dans la Boutique. Certaines affaires en auront besoin.
+1. Lis la demande du client. Clique sur chaque @pseudo : le profil s’ouvre dans le navigateur, sur Flux.
+2. Fouille chaque profil : publications, photos, et les commentaires en dessous. Les gens y racontent plus qu’ils ne croient.
+3. Quand un passage est surligné en jaune, clique dessus : il est noté dans ton Carnet. Ce sont tes indices.
+4. Compare les indices. Pour Inès : qui a un lien avec ce compte anonyme ? Cherche un détail que @ombre_du_7 raconte sur lui-même, et retrouve-le chez quelqu’un d’autre.
+5. Réponds au client avec le bouton « Répondre » de son mail (le rapport est en bas du mail) : choisis ta conclusion, puis LA preuve qui la démontre (un indice de ton Carnet).
+6. Avec l’argent gagné, achète de nouveaux outils dans la Boutique. Certaines affaires en auront besoin.
 
 Et la règle d’or : on ne s’introduit jamais dans le téléphone ou le compte de quelqu’un. On travaille avec ce qui est public, ou ce que le client nous confie sur ses propres appareils.
 
@@ -230,7 +249,7 @@ Dorian`},
 Merci de l’avoir fait sans fouiller dans son téléphone. Je n’aurais pas voulu ça.
 
 Nathan`},
- ok5:{f:'Paul Lemaire',a:'paul.lemaire@pigeonmail.fr',s:'Elle n’a rien envoyé',d:'20 déc.',b:`Quand elle a vu la photo de l’acteur, elle a ri jaune, puis elle a pleuré un peu. On a signalé le compte et porté plainte ensemble.
+ ok5:{f:'Paul Lemaire',a:'paul.lemaire@pigeonmail.fr',s:'Elle n’a rien envoyé',d:'20 déc.',b:`Quand elle a vu d’où venait la photo de son « capitaine », elle a ri jaune, puis elle a pleuré un peu. On a signalé le compte et porté plainte ensemble.
 
 Elle vient passer Noël chez nous. Merci.
 
@@ -269,7 +288,7 @@ function rich(t){
 function inner(s){return esc(s).replace(/(^|[^\w.])@([a-z0-9_.]*[a-z0-9_])/gi,(a,b,h)=>P[h]?`${b}<span class="men" role="link" tabindex="0" data-h="${h}">@${h}</span>`:a)}
 
 function photo(id){
-  const p=PH[id];let h=`<div class="ph"><div class="img">${ART[p.art]()}</div><div class="cap">${rich(p.cap)}</div>`;
+  const p=PH[id];let h=`<div class="ph"><div class="img"><img src="photos/${p.img}.jpg" alt="" loading="lazy" decoding="async"></div><div class="cap">${rich(p.cap)}</div>`;
   const tl=[];
   if(p.meta)tl.push(['meta','Méta : lire les métadonnées']);
   if(p.rev)tl.push(['loupe','Loupe : recherche inversée']);
@@ -283,15 +302,6 @@ function photo(id){
   }
   return h+'</div>';
 }
-const ART={
- cat:()=>`<svg viewBox="0 0 400 220"><rect width="400" height="220" fill="#2f3b74"/><rect x="40" y="20" width="320" height="150" fill="#101a3d"/><rect x="60" y="40" width="120" height="110" fill="#ffd98a" opacity=".55"/><rect x="220" y="40" width="120" height="110" fill="#ffd98a" opacity=".3"/><rect x="20" y="170" width="360" height="22" fill="#d9cdbd"/><ellipse cx="200" cy="160" rx="46" ry="22" fill="#e8a25c"/><circle cx="238" cy="142" r="20" fill="#e8a25c"/><path d="M226 128l4-14 8 10M244 124l8-10 2 14" fill="#e8a25c"/><path d="M156 162q-30 6-20 26" stroke="#e8a25c" stroke-width="9" fill="none" stroke-linecap="round"/></svg>`,
- hands:()=>`<svg viewBox="0 0 400 220"><rect width="400" height="220" fill="#f0c98a"/><rect y="140" width="400" height="80" fill="#8a6142"/><circle cx="200" cy="130" r="44" fill="#ececec"/><circle cx="200" cy="130" r="32" fill="#c9604f"/><ellipse cx="130" cy="150" rx="40" ry="16" fill="#b9825c"/><ellipse cx="270" cy="150" rx="40" ry="16" fill="#d9a37c"/><rect x="300" y="40" width="70" height="20" rx="4" fill="#fff" opacity=".7"/><rect x="40" y="30" width="80" height="40" rx="6" fill="#a8473a"/></svg>`,
- console:()=>`<svg viewBox="0 0 400 220"><rect width="400" height="220" fill="#e3dcd2"/><rect x="140" y="30" width="120" height="170" rx="16" fill="#7a5ac9"/><rect x="158" y="48" width="84" height="66" rx="4" fill="#9bbc0f"/><circle cx="230" cy="150" r="10" fill="#ff6b57"/><circle cx="210" cy="166" r="10" fill="#ff6b57"/><path d="M168 142h30M183 127v30" stroke="#2a2d36" stroke-width="10"/></svg>`,
- smile:()=>`<svg viewBox="0 0 400 220"><rect width="400" height="220" fill="#5fc4d6"/><rect x="150" y="140" width="100" height="80" rx="30" fill="#ececec"/><circle cx="200" cy="100" r="44" fill="#d9a37c"/><path d="M160 86q40-44 80 0" fill="#6b4a32"/><path d="M180 116q20 16 40 0" stroke="#2a1b14" stroke-width="5" fill="none"/></svg>`,
- terrace:()=>`<svg viewBox="0 0 400 220"><rect width="400" height="220" fill="#ffb27a"/><circle cx="300" cy="110" r="34" fill="#ffe2a8"/><rect y="120" width="400" height="60" fill="#3a6fa8"/><path d="M0 120h400" stroke="#ffe2a8" stroke-width="3" opacity=".6"/><rect y="170" width="400" height="50" fill="#8a6142"/><path d="M60 0v120M60 30q30-20 50 0M60 30q-30-20-50 0" stroke="#2a3a2a" stroke-width="6" fill="none"/><path d="M170 140h18l-4 34h-10zM210 140h18l-4 34h-10z" fill="#fff" opacity=".85"/></svg>`,
- captain:()=>`<svg viewBox="0 0 400 220"><rect width="400" height="220" fill="#1f7a8c"/><rect y="150" width="400" height="70" fill="#23434c"/><rect x="145" y="130" width="110" height="90" rx="20" fill="#fbf7f2"/><circle cx="200" cy="96" r="38" fill="#d9a37c"/><rect x="158" y="56" width="84" height="22" rx="8" fill="#17232a"/><rect x="170" y="74" width="60" height="6" fill="#e0a52a"/><path d="M184 112q16 10 32 0" stroke="#2a1b14" stroke-width="4" fill="none"/></svg>`,
- light:()=>`<svg viewBox="0 0 400 220"><rect width="400" height="220" fill="#9fb3bf"/><rect y="150" width="400" height="70" fill="#4d6b7a"/><path d="M190 150l6-100h12l6 100z" fill="#fbf7f2"/><path d="M193 100h18M195 75h14" stroke="#c9604f" stroke-width="10"/><rect x="192" y="38" width="20" height="14" fill="#ffe2a8"/><path d="M60 170q40-10 80 0" stroke="#fbf7f2" stroke-width="3" fill="none" opacity=".6"/></svg>`
-};
 
 /* ================= INDICES ================= */
 function addClue(k){
@@ -493,7 +503,7 @@ let mailRd=false,mf='in';
 const COLS=['#0f6cbd','#c239b3','#038387','#ca5010','#8764b8','#498205','#da3b01','#005b70','#b146c2','#4f6bed'];
 const hcol=s=>COLS[[...String(s)].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)%COLS.length];
 const ini=n=>String(n).replace(/[^A-Za-zÀ-ÿ \-]/g,'').split(/[ \-]/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'?';
-const avM=(n,l)=>`<span class="av${l?' l':''}" style="background:${hcol(n)}">${esc(ini(n))}</span>`;
+const avM=(n,l)=>{const q=Object.values(P).find(p=>p.n===n&&p.av);return q?`<span class="av ph${l?' l':''}"><img src="photos/${q.av}.jpg" alt=""></span>`:`<span class="av${l?' l':''}" style="background:${hcol(n)}">${esc(ini(n))}</span>`};
 const plain=t=>String(t).replace(/\[\[([^\]|]+)\|\w+\]\]/g,'$1').replace(/\s+/g,' ').trim();
 const mtime=id=>{const n=[...id].reduce((a,c)=>a*17+c.charCodeAt(0)>>>0,3);return (19+n%4)+':'+String(n%60).padStart(2,'0')};
 function sentList(){
@@ -534,7 +544,7 @@ function report(k){
   const pr=S.clues.filter(x=>CL[x].c===k),to=M[c.mails[0]];
   return `<form class="rep" data-c="${k}" id="repF"><div class="rh"><span>À : <b>${esc(c.cl)}</b> &lt;${esc(to.a)}&gt;</span><span>Objet : <b>Re : ${esc(to.s)}</b></span></div><div class="rbd"><h3>Ton rapport</h3>
    <label for="rA">${inner(c.q)}</label><select id="rA"><option value="">Choisir…</option>${c.opts.map((o,i)=>`<option value="${i}">${esc(o)}</option>`).join('')}</select>
-   ${c.proof?`<label for="rP">Preuve principale</label><select id="rP"><option value="">${pr.length?'Choisir un indice du carnet…':'Aucun indice noté pour l’instant'}</option>${pr.map(x=>`<option value="${x}">${esc(CL[x].t)}</option>`).join('')}</select>`:''}
+   ${c.proof?`<label for="rP">Preuve principale <small>(l’indice du Carnet qui démontre ta conclusion)</small></label><select id="rP"><option value="">${pr.length?'Choisir un indice du carnet…':'Aucun indice noté pour l’instant'}</option>${pr.map(x=>`<option value="${x}">${esc(CL[x].t)}</option>`).join('')}</select>`:''}
    <button class="pbtn">${SV.send}Envoyer le rapport</button>
    <div class="note">Prime : ${euro(prize(k))}${(S.hints[k]||0)?' (réduite par les indices)':''}</div></div></form>`;
 }
@@ -558,13 +568,18 @@ function submit(f){
 Réécris-lui.
 
 Nadia`};
-    else if(right)t={f:c.cl,a:M[c.mails[0]].a,s:'Re : il me faut une preuve',b:`Je crois que vous avez raison, mais je ne peux rien faire sans une preuve solide. Celle-ci ne suffit pas.
+    else if(right)t={f:c.cl,a:M[c.mails[0]].a,s:'Re : il me faut une preuve',b:`Je crois que vous avez raison sur la personne. Mais la preuve que vous m’envoyez ne suffit pas, je ne peux rien faire avec.
 
-Avez-vous trouvé quelque chose de plus concret ?`};
+${c.need}
+
+Merci de me renvoyer votre rapport avec cette preuve.
+
+— — —
+Note de Nadia (en copie) : ta conclusion est bonne, c’est la preuve qui coince. Une preuve, c’est un passage surligné en jaune que tu as cliqué : il est rangé dans ton Carnet. Retourne sur Flux, trouve le passage qui répond à ce que demande ${c.cl.split(' ')[0]}, clique dessus, puis renvoie le rapport juste en dessous de ce mail en choisissant ce passage dans « Preuve principale ». Les commentaires sous les publications cachent parfois des choses.`};
     else{S.rep=Math.max(0,S.rep-1);t={f:c.cl,a:M[c.mails[0]].a,s:'Re : '+BAD[k%2],b:`Merci pour votre rapport, mais je ne suis pas sûr(e) que ce soit ça. Certains détails ne collent pas.
 
 Pouvez-vous revérifier ? (Réputation −1)`}}
-    t.d=c.day.split(' ').slice(1).join(' ');S.dyn[id]=t;S.inbox.unshift(id);S.sel=id;mailRd=true;mf='in';save();toast('Le client a répondu');
+    t.d=c.day.split(' ').slice(1).join(' ');t.c=k;S.dyn[id]=t;S.inbox.unshift(id);S.sel=id;mailRd=true;mf='in';save();toTop('mail');toast('Le client a répondu');
   }
   refreshAll();
 }
@@ -572,26 +587,35 @@ Pouvez-vous revérifier ? (Réputation −1)`}}
 /* ---- Navigateur + Flux ---- */
 let fq='',fp=null,fBack=[],fFwd=[],fLoad=false;const fFol=new Set();
 const avail=()=>Object.keys(P).filter(h=>P[h].c<=Math.max(S.arrived,0));
-function av(h,big){const p=P[h];return `<span class="av${big?' xl':''}" style="background:${p.col}">${esc(ini(p.n))}</span>`}
+function av(h,big){const p=P[h];if(!p)return `<span class="av${big?' xl':''}" style="background:${hcol(h)}">${esc(h.replace(/[^a-z]/gi,'').slice(0,1).toUpperCase())}</span>`;
+  return p.av?`<span class="av ph${big?' xl':''}"><img src="photos/${p.av}.jpg" alt="" loading="lazy"></span>`:`<span class="av${big?' xl':''}" style="background:${p.col}">${esc(ini(p.n))}</span>`}
+function cmts(cm){
+  if(!cm||!cm.length)return '';
+  return `<div class="cms"><div class="cmh">${cm.length} commentaire${cm.length>1?'s':''}</div>${cm.map(([w,t,l],i)=>{const q=P[w];
+    return `<div class="cm">${av(w)}<div class="cb"><div class="bub"><b ${q?`class="men" role="link" tabindex="0" data-h="${w}"`:''}>${esc(q?q.n:w)}</b>${q?'':`<small> @${esc(w)}</small>`}<div>${rich(t)}</div></div><div class="cmf"><span>${['2 h','5 h','1 j','2 j','3 j'][(i*2+t.length)%5]}</span><span>J’aime${l?` · ${l}`:''}</span><span>Répondre</span></div></div></div>`}).join('')}
+    <div class="cmi"><span class="av me" style="background:${hcol(nm())}">${esc(ini(nm()))}</span><span class="fake">Écrire un commentaire…</span></div></div>`;
+}
 const num=h=>[...h].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);
 const kfmt=n=>n>=1000?(n/1000).toFixed(1).replace('.',',')+' k':String(n);
 function fNav(to){fBack.push(fp);fFwd=[];fp=to;fLoad=true;toTop('flux')}
 function rFlux(b){
   const q=fq.trim().toLowerCase().replace(/^@/,'');
-  const url=fp&&P[fp]?`<span>flux.social<em>/@${esc(fp)}</em></span>`:q?`<span>flux.social<em>/recherche?q=${esc(encodeURIComponent(q))}</em></span>`:'<span>flux.social</span>';
-  const tt=fp&&P[fp]?`${esc(P[fp].n)} (@${esc(fp)}) · Flux`:'Flux · Accueil';
+  const url=fp==='__credits'?'<span>flux.social<em>/a-propos/credits-photos</em></span>':fp&&P[fp]?`<span>flux.social<em>/@${esc(fp)}</em></span>`:q?`<span>flux.social<em>/recherche?q=${esc(encodeURIComponent(q))}</em></span>`:'<span>flux.social</span>';
+  const tt=fp==='__credits'?'Crédits photos · Flux':fp&&P[fp]?`${esc(P[fp].n)} (@${esc(fp)}) · Flux`:'Flux · Accueil';
   let h=`<div class="brw"><div class="btabs"><div class="btab"><span class="fav">f</span><span>${tt}</span><i>✕</i></div><div class="btab ghost">+</div></div>
   <div class="bnav"><button data-nav="back" aria-label="Précédent" ${fBack.length?'':'disabled'}>${SV.back}</button><button data-nav="fwd" aria-label="Suivant" ${fFwd.length?'':'disabled'}>${SV.fwd}</button><button data-nav="rel" aria-label="Actualiser">${SV.rel}</button><div class="url">${SV.lockI}${url}</div></div>
   <div class="bp sc${fLoad?' ld':''}"><div class="fnav"><button class="lgo" data-home="1">flux</button><input id="fq" type="search" placeholder="Rechercher sur Flux" value="${esc(fq)}" aria-label="Rechercher sur Flux"><span class="av me" style="background:${hcol(nm())}">${esc(ini(nm()))}</span></div><div class="fcol">`;
   fLoad=false;
-  if(fp&&P[fp]){
+  if(fp==='__credits'){
+    h+=`<div class="fcard pad cred"><h4>Crédits photos</h4><p class="hint">Toutes les photos du jeu sont des photos réelles sous licence libre, hébergées sur Wikimedia Commons. Les personnes et les comptes du jeu sont fictifs : les photos n’ont aucun lien avec les auteurs ni avec les lieux réels.</p>${PHC.map(([k,f,a,l,u])=>`<a class="crl" href="${u}" target="_blank" rel="noopener"><img src="photos/${k}.jpg" alt="" loading="lazy"><span><b>${esc(f)}</b><small>${esc(a)} · ${esc(l)}</small></span></a>`).join('')}</div>`;
+  }else if(fp&&P[fp]){
     const p=P[fp],nh=num(fp),fol=fFol.has(fp);
-    h+=`<div class="fcard"><div class="cover" style="--c:${p.col}"></div><div class="prf"><div class="top">${av(fp,1)}<button class="fol${fol?' on':''}" data-fol="${fp}">${fol?'Abonné':'Suivre'}</button></div>
+    h+=`<div class="fcard"><div class="cover${p.cv?' img':''}" style="--c:${p.col}">${p.cv?`<img src="photos/${p.cv}.jpg" alt="">`:''}</div><div class="prf"><div class="top">${av(fp,1)}<button class="fol${fol?' on':''}" data-fol="${fp}">${fol?'Abonné':'Suivre'}</button></div>
      <h2>${esc(p.n)}</h2><div class="hd">@${esc(fp)}</div><div class="bio">${rich(p.bio)}</div>
      <div class="stats"><span><b>${p.posts.length}</b> publications</span><span><b>${kfmt((nh%900)+40+(fol?1:0))}</b> abonnés</span><span><b>${(nh%300)+20}</b> abonnements</span></div></div>
      <div class="ftabs"><span class="on">Publications</span><span>Réponses</span><span>Médias</span></div></div>`;
     if(p.ph)h+=`<div class="fcard pad">${photo(p.ph)}</div>`;
-    h+=p.posts.map(([d,t,o],i)=>`<article class="fcard post"><div class="ph-h">${av(fp)}<div><b>${esc(p.n)}</b><br><small>@${esc(fp)} · ${esc(d)}</small></div><span class="dots">···</span></div><div class="pt">${rich(t)}</div>${o?.ph?photo(o.ph):''}<div class="acts"><span>${SV.cmt}${(nh+i*11)%30}</span><span>${SV.rep}${(nh+i*7)%12}</span><span>${SV.heart}${(nh+i*37)%140+3}</span><span>${SV.share}</span></div></article>`).join('');
+    h+=p.posts.map(([d,t,o],i)=>`<article class="fcard post"><div class="ph-h">${av(fp)}<div><b>${esc(p.n)}</b><br><small>@${esc(fp)} · ${esc(d)}</small></div><span class="dots">···</span></div><div class="pt">${rich(t)}</div>${o?.ph?photo(o.ph):''}<div class="acts"><span>${SV.cmt}${o?.cm?.length||0}</span><span>${SV.rep}${(nh+i*7)%12}</span><span>${SV.heart}${(nh+i*37)%140+3}</span><span>${SV.share}</span></div>${cmts(o?.cm)}</article>`).join('');
     if(p.arch){
       if(!S.tools.includes('arch'))h+=`<button class="tbtn lock farch" data-shop="1">Publications supprimées ? Outil requis : Archives (Boutique)</button>`;
       else if(!S.rev.includes(fp+':arch'))h+=`<button class="pbtn farch" data-arch="${fp}">Archives : chercher les publications supprimées</button>`;
@@ -602,6 +626,7 @@ function rFlux(b){
     if(q)h+=`<div class="fcard"><div class="fcard pad" style="border:0;margin:0"><h4>Résultats pour « ${esc(fq.trim())} »</h4></div>${list.map(x=>`<button class="pl" data-h="${x}">${av(x)}<span><b>${esc(P[x].n)}</b><br><small>@${x}</small></span><span class="fl">Voir</span></button>`).join('')||'<p class="hint" style="padding:0 16px 14px">Aucun résultat.</p>'}</div>`;
     else h+=`<div class="fcard pad"><h4>Bienvenue sur Flux</h4><p class="hint" style="margin:0">${S.seen.length?'Tape un nom ou un @pseudo dans la barre de recherche pour trouver un profil public.':'Clique sur un @pseudo dans un mail, ou tape un nom dans la barre de recherche.'}</p></div>${list.length?`<div class="fcard"><div class="fcard pad" style="border:0;margin:0"><h4>Consultés récemment</h4></div>${list.map(x=>`<button class="pl" data-h="${x}">${av(x)}<span><b>${esc(P[x].n)}</b><br><small>@${x}</small></span><span class="fl">Voir</span></button>`).join('')}</div>`:''}`;
   }
+  h+=`<div class="ffoot">Flux © 2026 · <button data-cred="1">Crédits photos</button> · Confidentialité · Conditions</div>`;
   b.innerHTML=h+'</div></div></div>';
   const i=b.querySelector('#fq');i.oninput=()=>{fq=i.value;if(fp){fBack.push(fp);fFwd=[]}fp=null;const pos=i.selectionStart;rFlux(b);const j=b.querySelector('#fq');j.focus();j.setSelectionRange(pos,pos)};
 }
@@ -638,6 +663,7 @@ document.addEventListener('click',e=>{
   if((x=t.closest('.clue')))return addClue(x.dataset.k);
   if((x=t.closest('.men')))return profile(x.dataset.h);
   if((x=t.closest('.pl')))return profile(x.dataset.h);
+  if((x=t.closest('[data-cred]'))){fq='';if(fp!=='__credits')fNav('__credits');openApp('flux');return refresh('flux')}
   if((x=t.closest('[data-home]'))){if(fp||fq){fNav(null);fq=''}return refresh('flux')}
   if((x=t.closest('[data-nav]'))){const a=x.dataset.nav;if(a==='back'&&fBack.length){fFwd.push(fp);fp=fBack.pop()}else if(a==='fwd'&&fFwd.length){fBack.push(fp);fp=fFwd.pop()}if(a!=='rel')fq='';fLoad=true;toTop('flux');return refresh('flux')}
   if((x=t.closest('[data-fol]'))){const h=x.dataset.fol;fFol.has(h)?fFol.delete(h):fFol.add(h);return refresh('flux')}
