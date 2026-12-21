@@ -32,6 +32,12 @@ const CL={
  gym:{c:1,t:'La salle Pulse est fermée le jeudi soir en décembre'},
  meta1:{c:1,t:'Photo prise jeudi 20 h 14 à l’Atelier Saveurs'},
  anniv:{c:1,t:'10 ans de mariage de Julien et Sophie le 19 déc.'},
+ refus:{c:0,t:'@ombre_du_7 à Inès : « tu m’as déjà dit non une fois »'},
+ theonon:{c:0,t:'Margaux : Théo a été repoussé par Inès en octobre et l’a très mal pris'},
+ foot:{c:2,t:'Le vendeur ne peut pas le samedi : « j’ai match ⚽ »'},
+ video:{c:5,t:'Richard refuse tout appel vidéo depuis deux mois'},
+ secret:{c:5,t:'Richard demande à Odette de n’en parler à personne'},
+ mtp:{c:6,t:'Léa est partie de la gare Montparnasse, à 6 h (trains vers l’ouest et la Bretagne)'},
  note10:{c:1,t:'Note de Julien : dîner fait maison pour nos 10 ans, « ne rien dire à Sophie »'},
  agenda:{c:1,t:'Agenda de Julien : « A. S. » chaque jeudi de 19 h 30 à 21 h 30'},
  mamie:{c:1,t:'Mamie Jo garde les enfants le 19 au soir. Julien : « Chut »'},
@@ -157,7 +163,8 @@ const M={
 Je t’envoie ta première cliente, son mail est juste au-dessus. Rappel de la méthode :
 
 1. Lis la demande du client. Clique sur chaque @pseudo : le profil s’ouvre dans le navigateur, sur Flux.
-2. Fouille chaque profil : publications, photos, et les commentaires en dessous. Les gens y racontent plus qu’ils ne croient.
+2. Fouille chaque profil : publications, photos, médias, et les commentaires en dessous. Les gens y racontent plus qu’ils ne croient.
+   Tu peux aussi écrire en message privé aux témoins (bouton « Message » sur leur profil). Toujours poli, toujours honnête : tu dis qui tu es, tu ne te fais jamais passer pour quelqu’un d’autre.
 3. Quand un passage est surligné en jaune, clique dessus : il est noté dans ton Carnet. Ce sont tes indices.
 4. Compare les indices. Pour Inès : qui a un lien avec ce compte anonyme ? Cherche un détail que @ombre_du_7 raconte sur lui-même, et retrouve-le chez quelqu’un d’autre.
 5. Réponds au client avec le bouton « Répondre » de son mail (le rapport est en bas du mail) : choisis ta conclusion, puis LA preuve qui la démontre (un indice de ton Carnet).
@@ -176,7 +183,9 @@ J’habite au 7 rue des Tanneurs, 2e étage. Mon profil : @ines.mrx.
 
 J’ai déjà porté plainte, mais la police me demande des éléments. Pouvez-vous découvrir qui se cache derrière ?
 
-Inès`},
+Inès
+
+PS : il m’écrit aussi en message privé. Je vous ai transféré toute notre conversation : elle est dans la messagerie de Flux (la bulle en haut à droite).`},
  c1:{c:1,f:'Sophie Roche',a:'sophie.roche@velomail.fr',s:'Mon mari me ment-il ?',d:'15 déc.',b:`Bonsoir,
 
 Mon mari Julien (@julien.rch) rentre tard tous les jeudis. Il dit qu’il va à la salle de sport, mais son sac n’a pas bougé du placard depuis un mois.
@@ -194,6 +203,8 @@ J’ai payé 380 € par virement une console rétro au vendeur @retro_deals_92 
 
 J’ai porté plainte et l’enquêteur me demande toute piste sur son identité. Le compte a l’air d’être celui de quelqu’un du coin.
 
+Je vous ai transféré ma conversation privée avec le vendeur, vous la trouverez dans la messagerie de Flux.
+
 Merci d’avance,
 Marc (@marc.dms)`},
  c3:{c:3,f:'Dorian Faure',a:'dorian.f@velomail.fr',s:'Mission bien payée',d:'17 déc.',b:`Salut,
@@ -207,9 +218,9 @@ C’est quand tu veux.
 Dorian`},
  c4:{c:4,f:'Nathan Girard',a:'nathan.girard@pigeonmail.fr',s:'Je veux juste la vérité',d:'18 déc.',b:`Bonsoir,
 
-Ma compagne Chloé (@chloe.vrn) est « en séminaire à Lyon » depuis vendredi. Elle évite mes appels. Hier soir elle m’a envoyé cette photo, « la vue de son hôtel ».
+Le week-end dernier, ma compagne Chloé (@chloe.vrn) était « en séminaire à Lyon ». Depuis, elle est distante, elle évite mes appels. Samedi soir, elle m’a envoyé cette photo, « la vue de son hôtel ».
 
-Je ne veux pas fouiller dans ses affaires. Je veux juste savoir si elle me ment, à partir de ce qu’elle publie et de ce qu’elle m’a envoyé.
+Je ne veux pas fouiller dans ses affaires. Je veux juste savoir si elle me ment, à partir de ce qu’elle publie et de ce qu’elle m’a envoyé. Je vous ai transféré nos messages du week-end, dans la messagerie de Flux.
 
 Nathan`,ph:'terrace'},
  c5:{c:5,f:'Paul Lemaire',a:'paul.lemaire@pigeonmail.fr',s:'Ma grand-mère et son « capitaine »',d:'19 déc.',b:`Bonjour,
@@ -220,12 +231,16 @@ Il lui demande maintenant 2 000 € pour une « taxe du port » avant de venir l
 
 Pouvez-vous m’aider à lui ouvrir les yeux, avec douceur ?
 
+Mamie a accepté que vous lisiez ses messages avec lui : je vous les ai transférés dans la messagerie de Flux. Ça me brise le cœur de les lire.
+
 Paul`},
  c6:{c:6,f:'Clara Petit',a:'clara.petit@pigeonmail.fr',s:'Ma sœur ne répond plus',d:'20 déc.',b:`Bonsoir,
 
 Ma petite sœur Léa (@lea.ptt) ne répond plus depuis trois jours. Son téléphone est éteint. Elle a dit qu’elle avait « besoin de couper », mais je suis morte d’inquiétude.
 
 Pouvez-vous m’aider à savoir où elle est ?
+
+Je vous ai transféré nos derniers messages, dans la messagerie de Flux. Elle a l’air si légère dedans… je ne comprends pas.
 
 Clara`},
  ok0:{f:'Inès Moreau',a:'ines.moreau@pigeonmail.fr',s:'Merci infiniment',d:'15 déc.',b:`Le voisin d’en face… J’ai transmis vos éléments à la police. Le compte @ombre_du_7 a été supprimé dans l’heure.
@@ -270,7 +285,7 @@ const BAD=['Hmm, ça ne colle pas','Je ne suis pas convaincu'];
 
 /* ================= ÉTAT ================= */
 const KEY='pistes-save-v1';
-const fresh=()=>({v:1,look:null,started:false,scene:'apt',case:0,arrived:-1,notify:false,inbox:[],read:[],clues:[],rev:[],tools:[],money:0,xp:0,rep:3,hints:{},dyn:{},seen:[],ended:false,sel:null});
+const fresh=()=>({v:1,look:null,started:false,scene:'apt',case:0,arrived:-1,notify:false,inbox:[],read:[],clues:[],rev:[],tools:[],money:0,xp:0,rep:3,hints:{},dyn:{},seen:[],dm:{},dmSeen:[],ended:false,sel:null});
 let S=fresh();
 const track=n=>{try{window.goatcounter?.count?.({path:'evt-'+n,title:n,event:true})}catch(e){}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -621,17 +636,19 @@ function rLb(){let e=$('#lb');if(!lbS){e?.remove();return}
   e.innerHTML=`<div class="lbx sc"><div class="lbt"><span>${av(h)}<b>@${esc(h)}</b></span><span class="hint">${+i+1} / ${n}</span><button data-lbn="-1" aria-label="Précédente" ${i>0?'':'disabled'}>‹</button><button data-lbn="1" aria-label="Suivante" ${i<n-1?'':'disabled'}>›</button><button data-lbx="1" aria-label="Fermer">✕</button></div>${m.ph?photo(m.ph):`<div class="ph"><div class="img"><img src="photos/${m.img}.jpg" alt=""></div><div class="cap">${rich(m.cap)}</div></div>`}</div>`}
 function rFlux(b){
   const q=fq.trim().toLowerCase().replace(/^@/,'');
-  const url=fp==='__credits'?'<span>flux.social<em>/a-propos/credits-photos</em></span>':fp&&P[fp]?`<span>flux.social<em>/@${esc(fp)}</em></span>`:q?`<span>flux.social<em>/recherche?q=${esc(encodeURIComponent(q))}</em></span>`:'<span>flux.social</span>';
-  const tt=fp==='__credits'?'Crédits photos · Flux':fp&&P[fp]?`${esc(P[fp].n)} (@${esc(fp)}) · Flux`:'Flux · Accueil';
+  const url=fp==='__dm'?'<span>flux.social<em>/messages</em></span>':fp?.startsWith('__dm:')?`<span>flux.social<em>/messages/t/${esc(DMS[fp.slice(5)].w)}</em></span>`:fp==='__credits'?'<span>flux.social<em>/a-propos/credits-photos</em></span>':fp&&P[fp]?`<span>flux.social<em>/@${esc(fp)}</em></span>`:q?`<span>flux.social<em>/recherche?q=${esc(encodeURIComponent(q))}</em></span>`:'<span>flux.social</span>';
+  const tt=fp?.startsWith('__dm')?`Messages${dmUnread()?' ('+dmUnread()+')':''} · Flux`:fp==='__credits'?'Crédits photos · Flux':fp&&P[fp]?`${esc(P[fp].n)} (@${esc(fp)}) · Flux`:'Flux · Accueil';
   let h=`<div class="brw"><div class="btabs"><div class="btab"><span class="fav">f</span><span>${tt}</span><i>✕</i></div><div class="btab ghost">+</div></div>
   <div class="bnav"><button data-nav="back" aria-label="Précédent" ${fBack.length?'':'disabled'}>${SV.back}</button><button data-nav="fwd" aria-label="Suivant" ${fFwd.length?'':'disabled'}>${SV.fwd}</button><button data-nav="rel" aria-label="Actualiser">${SV.rel}</button><div class="url">${SV.lockI}${url}</div></div>
-  <div class="bp sc${fLoad?' ld':''}"><div class="fnav"><button class="lgo" data-home="1">flux</button><input id="fq" type="search" placeholder="Rechercher sur Flux" value="${esc(fq)}" aria-label="Rechercher sur Flux"><span class="av me" style="background:${hcol(nm())}">${esc(ini(nm()))}</span></div><div class="fcol">`;
+  <div class="bp sc${fLoad?' ld':''}"><div class="fnav"><button class="lgo" data-home="1">flux</button><input id="fq" type="search" placeholder="Rechercher sur Flux" value="${esc(fq)}" aria-label="Rechercher sur Flux"><button class="dmbtn${fp?.startsWith('__dm')?' on':''}" data-dmhome="1" aria-label="Messages"><svg viewBox="0 0 24 24"><path d="M12 3.5c-4.9 0-8.5 3.5-8.5 7.9 0 2.4 1.1 4.6 2.9 6l-.4 3.1 3-1.5c.9.3 2 .4 3 .4 4.9 0 8.5-3.5 8.5-7.9S16.9 3.5 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 13.5l3-3.2 2.3 2 3.7-2.8-3 3.3-2.3-2z" fill="currentColor"/></svg>${dmUnread()?`<i>${dmUnread()}</i>`:''}</button><span class="av me" style="background:${hcol(nm())}">${esc(ini(nm()))}</span></div><div class="fcol${fp?.startsWith('__dm')?' dmc':''}">`;
   fLoad=false;
-  if(fp==='__credits'){
+  if(fp==='__dm'){h+=rDMList()}
+  else if(fp?.startsWith('__dm:')){h+=rDM(fp.slice(5))}
+  else if(fp==='__credits'){
     h+=`<div class="fcard pad cred"><h4>Crédits photos</h4><p class="hint">Toutes les photos du jeu sont des photos réelles sous licence libre, hébergées sur Wikimedia Commons. Les personnes et les comptes du jeu sont fictifs : les photos n’ont aucun lien avec les auteurs ni avec les lieux réels.</p>${PHC.map(([k,f,a,l,u])=>`<a class="crl" href="${u}" target="_blank" rel="noopener"><img src="photos/${k}.jpg" alt="" loading="lazy"><span><b>${esc(f)}</b><small>${esc(a)} · ${esc(l)}</small></span></a>`).join('')}</div>`;
   }else if(fp&&P[fp]){
     const p=P[fp],nh=num(fp),fol=fFol.has(fp);
-    h+=`<div class="fcard"><div class="cover${p.cv?' img':''}" style="--c:${p.col}">${p.cv?`<img src="photos/${p.cv}.jpg" alt="">`:''}</div><div class="prf"><div class="top">${av(fp,1)}<button class="fol${fol?' on':''}" data-fol="${fp}">${fol?'Abonné':'Suivre'}</button></div>
+    h+=`<div class="fcard"><div class="cover${p.cv?' img':''}" style="--c:${p.col}">${p.cv?`<img src="photos/${p.cv}.jpg" alt="">`:''}</div><div class="prf"><div class="top">${av(fp,1)}<span class="pbt">${(()=>{const dk=dmOn().find(k=>DMS[k].w===fp&&DMS[k].q);return dk?`<button class="fmsg" data-dmo="${dk}">Message</button>`:''})()}<button class="fol${fol?' on':''}" data-fol="${fp}">${fol?'Abonné':'Suivre'}</button></span></div>
      <h2>${esc(p.n)}</h2><div class="hd">@${esc(fp)}</div><div class="bio">${rich(p.bio)}</div>
      <div class="stats"><span><b>${p.posts.length}</b> publications</span><span><b>${kfmt((nh%900)+40+(fol?1:0))}</b> abonnés</span><span><b>${(nh%300)+20}</b> abonnements</span></div></div>
      <div class="ftabs">${[['pub','Publications'],['rep','Réponses'],['med','Médias']].map(([k,l])=>`<button data-ft="${k}" class="${fTab===k?'on':''}">${l}</button>`).join('')}</div></div>`;
@@ -655,10 +672,114 @@ function rFlux(b){
   }
   h+=`<div class="ffoot">Flux © 2026 · <button data-cred="1">Crédits photos</button> · Confidentialité · Conditions</div>`;
   b.innerHTML=h+'</div></div></div>';
+  if(dmScroll){dmScroll=false;requestAnimationFrame(()=>{const e=b.querySelector('.bp.sc');if(e)e.scrollTop=e.scrollHeight})}
   const i=b.querySelector('#fq');i.oninput=()=>{fq=i.value;if(fp){fBack.push(fp);fFwd=[]}fp=null;const pos=i.selectionStart;rFlux(b);const j=b.querySelector('#fq');j.focus();j.setSelectionRange(pos,pos)};
 }
 function profile(h){if(fp!==h)fNav(h);fq='';if(!S.seen.includes(h))S.seen.unshift(h);save();openApp('flux')}
 
+
+
+/* ================= MESSAGES PRIVÉS (Flux) =================
+   sh : conversation transférée par son propriétaire (lecture seule). a = propriétaire (à droite), b = l'autre.
+   q  : conversation que le joueur peut ouvrir lui-même avec un témoin : [question, [réponses]]. */
+const DMS={
+ ines:{c:0,w:'ombre_du_7',o:'ines.mrx',sh:'Inès Moreau',st:'Actif il y a 4 min',end:'Vu dim. 13 déc.',m:[
+  ['d','Jeu. 3 déc., 23:12'],['b','Joli pull bleu ce soir.'],['a','Qui êtes-vous ?'],['a','Comment vous savez ça ??'],['b','Tu ne tires jamais tes rideaux. 2e étage, fenêtre de gauche.'],
+  ['d','Sam. 5 déc., 22:47'],['b','Ton ex a toujours ses affaires chez toi ? Le carton, dans l’entrée.'],['a','Hugo c’est toi ? C’est pas drôle du tout.'],['b','Hugo est bien trop loin pour voir quoi que ce soit 😉'],
+  ['d','Mar. 8 déc., 23:30'],['b','Tu as encore oublié d’arroser ton ficus.'],['b','[[Tu sais, tu m’as déjà dit non une fois. Pas deux.|refus]]'],['a','Je ne comprends rien. Laissez-moi tranquille.',{r:''}],
+  ['d','Dim. 13 déc., 00:05'],['b','Mon chat t’aime bien, lui. Il te regarde tous les soirs depuis le rebord.'],['a','J’ai porté plainte.']]},
+ margaux:{c:0,w:'margaux.b',st:'Actif il y a 2 h',q:[
+  ['Bonjour Margaux, je suis enquêteur. Inès m’a demandé de l’aide à propos du compte @ombre_du_7. Je peux vous poser quelques questions ?',['Oui bien sûr !! Elle m’en a parlé, c’est horrible 😰','Désolée pour le délai, il est 16 h ici, je suis au studio.']],
+  ['Où êtes-vous en ce moment ?',['À Montréal, en stage jusqu’au 21 décembre. Je suis partie le 30 novembre.','Je peux vous envoyer ma carte d’embarquement si vous voulez 😅']],
+  ['Est-ce que quelqu’un a été repoussé par Inès ces derniers mois ?',['Hmm… oui. En octobre.','[[Théo, le voisin d’en face. Il l’a invitée à dîner deux fois, elle a dit non. Il l’a très mal pris.|theonon]]','Il ne lui disait plus bonjour. Et puis d’un coup il est redevenu adorable, il l’a même aidée à monter son canapé. Sur le moment j’ai trouvé ça mignon.']],
+  ['Et Hugo, son ex ?',['Hugo ? Non. Il est à Lyon, nouveau boulot, il a même une copine je crois.','Il a laissé un carton chez elle, c’est tout. N’importe qui qui regarde chez elle peut le voir dans l’entrée…']]]},
+
+ atelier:{c:1,w:'atelier_saveurs',st:'Répond en général en 1 h',q:[
+  ['Bonjour, est-ce qu’un certain Julien Roche suit vos cours le jeudi soir ?',['Bonjour ! Désolés, nous ne communiquons aucune information sur nos élèves 🙂']],
+  ['Je travaille pour son épouse. Elle s’inquiète beaucoup de ses absences.',['Ah…','😅','Disons simplement que votre cliente n’a AUCUNE raison de s’inquiéter. Mais si vous pouviez attendre le 19 avant de lui dire quoi que ce soit, ce serait gentil 🤫']]]},
+ pulse:{c:1,w:'gym_pulse',st:'Répond en général en 1 jour',q:[
+  ['Bonjour, un adhérent, Julien Roche, est-il venu à la salle un jeudi soir ce mois-ci ?',['Bonjour ! Nous ne donnons pas d’informations sur nos adhérents, désolés 🙏','Mais pour info, la salle est fermée tous les jeudis soir de décembre pour travaux 🔧']]]},
+
+ marc:{c:2,w:'retro_deals_92',o:'marc.dms',sh:'Marc Dumas',st:'',blk:1,m:[
+  ['d','Mer. 2 déc., 10:14'],['a','Bonjour, la Game Boy Color est toujours dispo ?'],['b','Bjr oui dispo'],['b','etat neuf jamais servi'],['a','Super ! Je peux venir la chercher en main propre ? J’habite pas loin'],
+  ['b','[[dsl pas possible en semaine je taff, et le samedi jai match ⚽|foot]]'],['b','virement et j’envoie en 48h c plus simple'],
+  ['a','Ok. Vous pouvez m’envoyer une autre photo, avec un papier où il y a mon prénom à côté ?'],['b','jsuis pas chez moi la'],['b','t’inquiete tout est clean 👍'],
+  ['a','D’accord. Virement envoyé (380 €).'],['b','bien recu 👍 envoi demain'],
+  ['d','Lun. 7 déc., 18:32'],['a','Bonjour, toujours rien reçu. Vous avez un numéro de suivi ?'],['a','Allô ?'],
+  ['d','Mer. 9 déc., 09:03'],['a','Je vais porter plainte.'],['s','Vous ne pouvez plus répondre à cette conversation.']]},
+ lucas:{c:2,w:'lucas.vint',st:'En ligne',q:[
+  ['Bonjour Lucas, vous connaissez le compte @retro_deals_92 ?',['Malheureusement oui 😤','Trois personnes sont venues à la boutique se plaindre ce mois-ci. Les gens croient que c’est moi parce que je vends des consoles aussi.','Ça me pourrit ma réputation.']],
+  ['Vous avez une idée de qui c’est ?',['Aucune preuve, et je ne veux accuser personne.','Mais je donne des vieux jeux au club-house du FC Rivière. Y a un gars là-bas qui me demande toujours la cote des consoles « neuves en boîte »…','Regardez qui joue le samedi, peut-être 😉']]]},
+
+ lucie:{c:4,w:'lucie.bureau',st:'Actif il y a 20 min',q:[
+  ['Bonjour Lucie, le séminaire de Lyon de ce week-end a-t-il bien eu lieu ?',['Bonjour ! Non, annulé cette année, budget coupé 😬','Pourquoi, c’est pour la boîte ?']],
+  ['Chloé Vernet était censée y aller.',['Chloé ? Elle a posé son vendredi et son lundi…','Elle m’a dit « soleil et farniente ». J’ai pensé qu’elle partait avec son copain.','Je préfère ne pas m’en mêler, désolée.']]]},
+ nathan:{c:4,w:'chloe.vrn',o:'nathan.grd',sh:'Nathan Girard',st:'Actif il y a 1 h',end:'Vu dim. 13 déc.',m:[
+  ['d','Ven. 11 déc., 07:58'],['a','Bon séminaire mon cœur ❤️'],['b','Merci ! Grosse journée, je vais pas beaucoup répondre 😘'],
+  ['d','Sam. 12 déc., 19:10'],['a','Tu fais quoi ce soir ?'],['b','Dîner d’équipe, rien de fou'],['b','',{ph:'nice'}],['b','Vue de mon hôtel 😍'],['a','Il fait beau à Lyon ! Ici il pleut depuis ce matin'],['b','😅 coup de chance'],
+  ['d','Dim. 13 déc., 11:20'],['a','Tu rentres à quelle heure ?'],['b','Train à 18 h. Bisous'],['a','Je t’attends à la gare ?'],['b','Non t’embête pas, je prends un taxi']]},
+
+ odette:{c:5,w:'cpt.richard',o:'odette.lmr',sh:'Odette Lemaire (avec son accord, via Paul)',st:'Actif il y a 6 min',end:'Vu',m:[
+  ['d','Mar. 20 oct., 21:03'],['b','Bonjour belle Odette. Votre sourire sur votre photo a illuminé ma journée en mer 🌊'],['a','Oh merci ! Vous êtes marin ?'],['b','Capitaine au long cours, ma chère. Veuf depuis 4 ans. La mer est bien solitaire.'],
+  ['d','Jeu. 12 nov., 22:41'],['b','Je n’ai jamais ressenti ça pour personne depuis ma femme.'],['a','Moi non plus Richard ❤️'],['a','Quand pourrons-nous nous voir ? Un appel vidéo peut-être ? Mon petit-fils m’a montré comment faire.'],['b','[[La connexion du navire ne permet pas la vidéo, ma douce. Bientôt.|video]]'],
+  ['d','Lun. 14 déc., 20:16'],['b','Ma douce, terrible nouvelle. Le port bloque mon débarquement tant que je n’ai pas payé une taxe de 2 000 €.'],['b','Mon salaire est bloqué par la compagnie jusqu’en janvier. Tu es la seule en qui j’ai confiance.'],['b','[[Surtout n’en parle à personne. Ta famille ne comprendrait pas notre amour.|secret]]'],['a','Je vais voir la banque demain matin.',{r:'❤️'}],['b','Fais vite mon amour, le bateau repart le 22 ⚓']]},
+ port:{c:5,w:'port_capitainerie',st:'Compte officiel · répond en semaine',q:[
+  ['Bonjour, un capitaine doit-il payer une « taxe de débarquement » de 2 000 € par virement ?',['Bonjour. Non : aucune taxe de ce type n’existe, et le port ne fait jamais payer un particulier par virement.','C’est une arnaque très fréquente. Nous vous conseillons de signaler le compte et de porter plainte. Le site officiel cybermalveillance.gouv.fr peut aussi vous aider.']]]},
+
+ clara:{c:6,w:'lea.ptt',o:'clara.ptt',sh:'Clara Petit',st:'Actif il y a 4 j',end:'Distribué',m:[
+  ['d','Mer. 16 déc., 21:37'],['b','Je pars quelques jours, j’ai besoin de souffler 🌊'],['a','Tu vas où ?'],['b','Surprise 🙃 je t’envoie une carte postale, promis'],['b','Je vais être un peu injoignable, t’inquiète pas'],
+  ['a','Tu prends le train ? Je t’emmène à la gare ?'],['b','[[Non c’est bon, départ super tôt, Montparnasse 6 h 😴|mtp]]'],['a','Ok… fais attention à toi ❤️',{r:'❤️'}],
+  ['d','Ven. 18 déc., 20:02'],['a','Bien arrivée ?'],['a','Léa ?'],
+  ['d','Sam. 19 déc., 23:48'],['a','Réponds stp, je m’inquiète vraiment']]},
+ ecume:{c:6,w:'atelier_ecume',st:'Répond en général en 1 jour',q:[
+  ['Bonjour, une illustratrice, Léa Petit, est-elle en résidence chez vous ?',['Bonjour. Nous ne donnons aucune information sur nos résidents, c’est une règle stricte de la résidence. Désolés.']],
+  ['Je travaille pour sa sœur. Léa ne répond plus depuis 3 jours, sa famille est très inquiète.',['Je comprends.','Sans rien confirmer : nos résidents n’ont pas de réseau ici, c’est le principe. Ils peuvent appeler le soir depuis le téléphone fixe du phare.','Si sa sœur laisse un message à l’accueil, il sera transmis à la bonne personne 🙂']]]}
+};
+const dmOn=()=>Object.keys(DMS).filter(k=>DMS[k].c<=Math.max(S.arrived,0));
+const dmUnread=()=>dmOn().filter(k=>DMS[k].m&&!S.dmSeen.includes(k)).length;
+let dmA=null;
+function dmMsgs(k){const d=DMS[k];if(d.m)return d.m;
+  const out=[],asked=S.dm[k]||[];
+  asked.forEach((qi,j)=>{const [q,rs]=d.q[qi];if(j===0)out.push(['d','Aujourd’hui']);out.push(['a',q]);
+    const n=dmA&&dmA.k===k&&j===asked.length-1?dmA.n:rs.length;rs.slice(0,n).forEach(r=>out.push(['b',r]))});
+  return out}
+function rDM(k){
+  const d=DMS[k],p=P[d.w],ms=dmMsgs(k),me=d.o||null;
+  const nm2=w=>w==='a'?(me?P[me].n:nm()):p.n;
+  let h=`<div class="fcard dmv"><div class="dmh"><button data-dml="1" aria-label="Retour aux messages">${SV.back}</button>${av(d.w)}<div class="dmn"><b>${esc(p.n)}</b><small>${d.blk?'Compte indisponible':esc(d.st)}</small></div><span class="dmi"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l3 3-2 2.2a12 12 0 007.7 7.7l2.2-2 3 3-2.2 2.5C10.6 19.4 4.6 13.4 4.1 5.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div>`;
+  if(d.sh)h+=`<div class="dmsh">Conversation transférée par <b>${esc(d.sh)}</b>, depuis sa propre messagerie. Lecture seule.</div>`;
+  h+=`<div class="dmpro">${av(d.w,1)}<b>${esc(p.n)}</b><small>@${esc(d.w)} · Flux</small><button class="men" data-h="${d.w}">Voir le profil</button></div><div class="dmb">`;
+  ms.forEach((x,i)=>{const [w,t,o]=x;
+    if(w==='d'){h+=`<div class="dmd">${esc(t)}</div>`;return}
+    if(w==='s'){h+=`<div class="dmsys">${esc(t)}</div>`;return}
+    const nx=ms[i+1],last=!nx||nx[0]!==w,first=!ms[i-1]||ms[i-1][0]!==w;
+    h+=`<div class="dmr ${w==='a'?'me':'th'}${first?' f':''}${last?' l':''}">${w==='b'?(last?av(d.w):'<span class="avs"></span>'):''}<div class="bbl${o?.ph?' pic':''}">${o?.ph?`<img src="photos/${o.ph}.jpg" alt="">`:rich(t)}${o?.r?`<span class="rx">${o.r}</span>`:''}</div></div>`});
+  if(dmA&&dmA.k===k&&dmA.typing)h+=`<div class="dmr th f l">${av(d.w)}<div class="bbl typ"><i></i><i></i><i></i></div></div>`;
+  const lastW=ms.filter(x=>x[0]==='a'||x[0]==='b').pop();
+  if(!d.blk&&lastW&&lastW[0]==='a'&&!(dmA&&dmA.k===k))h+=`<div class="dmseen">${esc(d.end||'Vu')}</div>`;
+  h+='</div>';
+  if(d.sh||d.blk)h+=`<div class="dmf ro">${d.blk?'Ce compte a bloqué '+esc(d.sh.split(' ')[0])+'.':'Tu ne peux pas écrire dans une conversation transférée.'}</div>`;
+  else{const asked=S.dm[k]||[],left=d.q.map((q,i)=>i).filter(i=>!asked.includes(i)),busy=dmA&&dmA.k===k;
+    h+=`<div class="dmf">${left.length?`<div class="dmsug">${left.map(i=>`<button data-dmq="${k}|${i}" ${busy?'disabled':''}>${esc(plain(d.q[i][0]))}</button>`).join('')}</div>`:'<div class="dmdone">Tu as posé toutes tes questions.</div>'}<div class="dmin"><span>Votre message…</span><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-7z" fill="currentColor"/></svg></div></div>`}
+  return h+'</div>';
+}
+function rDMList(){
+  const ks=dmOn().reverse();
+  return `<div class="fcard dml"><div class="dmlh"><h4>Messages</h4><span class="hint">${nm()}</span></div>${ks.length?ks.map(k=>{const d=DMS[k],ms=dmMsgs(k).filter(x=>x[0]==='a'||x[0]==='b'),l=ms[ms.length-1],u=!!d.m&&!S.dmSeen.includes(k);
+    const pv=l?(l[0]==='a'?(d.o?'':'Vous : '):'')+(l[2]?.ph?'Photo':plain(l[1])):(d.q?'Écrire un message…':'');
+    return `<button class="dmit${u?' u':''}" data-dmo="${k}">${av(d.w)}<span><b>${esc(P[d.w].n)}</b>${d.sh?`<em>transférée par ${esc(d.sh.split(' (')[0])}</em>`:''}<small>${esc(pv)}</small></span>${u?'<i class="dot"></i>':''}</button>`}).join(''):'<p class="hint" style="padding:0 16px 14px">Aucun message.</p>'}</div>`;
+}
+function dmAsk(k,qi){
+  if(dmA)return;const d=DMS[k];(S.dm[k]=S.dm[k]||[]).push(qi);save();
+  const n=d.q[qi][1].length;dmA={k,n:0,typing:false};dmScroll=true;refresh('flux');
+  const step=()=>{if(!dmA)return;
+    if(dmA.n>=n){dmA=null;dmScroll=true;refresh('flux');return}
+    dmA.typing=true;dmScroll=true;refresh('flux');
+    setTimeout(()=>{if(!dmA)return;dmA.typing=false;dmA.n++;dmScroll=true;dmPing();refresh('flux');setTimeout(step,500)},700+Math.min(2200,d.q[qi][1][dmA.n].length*22))};
+  setTimeout(step,900);
+}
+let dmScroll=false;
+function dmPing(){const c=AU.ctx;if(!c||!AU.on||!AU.bus)return;const t=c.currentTime;[[988,0],[1319,.09]].forEach(([f,d])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.05,t+d+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d+.25);o.connect(g);g.connect(AU.bus);o.start(t+d);o.stop(t+d+.3)})}
 
 /* ---- Tablette familiale (appareil confié par la cliente) ---- */
 const TB={
@@ -733,6 +854,9 @@ document.addEventListener('click',e=>{
   if((x=t.closest('.clue')))return addClue(x.dataset.k);
   if((x=t.closest('.men')))return profile(x.dataset.h);
   if((x=t.closest('.pl')))return profile(x.dataset.h);
+  if((x=t.closest('[data-dmhome]'))||(x=t.closest('[data-dml]'))){fq='';if(fp!=='__dm')fNav('__dm');openApp('flux');return refresh('flux')}
+  if((x=t.closest('[data-dmo]'))){const k=x.dataset.dmo;if(!S.dmSeen.includes(k)){S.dmSeen.push(k);save()}fq='';fNav('__dm:'+k);dmScroll=true;openApp('flux');return refresh('flux')}
+  if((x=t.closest('[data-dmq]'))){const [k,i]=x.dataset.dmq.split('|');return dmAsk(k,+i)}
   if((x=t.closest('[data-tba]'))){tbA=x.dataset.tba||null;tbI=null;tbInf=false;toTop('tab');return refresh('tab')}
   if((x=t.closest('[data-tbi]'))){tbI=x.dataset.tbi===''?null:+x.dataset.tbi;tbInf=false;toTop('tab');return refresh('tab')}
   if((x=t.closest('[data-tbinf]'))){tbInf=!tbInf;return refresh('tab')}
