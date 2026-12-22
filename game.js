@@ -366,7 +366,34 @@ const KEY='pistes-save-v1';
 const fresh=()=>({v:1,look:null,started:false,scene:'apt',case:0,arrived:-1,notify:false,inbox:[],read:[],clues:[],rev:[],tools:[],money:0,xp:0,rep:3,hints:{},dyn:{},seen:[],dm:{},dmSeen:[],rp:{},ended:false,sel:null});
 let S=fresh();
 const track=n=>{try{window.goatcounter?.count?.({path:'evt-'+n,title:n,event:true})}catch(e){}};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const KEYB='pistes-save-bak';
+const save=()=>{try{const j=JSON.stringify(S);localStorage.setItem(KEY,j);if(S.started)localStorage.setItem(KEYB,j)}catch(e){}};
+try{navigator.storage?.persist?.()}catch(e){}
+/* code de sauvegarde : PISTES1-<base64 du JSON> */
+const svCode=()=>'PISTES1-'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+const svRead=t=>{t=String(t||'').replace(/\s+/g,'');const m=t.match(/PISTES1-([A-Za-z0-9+/=]+)/);if(!m)return null;try{const j=JSON.parse(decodeURIComponent(escape(atob(m[1]))));return j&&j.v&&Array.isArray(j.inbox)?j:null}catch(e){return null}};
+function svPanel(){
+  document.querySelector('#svp')?.remove();
+  const o=document.createElement('div');o.className='over';o.id='svp';const st=S.started;
+  o.innerHTML=`<div class="card svc"><h2>Ma sauvegarde</h2>
+  <p>Ta partie est enregistrée automatiquement dans ce navigateur. Pour ne jamais la perdre (historique effacé, autre téléphone, autre ordinateur), garde ce code quelque part : dans tes notes, ou en fichier.</p>
+  ${st?`<p class="svi2">Affaire ${Math.min(S.case+1,CASES.length)} sur ${CASES.length} · ${euro(S.money)} · niveau ${lvl()}</p>
+  <textarea id="svT" readonly rows="3">${svCode()}</textarea>
+  <div class="row"><button class="btn" id="svCp">Copier le code</button><button class="btn alt" id="svDl">Télécharger le fichier</button></div>`:'<p class="svi2">Pas encore de partie en cours.</p>'}
+  <h3>Reprendre une partie</h3><p>Colle ton code, ou ouvre ton fichier de sauvegarde.</p>
+  <textarea id="svI" rows="3" placeholder="PISTES1-…"></textarea>
+  <div class="row"><button class="btn" id="svLd">Charger ce code</button><label class="btn alt svf">Ouvrir un fichier<input type="file" id="svFi" accept=".txt,text/plain" hidden></label><button class="btn alt" id="svX">Fermer</button></div>
+  <p id="svM" class="svm"></p></div>`;
+  document.body.appendChild(o);const M2=t=>{o.querySelector('#svM').textContent=t};
+  o.querySelector('#svX').onclick=()=>o.remove();
+  o.querySelector('#svCp')?.addEventListener('click',async()=>{const t=o.querySelector('#svT');try{await navigator.clipboard.writeText(t.value);M2('Code copié. Colle-le dans tes notes.')}catch(e){t.select();document.execCommand('copy');M2('Code sélectionné : copie-le.')}track('sauvegarde-copiee')});
+  o.querySelector('#svDl')?.addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([svCode()],{type:'text/plain'}));a.download='pistes-sauvegarde-'+(nm().toLowerCase().replace(/[^a-z0-9]+/g,'')||'partie')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);M2('Fichier téléchargé.');track('sauvegarde-fichier')});
+  const load=t=>{const j=svRead(t);if(!j)return M2('Ce code ne correspond pas à une sauvegarde Pistes.');
+    if(S.started&&!confirm('Remplacer ta partie actuelle par cette sauvegarde ?'))return;
+    try{localStorage.setItem(KEY,JSON.stringify(j));localStorage.setItem(KEYB,JSON.stringify(j))}catch(e){}track('sauvegarde-chargee');location.reload()};
+  o.querySelector('#svLd').onclick=()=>load(o.querySelector('#svI').value);
+  o.querySelector('#svFi').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(load)};
+}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -521,7 +548,7 @@ function rPhone(){
    <div class="phs"><span class="g" style="--c:#1f7a8c"><svg viewBox="0 0 24 24">${IC.shop}</svg></span><div><b>Pistes Labs</b><small>Outils légaux pour analyser ce qui est public. Revente remboursée.</small></div></div>
    <div class="tools">${tools}</div>
    ${done&&next?`<div class="phc nx"><small>Demain</small><b>${esc(next.day)}</b><span>Un nouveau client t’écrira dans la soirée.</span></div>`:''}
-  </div><div class="phbt">${done&&next?`<button class="pbtn" data-phn="next">Dormir · passer au lendemain</button>`:''}<button class="phx" data-phn="close">Ranger le téléphone</button></div></div>`;
+  </div><div class="phbt">${done&&next?`<button class="pbtn" data-phn="next">Dormir · passer au lendemain</button>`:''}<button class="phx" data-phn="save">Ma sauvegarde</button><button class="phx" data-phn="close">Ranger le téléphone</button></div></div>`;
   e.querySelector('.phb').scrollTop=st;
 }
 async function timeskip(day){
@@ -1378,7 +1405,7 @@ document.addEventListener('click',e=>{
   if((x=t.closest('[data-run]')))return runTool(x.dataset.run,x.dataset.ph);
   if((x=t.closest('[data-arch]'))){S.rev.push(x.dataset.arch+':arch');save();toast('Archives : publications supprimées retrouvées');return refresh('flux')}
   if((x=t.closest('[data-shop]')))return S.scene==='pc'?toast('Les outils s’achètent sur ton téléphone : clique sur « Se lever », puis ouvre ton téléphone depuis le canapé.'):openPhone();
-  if((x=t.closest('[data-phn]'))){const a=x.dataset.phn;return a==='next'?nextDay():closePhone()}
+  if((x=t.closest('[data-phn]'))){const a=x.dataset.phn;return a==='next'?nextDay():a==='save'?svPanel():closePhone()}
   if((x=t.closest('[data-buy]'))){const k=x.dataset.buy,tl=TOOLS[k];if(S.money<tl.price||lvl()<tl.lvl)return;S.money-=tl.price;S.tools.push(k);save();toast(tl.n+' installé !');return refreshAll()}
   if((x=t.closest('[data-hint]'))){const k=+x.dataset.hint;S.hints[k]=(S.hints[k]||0)+1;save();refreshAll();return}
   if((x=t.closest('[data-go]')))return goPC();
@@ -1389,7 +1416,8 @@ document.addEventListener('submit',e=>{const f=e.target.closest('.rep');if(f){e.
 $('#leave').onclick=leavePC;
 $('#bStart').onclick=()=>{AU.start();track(S.started?'partie-reprise':'partie-lancee');$('#title').hidden=true;S.started=true;save();if(!S.look)return openCreator();if(S.scene==='pc')showPC(false);else aptIdle()};
 $('#bLook').onclick=()=>{AU.start();S.started=true;R().pause?.(false);if(S.scene==='pc'){S.scene='apt';save();init()}openCreator()};
-$('#bNew').onclick=()=>{AU.start();track('nouvelle-partie');try{localStorage.removeItem(KEY)}catch(e){}S=fresh();S.started=true;save();$('#title').hidden=true;init();openCreator()};
+$('#bSave').onclick=()=>svPanel();
+$('#bNew').onclick=()=>{if(!confirm('Commencer une nouvelle partie ? Ta partie actuelle sera remplacée. Garde ton code de sauvegarde avant (bouton « Sauvegarde »).'))return;AU.start();track('nouvelle-partie');try{localStorage.removeItem(KEY)}catch(e){}S=fresh();S.started=true;save();$('#title').hidden=true;init();openCreator()};
 $('#bAgain').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}S=fresh();S.started=true;save();$('#end').hidden=true;closeAll();$('#pc').classList.remove('on');document.body.classList.remove('pcon');init();openCreator()};
 $('#bStay').onclick=()=>{$('#end').hidden=true};
 
@@ -1470,7 +1498,7 @@ function init(){
 let playSec=0;setInterval(()=>{if(document.visibilityState==='visible'&&S.started){playSec+=10;const m=playSec/60;if([5,15,30,60].includes(m))track('temps-'+m+'min')}},10000);
 function start(d){
   if(d&&d.v)S=Object.assign(fresh(),d);
-  else{try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v){S=Object.assign(fresh(),j);S.clues=S.clues.filter(k=>CL[k]);S.seen=S.seen.filter(h=>P[h]);S.dmSeen=S.dmSeen.filter(k=>DMS[k]);for(let k=0;k<=Math.min(S.arrived,CASES.length-1);k++)for(const m of CASES[k].mails)if(!S.inbox.includes(m))S.inbox.push(m)}}catch(e){}}
+  else{try{let j=null;try{j=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}if(!j||!j.v)j=JSON.parse(localStorage.getItem(KEYB)||'null');if(j&&j.v){S=Object.assign(fresh(),j);S.clues=S.clues.filter(k=>CL[k]);S.seen=S.seen.filter(h=>P[h]);S.dmSeen=S.dmSeen.filter(k=>DMS[k]);for(let k=0;k<=Math.min(S.arrived,CASES.length-1);k++)for(const m of CASES[k].mails)if(!S.inbox.includes(m))S.inbox.push(m)}}catch(e){}}
   window.claude?.hot?.snapshot?.(()=>S);
   init();
   if(window.Room)bindRoom();else addEventListener('room-ready',bindRoom);
