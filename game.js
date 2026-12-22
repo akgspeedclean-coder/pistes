@@ -1315,6 +1315,25 @@ function radioCmd(a){
   if(a==='play')return radPlay();
 }
 
+
+/* ---- Mise à jour en direct : version.json est relu toutes les 90 s ; si elle change, écran « terminal » ---- */
+let verNow=null,verShown=false;
+async function verGet(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return null;return await r.json()}catch(e){return null}}
+async function verCheck(){if(verShown||document.hidden)return;const j=await verGet();if(!j||!j.v)return;if(verNow===null){verNow=j.v;return}if(j.v!==verNow){verShown=true;updScreen(j)}}
+async function updScreen(j){
+  track('maj-ecran');const o=document.createElement('div');o.id='upd';document.body.appendChild(o);
+  const msg=(Array.isArray(j.msg)&&j.msg.length?j.msg:['Une mise à jour arrive sur le jeu','Nouveautés à venir','Bon jeu !']).map(x=>String(x).slice(0,120));
+  o.innerHTML=`<div class="upw"><div class="uph"><span></span><span></span><span></span><b>pistes@serveur: ~</b></div><pre id="upT"></pre><div class="upb" hidden><button class="pbtn" id="upR">Recharger le jeu</button><button class="sbtn" id="upC">Continuer ma partie</button><p>Ta sauvegarde est conservée.</p></div></div>`;
+  const T=o.querySelector('#upT'),w=ms=>new Promise(r=>setTimeout(r,ms)),put=async(t,sp=28)=>{for(const ch of t){T.textContent+=ch;if(ch!==' ')AU.click();await w(sp)}};
+  const lines=['> connexion au serveur Pistes… OK','> déploiement de la version '+String(j.v).slice(0,24)+'…',...msg.map(x=>'> '+x)];
+  for(const l of lines){await put(l+'\n',l.startsWith('> connexion')||l.startsWith('> déploiement')?14:42);await w(380)}
+  for(let i=0;i<=20;i++){const bar='['+'█'.repeat(i)+'░'.repeat(20-i)+'] '+i*5+' %';T.textContent=T.textContent.replace(/\[[█░]+\] \d+ %$/,'');T.textContent+=bar;await w(90)}
+  T.textContent+='\n> mise à jour prête.';o.querySelector('.upb').hidden=false;
+  o.querySelector('#upR').onclick=()=>{save();location.reload()};
+  o.querySelector('#upC').onclick=()=>{o.remove();verNow=j.v;verShown=false};
+}
+verCheck();setInterval(verCheck,90000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()});
+
 /* ================= ÉVÉNEMENTS ================= */
 document.addEventListener('click',e=>{
   const t=e.target;let x;

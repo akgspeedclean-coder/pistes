@@ -543,6 +543,14 @@ body.pcon #radio{top:44px}
 .rep select.ok{border-color:#2f9a79!important;background:#e9f7f0!important;box-shadow:0 0 0 2px #2f9a7933}
 .rep select.bad{border-color:#e5484d!important;background:#fdeeee!important}
 .rst{display:block;font-size:12.5px;font-weight:600;margin:4px 0 2px}.rst.ok{color:#1d7a5c}.rst.bad{color:#c03535}
+#upd{position:fixed;inset:0;z-index:200;background:rgba(0,4,2,.94);display:grid;place-items:center;animation:updIn .25s ease-out}
+#upd::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(60,255,122,.05) 0 1px,transparent 1px 3px);pointer-events:none;animation:updScan 6s linear infinite}
+@keyframes updIn{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}@keyframes updScan{to{background-position:0 300px}}
+.upw{position:relative;width:min(640px,calc(100vw - 24px));background:#020a05;border:1px solid #1f6b3a;border-radius:12px;box-shadow:0 0 40px rgba(60,255,122,.25);overflow:hidden}
+.uph{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#06160c;border-bottom:1px solid #1f6b3a}.uph span{width:10px;height:10px;border-radius:50%;background:#1f6b3a}.uph b{margin-left:8px;font:600 12px ui-monospace,Menlo,Consolas,monospace;color:#7dffa8}
+#upT{margin:0;padding:16px 18px;min-height:220px;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#3cff7a;text-shadow:0 0 6px rgba(60,255,122,.7);white-space:pre-wrap;word-break:break-word}
+#upT::after{content:"█";animation:updBlink 1s steps(1) infinite}@keyframes updBlink{50%{opacity:0}}
+.upb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:0 18px 16px}.upb .pbtn{margin:0}.upb .sbtn{color:#7dffa8;border-color:#1f6b3a;background:none;min-height:34px;font-size:13.5px}.upb p{flex-basis:100%;margin:0;font:12px ui-monospace,monospace;color:#7dffa8}
 @media(max-height:520px){#menu{height:28px}#icons{padding:5px 8px;bottom:5px;border-radius:16px}.tbi{width:46px}.tbi .g{width:38px;height:38px;border-radius:11px}.tbi em{display:none}.tbi.run::after{bottom:-4px}.win,.win.max{height:calc(100% - 56px)}.win>header{height:30px}.mtool{display:none}.mr .rb{flex-wrap:nowrap;overflow-x:auto;padding:4px 14px}.mr .ms{padding-top:10px}.mr h2{font-size:18px;margin-bottom:8px}.ml .hd{padding:6px 12px}.it{padding:7px 10px}.snd{margin-bottom:10px}.cover{height:100px}.bnav{padding:3px 8px}.btabs{padding-top:3px}.fnav{padding:6px 14px}}
 .mr .rb button{white-space:nowrap;flex:none}
 @container (max-width:680px){.mr .rb{flex-wrap:nowrap;overflow-x:auto;padding:6px 10px}}
