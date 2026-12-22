@@ -22,7 +22,7 @@ RectAreaLightUniformsLib.init();
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#05080f');
 scene.fog = new THREE.Fog('#0a1020', 14, 60);
-const camera = new THREE.PerspectiveCamera(48, 1, 0.05, 120);
+const camera = new THREE.PerspectiveCamera(48, 1, 0.08, 60);
 
 /* ---------- Textures procédurales ---------- */
 const cv = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c; };
@@ -56,7 +56,7 @@ const rugC = cv(1024, 512, (g, w, h) => {
   for (let x = 140; x < w - 120; x += 110) for (let y = 130; y < h - 110; y += 110) { g.save(); g.translate(x, y); g.rotate(Math.PI / 4); g.fillRect(-26, -26, 52, 52); g.restore(); }
   noise(g, w, h, .2, w * h / 2);
 });
-const posterC = cv(512, 720, (g, w, h) => {
+const posterC = cv(1024, 1440, (g, w, h) => { g.scale(2, 2); w = 512; h = 720;
   const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0e1838'); gr.addColorStop(.65, '#3b2a55'); gr.addColorStop(1, '#c4553f');
   g.fillStyle = gr; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(255,220,160,${rnd() * .8})`; g.fillRect(rnd() * w, 380 + rnd() * 160, 4, 6); }
@@ -65,7 +65,7 @@ const posterC = cv(512, 720, (g, w, h) => {
   g.beginPath(); g.moveTo(205, 345); g.lineTo(307, 345); g.lineTo(280, 330); g.lineTo(232, 330); g.fill();
   g.fillStyle = '#f2e6d6'; g.font = '700 74px Outfit, sans-serif'; g.textAlign = 'center'; g.fillText('NUIT', 256, 140); g.fillText('BLANCHE', 256, 215);
   g.font = '500 22px Outfit, sans-serif'; g.fillStyle = 'rgba(242,230,214,.8)'; g.fillText('UN FILM DE L. ARNAUD', 256, 668);
-  noise(g, w, h, .08);
+  noise(g, w, h, .03);
 });
 const cityC = cv(2048, 512, (g, w, h) => {
   const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
@@ -224,8 +224,9 @@ for (let i = 0; i < 26; i++) { const l = new THREE.Mesh(leafG, M.leaf); l.positi
 tag(plant, 'Elle s’appelle Fougère. C’est une fougère. Je manque d’imagination.');
 
 /* ---------- Affiche, horloge, étagère ---------- */
-const poster = add(scene, new THREE.Mesh(new THREE.PlaneGeometry(.72, 1.0), std({ map: tex(posterC), roughness: .45 })), -W / 2 + .02, 1.55, -.3, false); poster.rotation.y = Math.PI / 2;
-add(scene, box(.02, 1.04, .76, M.black), -W / 2 + .01, 1.55, -.3);
+const posterM = std({ map: tex(posterC), roughness: .45, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }); posterM.map.anisotropy = 16;
+const poster = add(scene, new THREE.Mesh(new THREE.PlaneGeometry(.72, 1.0), posterM), -W / 2 + .032, 1.55, -.3, false); poster.rotation.y = Math.PI / 2;
+add(scene, box(.03, 1.04, .76, M.black), -W / 2 + .015, 1.55, -.3);
 tag(poster, '« Nuit blanche ». Mon film préféré. Le détective n’y dort jamais non plus.');
 const clockC = document.createElement('canvas'); clockC.width = clockC.height = 256; const clockT = new THREE.CanvasTexture(clockC); clockT.colorSpace = THREE.SRGBColorSpace;
 const clock = new THREE.Group(); scene.add(clock); clock.position.set(1.05, 1.95, BZ + .03);
@@ -270,8 +271,9 @@ const scrLight = LOW ? new THREE.PointLight('#a8d4ff', 0, 3, 2) : new THREE.Rect
 tag(mon, 'monitor'); tag(mon2, 'Mon deuxième écran. Pour les notes, les scripts, et la musique.');
 // tour PC vitrée
 const tower = new THREE.Group(); desk.add(tower); tower.position.set(.72, .775, -.08);
-add(tower, box(.22, .48, .44, M.black, .01), 0, .24, 0);
-add(tower, new THREE.Mesh(new THREE.PlaneGeometry(.4, .42), new THREE.MeshPhysicalMaterial({ color: '#223', transparent: true, opacity: .35, roughness: .05 })), -.111, .24, 0, false).rotation.y = -Math.PI / 2;
+add(tower, box(.13, .48, .44, M.black, .01), .045, .24, 0);
+for (const [w, h, d, y, z] of [[.1, .012, .44, .474, 0], [.1, .012, .44, .006, 0], [.1, .48, .012, .24, .214], [.1, .48, .012, .24, -.214]]) add(tower, box(w, h, d, M.black), -.06, y, z);
+add(tower, new THREE.Mesh(new THREE.PlaneGeometry(.4, .42), new THREE.MeshPhysicalMaterial({ color: '#223', transparent: true, opacity: .3, roughness: .05, depthWrite: false })), -.112, .24, 0, false).rotation.y = -Math.PI / 2;
 const fanM = []; for (const [y, z] of [[.34, .08], [.14, .08], [.34, -.12]]) { const m = emis('#ff6b57', 3); fanM.push(m); rgbMats.push(m); const f = add(tower, new THREE.Mesh(new THREE.TorusGeometry(.055, .008, 8, 32), m), -.07, y, z, false); f.rotation.y = Math.PI / 2; }
 const towerL = new THREE.PointLight('#ff6b57', 1.3, 2.2, 2); towerL.position.set(-.2, .3, 0); tower.add(towerL);
 tag(tower, 'Ma tour. Des ventilos qui brillent. Ça ne sert à rien, mais c’est beau.');
@@ -449,6 +451,7 @@ function buildToon(c) {
   const fem = !!c.fem;
   const skinM = new THREE.MeshPhysicalMaterial({ color: '#ffffff', map: tex(faceTex(c), [1, 1]), roughness: .62, sheen: .6, sheenColor: new THREE.Color(mix(c.skin, '#ff9a80', .4)), sheenRoughness: .5 });
   skinM.map.wrapS = skinM.map.wrapT = THREE.ClampToEdgeWrapping;
+  const nailM = new THREE.MeshPhysicalMaterial({ color: mix(c.skin, '#fbe3dc', .55), roughness: .25, clearcoat: .6, clearcoatRoughness: .2 });
   const limbSkin = new THREE.MeshPhysicalMaterial({ color: c.skin, roughness: .62, sheen: .6, sheenColor: new THREE.Color(mix(c.skin, '#ff9a80', .4)), sheenRoughness: .5 });
   const isJ = c.top === 'bomber' || c.top === 'veste';
   const topM = new THREE.MeshPhysicalMaterial({ color: c.topC, roughness: c.top === 'bomber' ? .42 : .88, sheen: c.top === 'bomber' ? .3 : 1, sheenColor: new THREE.Color(mix(c.topC, '#fff', .4)), sheenRoughness: .5, bumpMap: tex(c.top === 'pull' ? knitC : fabricC, [5, 5], false), bumpScale: c.top === 'pull' ? 1.2 : .4, clearcoat: c.top === 'bomber' ? .6 : 0, clearcoatRoughness: .35 });
@@ -570,10 +573,31 @@ function buildToon(c) {
     add(el, tcyl(.052, .05, .045, topD), 0, -.205, 0);
     if (c.top === 'bomber') add(el, tcyl(.0525, .0525, .007, trimM), 0, -.186, 0);
     const hand = new THREE.Group(); el.add(hand); hand.position.set(0, -.25, 0); hand.scale.setScalar(1.15); hand.rotation.y = -s * 1.35; P['hand' + s] = hand;
-    add(hand, tcyl(.024, .028, .03, limbSkin), 0, .005, 0);
-    add(hand, box(.066, .072, .03, limbSkin, .014), 0, -.04, .003);
-    for (let f = 0; f < 4; f++) { const fg = add(hand, cap(.0092, .036, limbSkin), (-.023 + f * .0155) * -s, -.094 + Math.abs(f - 1.5) * .006, .01); fg.rotation.x = .4; }
-    const th = add(hand, cap(.0105, .03, limbSkin), .037 * -s, -.045, .02); th.rotation.set(.4, 0, s * .7);
+    // poignet, paume (dos bombé, coussinet), jointures
+    add(hand, tcyl(.022, .026, .034, limbSkin), 0, .006, 0);
+    const palm = add(hand, box(.064, .066, .026, limbSkin, .012), 0, -.038, 0); palm.scale.set(1, 1, 1);
+    add(hand, sph(.03, limbSkin, 20), 0, -.042, .004).scale.set(1.02, 1.05, .42);
+    add(hand, sph(.022, limbSkin, 16), .014 * -s, -.03, -.01).scale.set(1, 1.2, .45);
+    const fing = [];
+    const FD = [[-.022, .0094, .025, .017, .014], [-.0073, .0099, .028, .019, .015], [.0073, .0095, .026, .018, .014], [.0212, .0084, .021, .015, .012]];
+    FD.forEach(([x, r, l1, l2, l3], f) => {
+      const k0 = new THREE.Group(); hand.add(k0); k0.position.set(x * -s, -.068 + Math.abs(f - 1.3) * .003, .001); k0.rotation.z = (f - 1.5) * .025 * s;
+      add(k0, sph(r * 1.05, limbSkin, 12), 0, 0, .004).scale.set(1, .8, .9);
+      const segs = []; let par = k0;
+      [l1, l2, l3].forEach((l, j) => {
+        const g = new THREE.Group(); par.add(g); if (j) g.position.y = -[l1, l2][j - 1];
+        const rr = r * (1 - j * .1); add(g, cap(rr, Math.max(.002, l - rr * .6), limbSkin), 0, -l / 2, 0);
+        if (j === 2) add(g, sph(rr * .82, nailM, 10), 0, -l * .62, rr * .62, false).scale.set(.95, 1.25, .32);
+        segs.push(g); par = g;
+      });
+      fing.push(segs);
+    });
+    const tb = new THREE.Group(); hand.add(tb); tb.position.set(.03 * -s, -.016, -.004); tb.rotation.set(.35, .5 * s, s * .62);
+    add(tb, sph(.0125, limbSkin, 12), 0, 0, 0).scale.set(1, 1.3, .9);
+    const t1 = new THREE.Group(); tb.add(t1); t1.position.y = -.012; add(t1, cap(.0105, .013, limbSkin), 0, -.012, 0);
+    const t2 = new THREE.Group(); t1.add(t2); t2.position.y = -.024; add(t2, cap(.0098, .01, limbSkin), 0, -.01, 0);
+    add(t2, sph(.0082, nailM, 10), 0, -.013, .0065, false).scale.set(1, 1.2, .32);
+    P['fing' + s] = fing; P['thumb' + s] = [tb, t1, t2];
   }
   // jambes (pantalon ample, ourlet, poches)
   const seamM = std({ color: mix(pc, '#e0b060', .35), roughness: .8 });
@@ -596,7 +620,7 @@ function buildToon(c) {
       for (const sd of [-1, 1]) add(kn, box(.004, .03, .1, std({ color: c.shoes === 'noires' ? '#fff' : mix(c.topC, '#999', .3), roughness: .6 })), sd * .061, -.425, .04, false);
     }
   }
-  P.hand1.add(phone); phone.position.set(-.02, -.07, .04); phone.rotation.set(-1.3, 0, -.2); phone.scale.setScalar(1 / 1.15);
+  P.hand1.add(phone); phone.position.set(-.004, -.07, -.026); phone.rotation.set(-1.3, 0, -.2); phone.scale.setScalar(1 / 1.15);
   body.scale.setScalar(fem ? .965 : 1);
   body.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   head.traverse(o => { if (o.isMesh) o.castShadow = false; }); neck.traverse(o => { if (o.isMesh) o.castShadow = false; });
@@ -719,10 +743,10 @@ buildChar(LOOK);
 
 // Poses : valeurs des articulations
 const POSES = {
-  stand: { y: .82, sp: 0, hd: 0, s1: [.05, .1], s_1: [.05, -.1], e1: -.25, e_1: -.25, h1: 0, h_1: 0, k1: .02, k_1: .02 },
-  sit: { y: .52, sp: -.05, hd: .05, s1: [-.2, -.1], s_1: [-.2, .1], e1: -1.1, e_1: -1.1, h1: -1.5, h_1: -1.5, k1: 1.45, k_1: 1.45 },
-  couch: { y: .58, sp: -.18, hd: .42, s1: [-.55, -.25], s_1: [-.45, .35], e1: -1.55, e_1: -1.5, h1: -1.35, h_1: -1.42, k1: 1.25, k_1: 1.4 },
-  desk: { y: .52, sp: .1, hd: .1, s1: [-.75, -.18], s_1: [-.75, .18], e1: -.95, e_1: -.95, h1: -1.45, h_1: -1.45, k1: 1.25, k_1: 1.55 }
+  stand: { c1: .22, c_1: .22, w1: 0, w_1: 0, y: .82, sp: 0, hd: 0, s1: [.05, .1], s_1: [.05, -.1], e1: -.25, e_1: -.25, h1: 0, h_1: 0, k1: .02, k_1: .02 },
+  sit: { c1: .3, c_1: .3, w1: 0, w_1: 0, y: .52, sp: -.05, hd: .05, s1: [-.2, -.1], s_1: [-.2, .1], e1: -1.1, e_1: -1.1, h1: -1.5, h_1: -1.5, k1: 1.45, k_1: 1.45 },
+  couch: { c1: .8, c_1: .3, w1: 0, w_1: 0, y: .58, sp: -.18, hd: .42, s1: [-.55, -.25], s_1: [-.45, .35], e1: -1.55, e_1: -1.5, h1: -1.35, h_1: -1.42, k1: 1.25, k_1: 1.4 },
+  desk: { c1: .25, c_1: .25, w1: -1.7, w_1: -1.7, y: .52, sp: .1, hd: .1, s1: [-.75, -.18], s_1: [-.75, .18], e1: -.95, e_1: -.95, h1: -1.45, h_1: -1.45, k1: 1.25, k_1: 1.55 }
 };
 const cur = JSON.parse(JSON.stringify(POSES.couch)); let target = POSES.couch, walkAmt = 0, walkPh = 0, blend = 5;
 function applyPose(dt, t) {
@@ -737,6 +761,10 @@ function applyPose(dt, t) {
   P.sh1.rotation.x = cur.s1[0] + w * -s * .55; P.sh1.rotation.z = cur.s1[1];
   P['sh-1'].rotation.x = cur.s_1[0] + w * s * .55; P['sh-1'].rotation.z = cur.s_1[1];
   P.el1.rotation.x = cur.e1 - w * (.25 + Math.max(0, s) * .3); P['el-1'].rotation.x = cur.e_1 - w * (.25 + Math.max(0, -s) * .3);
+  for (const sd of [1, -1]) { const F = P['fing' + sd], T = P['thumb' + sd]; if (!F) continue; const base = (sd === 1 ? cur.c1 : cur.c_1) + w * .15, typing = target === POSES.desk && camMode !== 'creator';
+    F.forEach((sg, f) => { const tp = typing ? Math.max(0, Math.sin(t * 11 + f * 2.1 + sd)) ** 4 * .35 : 0, cv = Math.min(1.25, base * (1 + f * .07) + tp); sg[0].rotation.x = cv * .95; sg[1].rotation.x = cv * 1.15; sg[2].rotation.x = cv * .8; });
+    P['hand' + sd].rotation.y = -sd * 1.35 + sd * (sd === 1 ? cur.w1 : cur.w_1);
+    T[1].rotation.x = base * .45; T[2].rotation.x = base * .6; T[0].rotation.y = .5 * sd - base * .25 * sd; }
   P.hp1.rotation.x = cur.h1 + w * s * .55; P['hp-1'].rotation.x = cur.h_1 - w * s * .55;
   P.kn1.rotation.x = cur.k1 + w * Math.max(0, Math.sin(walkPh + 1.6)) * 1.0; P['kn-1'].rotation.x = cur.k_1 + w * Math.max(0, Math.sin(walkPh + 1.6 + Math.PI)) * 1.0;
 }
