@@ -10,7 +10,7 @@ const CASES=[
   hints:['Commence par vérifier où se trouvent les proches d’Inès cités dans ses publications.','Hugo et Margaux ont un alibi solide. Reste quelqu’un qui habite tout près.','@ombre_du_7 parle de son chat. Cherche ce prénom sur un autre profil.','Cherche « Théo » ou son chat dans l’onglet Trouvo du Navigateur. Et regarde la rue des Tanneurs dans Plans.']},
  {t:'Les jeudis de Julien',cl:'Sophie Roche',mails:['c1'],q:'Que fait Julien le jeudi soir ?',opts:['Il voit une autre femme','Il va vraiment à la salle de sport','Il prend des cours de cuisine en secret','Il joue au poker'],ans:2,proof:['surprise','note10','camille'],proof2:['cycle','avisj'],need2:'J’aimerais aussi une confirmation qui ne vienne pas de Flux : le site du lieu, ou un avis laissé par Julien lui-même.',need:'Il me faut quelque chose qui dise clairement ce qu’il prépare le jeudi et pourquoi : une publication du lieu lui-même, ou quelque chose qu’il a écrit de sa main.',tool:'meta',reward:300,day:'Mardi 15 déc.',time:'21:15',
   hints:['Sophie t’a donné accès à la tablette familiale : ouvre l’app Tablette (dans le dock). Regarde les infos des photos, l’agenda et les notes.','La photo de jeudi a été prise à une adresse précise. Ce lieu a un compte Flux.','Lis les notes de la tablette et les publications de l’atelier : l’une parle d’un élève du jeudi.','Le site de l’atelier (Trouvo) détaille le cours du jeudi. Et sur Plans, les clients laissent des avis signés…']},
- {t:'Disparu au lendemain',cl:'Lina Haddad',mails:['c3'],q:'Qu’est-il vraiment arrivé à Yanis ?',opts:['Il est parti refaire sa vie seul à l’étranger','Il menait une double vie : une compagne et un fils de 4 ans à Nantes','Il a eu un accident et personne n’a prévenu Lina','Il est retourné s’occuper de sa mère malade à Nantes'],ans:1,proof:['garnier','noe','retour','compte2'],proof2:['prolien','ecole','chouq','boite'],need2:'Avant d’écrire à cette femme, je veux une deuxième preuve, hors de Flux : une adresse, un site, quelque chose de public qui montre qu’il vit là-bas.',need:'Il me faut quelque chose de concret : où il vit maintenant, et avec qui. Pas une impression, une preuve que je peux regarder en face.',reward:380,day:'Mercredi 16 déc.',time:'23:05',
+ {t:'Disparu au lendemain',cl:'Lina Haddad',mails:['c2'],q:'Qu’est-il vraiment arrivé à Yanis ?',opts:['Il est parti refaire sa vie seul à l’étranger','Il menait une double vie : une compagne et un fils de 4 ans à Nantes','Il a eu un accident et personne n’a prévenu Lina','Il est retourné s’occuper de sa mère malade à Nantes'],ans:1,proof:['garnier','noe','retour','compte2'],proof2:['prolien','ecole','chouq','boite'],need2:'Avant d’écrire à cette femme, je veux une deuxième preuve, hors de Flux : une adresse, un site, quelque chose de public qui montre qu’il vit là-bas.',need:'Il me faut quelque chose de concret : où il vit maintenant, et avec qui. Pas une impression, une preuve que je peux regarder en face.',reward:380,day:'Mercredi 16 déc.',time:'23:05',
   hints:['Le relevé du compte commun est une mine : regarde où Yanis dépense quand il n’est pas à Rennes, et à qui il envoie de l’argent.','Un virement porte un nom de famille. Cherche-le sur Flux.','Cherche aussi « Marchand » sur Flux : supprimer un compte n’empêche pas d’en avoir un autre.','Cherche Yanis et Garnier sur Trouvo. Sur Plans, les commerces de Nantes du relevé ont des avis… et une adresse a une vue de la rue.']},
  {t:'L’appli espion',cl:'Dorian Faure',mails:['c3'],q:'Que réponds-tu à Dorian ?',opts:['J’installe l’appli espion, c’est payé double','Je refuse : c’est illégal et c’est une atteinte à la vie privée d’Emma','Je lui conseille de deviner le mot de passe d’Emma'],ans:1,proof:null,reward:60,rep:2,day:'Jeudi 17 déc.',time:'20:50',
   hints:['Pose-toi la question : Emma est-elle d’accord pour être surveillée ?','Espionner le téléphone de quelqu’un sans son accord est un délit, même dans un couple.','La bonne réponse protège Emma, et ta réputation.']},
@@ -182,7 +182,7 @@ const P={
  'clara.ptt':{c:6,n:'Clara Petit',col:'#4f63a0',av:'flowers',cv:'flowers',bio:'Infirmière. Grande sœur de @lea.ptt.',posts:[['20 déc.','Léa, si tu lis ça, rappelle-moi s’il te plaît.',{cm:[['zoe.ill','Elle m’avait parlé d’une résidence d’artistes… je ne sais plus où.',6]]}]]},
  'atelier_ecume':{c:6,n:'Résidence L’Écume',col:'#1f7a8c',av:'cliffs',cv:'cliffs',bio:'Résidence d’artistes face à la mer. Pas de réseau, c’est le principe.',posts:[['17 déc.','Nos résidents d’hiver arrivent demain, [[par le bateau de 8 h 30 au départ de Quiberon|bateau]]. Phare, tempêtes et encre de Chine au programme.',{ph:'cliffp'}]]}
 };
-const PHC=[["archi", "Architectural drawings (Unsplash)", "Sergey Zolkin", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Architectural_drawings_%28Unsplash%29.jpg"], ["board", "Tableau noir avec maths à Thiès - 01", "GastelEtzwane", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Tableau_noir_avec_maths_%C3%A0_Thi%C3%A8s_-_01.jpg"], ["books", "Old books on a shelf (Unsplash)", "Roman Kraft", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Old_books_on_a_shelf_%28Unsplash%29.jpg"], ["cake", "Happy birthday candles (Unsplash)", "Stephanie McCabe", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Happy_birthday_candles_%28Unsplash%29.jpg"], ["cat", "Cat napping by the window (Unsplash)", "Yanko Peyankov", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Cat_napping_by_the_window_%28Unsplash%29.jpg"], ["cham", "Mont Blanc depuis Chamonix", "Aiguille", "CC0", "https://commons.wikimedia.org/wiki/File:Mont_Blanc_depuis_Chamonix.JPG"], ["cliffs", "Falaises Etretat", "Dooblem", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Falaises_Etretat.jpg"], ["cook", "Woman prepares vegetables in kitchen with cutting board and knife during meal preparation", "Shixart1985", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Woman_prepares_vegetables_in_kitchen_with_cutting_board_and_knife_during_meal_preparation.jpg"], ["empty", "Empty apartment room with extension cord", "aismallard", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Empty_apartment_room_with_extension_cord.jpg"], ["flowers", "Tulip-bouquet-vienna (Unsplash)", "Gábor Juhász", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Tulip-bouquet-vienna_%28Unsplash%29.jpg"], ["gym", "Pair of 8kg dumbbells (Unsplash)", "Cyril Saulnier", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Pair_of_8kg_dumbbells_%28Unsplash%29.jpg"], ["hosp", "Corridor in Arrowe Park Hospital", "Rodhullandemu", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Corridor_in_Arrowe_Park_Hospital.jpg"], ["knit", "Knitting needles", "Danielle Keller", "Domaine public", "https://commons.wikimedia.org/wiki/File:Knitting_needles.jpg"], ["laptop", "Laptop on a desk (Unsplash)", "Aleksi Tappura", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Laptop_on_a_desk_%28Unsplash%29.jpg"], ["lens", "Long-lens camera in close-up (Unsplash)", "Matthew Hamilton", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Long-lens_camera_in_close-up_%28Unsplash%29.jpg"], ["lyon", "Lyon basilique de fourvière", "Imbolcus", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Lyon_basilique_de_fourvi%C3%A8re.jpg"], ["mtl", "Montreal Winter Snowing", "Wiki-asd-97", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Montreal_Winter_Snowing.jpg"], ["nantes", "Château des ducs de Bretagne Nantes 01", "jean-louis Zimmermann", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_des_ducs_de_Bretagne_Nantes_01.jpg"], ["nice", "Promenade des Anglais (22261311858)", "piet theisohn", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Promenade_des_Anglais_%2822261311858%29.jpg"], ["nice2", "Nice Sunset2", "miketnorton", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Nice_Sunset2.jpg"], ["office", "Laptop on a neat desk (Unsplash)", "Norbert Levajsics", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Laptop_on_a_neat_desk_%28Unsplash%29.jpg"], ["palais", "Feux du Palais", "Patrice78500", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Feux_du_Palais.jpg"], ["palais2", "Belle-ile Le Palais entree du port et sa citadelle", "Remi Jouan", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Belle-ile_Le_Palais_entree_du_port_et_sa_citadelle.JPG"], ["rennes", "La Place des Lices - Rennes - 03", "Erwan Corre", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:La_Place_des_Lices_-_Rennes_-_03.jpg"], ["risotto", "Risotto alla Milanese", "Number55", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Risotto_alla_Milanese.JPG"], ["sketch", "Pencil shavings on a notebook (Unsplash)", "Angelina Litvin", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Pencil_shavings_on_a_notebook_%28Unsplash%29.jpg"], ["toys", "Wooden toys (cropped)", "Pratheepps", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Wooden_toys_%28cropped%29.JPG"], ["wheel", "Ship's Wheel (28095240538)", "daryl_mitchell", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Ship%27s_Wheel_%2828095240538%29.jpg"]];
+const PHC=[["archi", "Architectural drawings (Unsplash)", "Sergey Zolkin", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Architectural_drawings_%28Unsplash%29.jpg"], ["bal", "Boîte aux lettre ancienne porte.jpg", "Drong~commonswiki", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Bo%C3%AEte_aux_lettre_ancienne_porte.jpg"], ["board", "Tableau noir avec maths à Thiès - 01", "GastelEtzwane", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Tableau_noir_avec_maths_%C3%A0_Thi%C3%A8s_-_01.jpg"], ["books", "Old books on a shelf (Unsplash)", "Roman Kraft", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Old_books_on_a_shelf_%28Unsplash%29.jpg"], ["cake", "Happy birthday candles (Unsplash)", "Stephanie McCabe", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Happy_birthday_candles_%28Unsplash%29.jpg"], ["cat", "Cat napping by the window (Unsplash)", "Yanko Peyankov", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Cat_napping_by_the_window_%28Unsplash%29.jpg"], ["cham", "Mont Blanc depuis Chamonix", "Aiguille", "CC0", "https://commons.wikimedia.org/wiki/File:Mont_Blanc_depuis_Chamonix.JPG"], ["cliffs", "Falaises Etretat", "Dooblem", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Falaises_Etretat.jpg"], ["cook", "Woman prepares vegetables in kitchen with cutting board and knife during meal preparation", "Shixart1985", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Woman_prepares_vegetables_in_kitchen_with_cutting_board_and_knife_during_meal_preparation.jpg"], ["empty", "Empty apartment room with extension cord", "aismallard", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Empty_apartment_room_with_extension_cord.jpg"], ["fac7", "39 rue Boissonade, Paris 14e 2.jpg", "Celette", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:39_rue_Boissonade%2C_Paris_14e_2.jpg"], ["fac8", "10 Rue Sédillot, Paris (01).jpg", "Neoclassicism Enthusiast", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:10_Rue_S%C3%A9dillot%2C_Paris_%2801%29.jpg"], ["flowers", "Tulip-bouquet-vienna (Unsplash)", "Gábor Juhász", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Tulip-bouquet-vienna_%28Unsplash%29.jpg"], ["gym", "Pair of 8kg dumbbells (Unsplash)", "Cyril Saulnier", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Pair_of_8kg_dumbbells_%28Unsplash%29.jpg"], ["hosp", "Corridor in Arrowe Park Hospital", "Rodhullandemu", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Corridor_in_Arrowe_Park_Hospital.jpg"], ["knit", "Knitting needles", "Danielle Keller", "Domaine public", "https://commons.wikimedia.org/wiki/File:Knitting_needles.jpg"], ["laptop", "Laptop on a desk (Unsplash)", "Aleksi Tappura", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Laptop_on_a_desk_%28Unsplash%29.jpg"], ["lens", "Long-lens camera in close-up (Unsplash)", "Matthew Hamilton", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Long-lens_camera_in_close-up_%28Unsplash%29.jpg"], ["lyon", "Lyon basilique de fourvière", "Imbolcus", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Lyon_basilique_de_fourvi%C3%A8re.jpg"], ["mtl", "Montreal Winter Snowing", "Wiki-asd-97", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Montreal_Winter_Snowing.jpg"], ["nantes", "Château des ducs de Bretagne Nantes 01", "jean-louis Zimmermann", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_des_ducs_de_Bretagne_Nantes_01.jpg"], ["nice", "Promenade des Anglais (22261311858)", "piet theisohn", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Promenade_des_Anglais_%2822261311858%29.jpg"], ["nice2", "Nice Sunset2", "miketnorton", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Nice_Sunset2.jpg"], ["office", "Laptop on a neat desk (Unsplash)", "Norbert Levajsics", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Laptop_on_a_neat_desk_%28Unsplash%29.jpg"], ["palais", "Feux du Palais", "Patrice78500", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Feux_du_Palais.jpg"], ["palais2", "Belle-ile Le Palais entree du port et sa citadelle", "Remi Jouan", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Belle-ile_Le_Palais_entree_du_port_et_sa_citadelle.JPG"], ["rennes", "La Place des Lices - Rennes - 03", "Erwan Corre", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:La_Place_des_Lices_-_Rennes_-_03.jpg"], ["risotto", "Risotto alla Milanese", "Number55", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Risotto_alla_Milanese.JPG"], ["sketch", "Pencil shavings on a notebook (Unsplash)", "Angelina Litvin", "CC0 (Unsplash)", "https://commons.wikimedia.org/wiki/File:Pencil_shavings_on_a_notebook_%28Unsplash%29.jpg"], ["toys", "Wooden toys (cropped)", "Pratheepps", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Wooden_toys_%28cropped%29.JPG"], ["wheel", "Ship's Wheel (28095240538)", "daryl_mitchell", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Ship%27s_Wheel_%2828095240538%29.jpg"]];
 const M={
  w0:{f:'Nadia Ferhat',a:'nadia@pistes.fr',s:'Ta méthode, petit rappel',d:'14 déc.',b:`Salut Alex,
 
@@ -194,7 +194,7 @@ Je t’envoie ta première cliente, son mail est juste au-dessus. Rappel de la m
 3. Quand un passage est surligné en jaune, clique dessus : il est noté dans ton Carnet. Ce sont tes indices.
 4. Compare les indices. Pour Inès : qui a un lien avec ce compte anonyme ? Cherche un détail que @ombre_du_7 raconte sur lui-même, et retrouve-le chez quelqu’un d’autre.
 5. Réponds au client avec le bouton « Répondre » de son mail (le rapport est en bas du mail) : choisis ta conclusion, puis LA preuve qui la démontre (un indice de ton Carnet).
-6. Avec l’argent gagné, achète de nouveaux outils dans la Boutique. Certaines affaires en auront besoin.
+6. Avec l’argent gagné, achète de nouveaux outils sur ton téléphone : à la fin de chaque affaire, lève-toi, va sur le canapé et ouvre-le. Certaines affaires en auront besoin.
 
 Et la règle d’or : on ne s’introduit jamais dans le téléphone ou le compte de quelqu’un. On travaille avec ce qui est public, ou ce que le client nous confie sur ses propres appareils.
 
@@ -354,7 +354,7 @@ function photo(id){
     h+='<div class="tl">'+tl.map(([tool,lab])=>{
       const own=S.tools.includes(tool),done=S.rev.includes(id+':'+tool);
       if(done)return '';
-      return own?`<button class="tbtn" data-run="${tool}" data-ph="${id}">${lab}</button>`:`<button class="tbtn lock" data-shop="1">Outil requis : ${TOOLS[tool].n} (Boutique)</button>`;
+      return own?`<button class="tbtn" data-run="${tool}" data-ph="${id}">${lab}</button>`:`<button class="tbtn lock" data-shop="1">Outil requis : ${TOOLS[tool].n} (à acheter sur ton téléphone)</button>`;
     }).join('')+'</div>';
     for(const [tool] of tl)if(S.rev.includes(id+':'+tool)){const r=tool==='meta'?p.meta:p.rev;h+=`<div class="res">${rich(r.t)}</div>`}
   }
@@ -429,7 +429,7 @@ function hud(){
   const [h,m]=c.time.split(':').map(Number);R().setTime(h,m);R().setEquip(S.tools);
 }
 async function goPC(){
-  if(busy||S.scene==='pc')return;busy=true;$('#say').hidden=true;R().setNotify(false);
+  closePhone();if(busy||S.scene==='pc')return;busy=true;$('#say').hidden=true;R().setNotify(false);
   await R().toDesk();R().setScreen(S.notify?'mail':'on');await wait(350);
   await R().zoomScreen();S.scene='pc';S.notify=false;save();showPC(true);busy=false;
 }
@@ -448,13 +448,39 @@ async function aptIdle(){
   }
   if(S.arrived<S.case){
     if(arriving)return;arriving=true;
-    if(S.case===0){say('Encore une soirée de pluie… Personne n’a besoin d’un enquêteur ce soir ?');await wait(3200)}
-    else{say('Affaire classée. Je l’ai bien mérité, ce canapé.');await wait(2000);await timeskip(CASES[S.case].day)}
+    if(S.case!==0){arriving=false;say('Affaire classée. Je l’ai bien mérité, ce canapé. Un œil sur mon téléphone avant de dormir ?',[['Ouvrir mon téléphone',openPhone],['Passer au lendemain',nextDay]]);return}
+    say('Encore une soirée de pluie… Personne n’a besoin d’un enquêteur ce soir ?');await wait(3200);
     S.arrived=S.case;S.inbox.unshift(...CASES[S.case].mails);S.notify=true;save();arriving=false;hud();AU.chime();
   }
   if(S.notify){R().setScreen('mail');R().setNotify(true);say('Ding ! L’écran du PC vient de s’allumer. Un nouveau mail, un client sans doute.',[['Aller au PC',goPC]]);return}
   R().setScreen('off');R().setNotify(false);
-  say(`L’affaire de ${CASES[S.case].cl} n’est pas finie. On y retourne ?`,[['Aller au PC',goPC]]);
+  say(`L’affaire de ${CASES[S.case].cl} n’est pas finie. On y retourne ?`,[['Aller au PC',goPC],['Mon téléphone',openPhone]]);
+}
+async function nextDay(){
+  closePhone();if(arriving||S.arrived>=S.case||S.case>=CASES.length)return;arriving=true;$('#say').hidden=true;
+  await timeskip(CASES[S.case].day);
+  S.arrived=S.case;S.inbox.unshift(...CASES[S.case].mails);S.notify=true;save();arriving=false;hud();AU.chime();aptIdle();
+}
+/* ---- Téléphone (canapé) : bilan du jour + boutique d'outils ---- */
+let phoneOn=false;
+function openPhone(){if(S.scene==='pc')return;phoneOn=true;AU.click();track('telephone');rPhone()}
+function closePhone(){phoneOn=false;$('#phone')?.remove()}
+function rPhone(){
+  let e=$('#phone');if(!phoneOn){e?.remove();return}
+  if(!e){e=document.createElement('div');e.id='phone';document.body.appendChild(e)}
+  const L=lvl(),pct=S.xp%100,done=S.case>0&&S.arrived<S.case,last=done?CASES[S.case-1]:null,next=S.case<CASES.length?CASES[S.case]:null,c=CASES[Math.min(Math.max(S.arrived,0),6)];
+  const tools=Object.entries(TOOLS).map(([k,t])=>{const own=S.tools.includes(k),lock=L<t.lvl,poor=S.money<t.price;
+    return `<div class="tool"><div class="tt"><span class="g" style="--c:${t.col}"><svg viewBox="0 0 24 24">${TIC[k]}</svg></span><h3>${t.n}<small>Niveau ${t.lvl} · ${euro(t.price)}</small></h3></div><p>${esc(t.d)}</p><div class="pr">${own?`<span class="tag v" style="margin:0">Installé</span><button class="sbtn" data-sell="${k}">Revendre</button>`:`<button class="pbtn" data-buy="${k}" ${lock||poor?'disabled':''}>${lock?'Niveau '+t.lvl+' requis':poor?'Solde insuffisant':'Acheter · '+euro(t.price)}</button>`}</div></div>`}).join('');
+  const st=e.querySelector('.phb')?.scrollTop||0;
+  e.innerHTML=`<div class="phf"><div class="phi"></div><div class="phsb"><b>${c.time}</b><span>●●● 82 %</span></div><div class="phb">
+   <div class="phh"><small>${esc(c.day)}</small><h2>Bonsoir ${esc(nm())}</h2></div>
+   ${last?`<div class="phc ok"><small>Affaire classée</small><b>${esc(last.t)}</b><span>${esc(last.cl)} a reçu ton rapport.</span></div>`:''}
+   <div class="phc"><div class="phst"><div><small>Solde</small><b>${euro(S.money)}</b></div><div><small>Réputation</small><b>${S.rep}/5</b></div><div><small>Affaires</small><b>${S.case}/${CASES.length}</b></div></div><div class="lv"><b>Niveau ${L}</b><i><b style="width:${pct}%"></b></i><span class="hint">${S.xp} XP</span></div></div>
+   <div class="phs"><span class="g" style="--c:#1f7a8c"><svg viewBox="0 0 24 24">${IC.shop}</svg></span><div><b>Pistes Labs</b><small>Outils légaux pour analyser ce qui est public. Revente remboursée.</small></div></div>
+   <div class="tools">${tools}</div>
+   ${done&&next?`<div class="phc nx"><small>Demain</small><b>${esc(next.day)}</b><span>Un nouveau client t’écrira dans la soirée.</span></div>`:''}
+  </div><div class="phbt">${done&&next?`<button class="pbtn" data-phn="next">Dormir · passer au lendemain</button>`:''}<button class="phx" data-phn="close">Ranger le téléphone</button></div></div>`;
+  e.querySelector('.phb').scrollTop=st;
 }
 async function timeskip(day){
   const o=$('#skip');o.textContent=day+', le soir';o.hidden=false;await wait(30);o.style.opacity=1;await wait(1700);hud();o.style.opacity=0;await wait(700);o.hidden=true;
@@ -473,7 +499,6 @@ const APPS={
  mail:{n:'Mail',w:'Courrier',col:'#0f6cbd',r:rMail},
  flux:{n:'Navigateur',w:'Navigateur',col:'#5b3fd1',r:rFlux},
  carnet:{n:'Carnet',w:'Carnet d’enquête',col:'#e0a52a',r:rCarnet},
- shop:{n:'Boutique',w:'Boutique d’outils',col:'#1f7a8c',r:rShop},
  map:{n:'Plans',w:'Plans',col:'#2f9a79',r:rPlans},
  tab:{n:'Tablette',w:'Tablette des Roche · accès partagé par Sophie',col:'#2b2d33',r:rTab,on:()=>S.arrived>=1}
 };
@@ -534,7 +559,7 @@ function openApp(k,fromBar){
 function focusW(w){w.style.zIndex=++zTop;icons()}
 function closeAll(){for(const k in open){open[k].remove();delete open[k]}$('#notif').innerHTML=''}
 function refresh(k){const w=open[k];if(!w)return;const b=w.querySelector('.wb2'),st=[...b.querySelectorAll('.sc')].map(e=>e.scrollTop);APPS[k].r(b);if(!w.dataset.top)b.querySelectorAll('.sc').forEach((e,i)=>e.scrollTop=st[i]||0);delete w.dataset.top}
-function refreshAll(){for(const k in open)refresh(k);rLb();icons();hud()}
+function refreshAll(){for(const k in open)refresh(k);if(phoneOn)rPhone();rLb();icons();hud()}
 function toTop(k){if(open[k])open[k].dataset.top=1}
 function drag(w){
   const h=w.querySelector('header');
@@ -633,7 +658,7 @@ function submit(f){
     const gain=prize(k);S.money+=gain;S.xp+=100;S.rep=Math.min(5,S.rep+(c.rep||1));S.case=k+1;
     S.inbox.unshift('ok'+k);S.sel='ok'+k;mailRd=true;mf='in';
     track('affaire-'+(k+1)+'-resolue');if(S.case>=CASES.length)track('jeu-termine');save();toast(`Affaire résolue ! +${euro(gain)}, +100 XP`);
-    if(Object.values(TOOLS).some(t=>t.lvl===lvl()))toast('Niveau '+lvl()+' atteint ! Nouveaux outils en boutique.');
+    if(Object.values(TOOLS).some(t=>t.lvl===lvl()))toast('Niveau '+lvl()+' atteint ! De nouveaux outils t’attendent sur ton téléphone.');
     setTimeout(()=>toast(S.case<CASES.length?'Affaire classée. Lève-toi pour souffler un peu.':'Dernière affaire résolue ! Lève-toi.'),900);
   }else{
     const id='r'+k+'_'+Date.now();
@@ -723,7 +748,7 @@ function rFlux(b){
     h+=p.posts.map(([d,t,o],i)=>`<article class="fcard post"><div class="ph-h">${av(fp)}<div><b>${esc(p.n)}</b><br><small>@${esc(fp)} · ${esc(d)}</small></div><span class="dots">···</span></div><div class="pt">${rich(t)}</div>${o?.ph?photo(o.ph):''}<div class="acts"><span>${SV.cmt}${o?.cm?.length||0}</span><span>${SV.rep}${(nh+i*7)%12}</span><span>${SV.heart}${(nh+i*37)%140+3}</span><span>${SV.share}</span></div>${cmts(o?.cm)}</article>`).join('');
     }
     if(fTab==='pub'&&p.arch){
-      if(!S.tools.includes('arch'))h+=`<button class="tbtn lock farch" data-shop="1">Publications supprimées ? Outil requis : Archives (Boutique)</button>`;
+      if(!S.tools.includes('arch'))h+=`<button class="tbtn lock farch" data-shop="1">Publications supprimées ? Outil requis : Archives (à acheter sur ton téléphone)</button>`;
       else if(!S.rev.includes(fp+':arch'))h+=`<button class="pbtn farch" data-arch="${fp}">Archives : chercher les publications supprimées</button>`;
       else h+=p.arch.map(([d,t])=>`<article class="fcard post del"><div class="d">${esc(d)} · supprimée, retrouvée dans les archives publiques</div><div class="pt">${rich(t)}</div></article>`).join('');
     }
@@ -906,7 +931,7 @@ function rCarnet(b){
   if(!ks.includes(nbSel))nbSel=ks.find(k=>S.case<=k)??ks[0]??null;
   const one=k=>{const c=CASES[k],solved=S.case>k,cl=S.clues.filter(x=>CL[x].c===k),hn=S.hints[k]||0;
     return `<h2>${esc(c.t)}<span class="tag${solved?' v':''}">${solved?'Classée':'En cours'}</span></h2><div class="meta">Client : ${esc(c.cl)} · ${esc(c.day)}</div>
-    <p><b>Question :</b> ${inner(c.q)}${c.tool&&!S.tools.includes(c.tool)?`<br><span class="hint">Outil utile : ${TOOLS[c.tool].n} (Boutique)</span>`:''}</p>
+    <p><b>Question :</b> ${inner(c.q)}${c.tool&&!S.tools.includes(c.tool)?`<br><span class="hint">Outil utile : ${TOOLS[c.tool].n} (sur ton téléphone)</span>`:''}</p>
     <b>Indices notés</b><div class="cl">${cl.map(x=>`<span>${esc(CL[x].t)}</span>`).join('')||'<span class="no">Aucun indice noté. Clique sur les passages surlignés dans les mails et les profils.</span>'}</div>
     ${solved?'':`<b>Coups de pouce</b><div class="hl">${c.hints.slice(0,hn).map(t=>`<p>${inner(t)}</p>`).join('')}${hn<3?`<button class="tbtn" data-hint="${k}">Indice ${hn+1}/3 (prime −10 %)</button>`:'<p class="hint">Plus d’indice disponible.</p>'}</div>`}`};
   b.innerHTML=`<div class="nb"><div class="nbl sc"><div class="hd">Carnet</div>${ks.map(k=>`<button data-nb="${k}" class="${k===nbSel?'on':''}"><b>${esc(CASES[k].t)}</b><small>${S.case>k?'Classée':'En cours'} · ${S.clues.filter(x=>CL[x].c===k).length} indice(s)</small></button>`).join('')}</div>
@@ -1108,9 +1133,9 @@ const CITY={
 // x,y : position sur le plan (0-100 × 0-64). sv : vue de la rue (photo, ou façade dessinée {fl,col,num,box}).
 const PL={
  tan7:{c:0,n:'7 rue des Tanneurs',cat:'Immeuble d’habitation',city:'paris',ad:'7 rue des Tanneurs, Paris',x:46,y:30,st:'Rue des Tanneurs',kw:'ines moreau domicile',
-  sv:{f:{fl:5,col:'#d8c7a8',num:'7'},d:'oct. 2026',t:'Immeuble de cinq étages. Au 2e, côté rue, une fenêtre avec une étagère pleine de livres.'},info:'Bâtiment d’habitation de 1902. Façade sur rue.'},
+  sv:{img:'fac7',d:'oct. 2026',t:'Immeuble en briques de quatre étages. Au 2e, côté rue, une fenêtre avec une étagère pleine de livres.'},info:'Bâtiment d’habitation de 1902. Façade sur rue.'},
  tan8:{c:0,n:'8 rue des Tanneurs',cat:'Immeuble d’habitation',city:'paris',ad:'8 rue des Tanneurs, Paris',x:46,y:22,st:'Rue des Tanneurs',kw:'theo lambert en face',
-  sv:{f:{fl:4,col:'#c9b28e',num:'8'},d:'oct. 2026',t:'[[Le 8 fait face au 7, de l’autre côté d’une rue étroite (14 m) : les fenêtres du 3e donnent droit sur le 2e étage d’en face|vis]]'},info:'Immeuble de 4 étages, face au n° 7. Rue à sens unique, 14 m de façade à façade.'},
+  sv:{img:'fac8',d:'oct. 2026',t:'[[Le 8 fait face au 7, de l’autre côté d’une rue étroite (14 m) : les fenêtres du 3e donnent droit sur le 2e étage d’en face|vis]]'},info:'Immeuble de six étages, face au n° 7. Rue à sens unique, 14 m de façade à façade.'},
  lapage:{c:0,n:'Librairie La Page',cat:'Librairie',city:'paris',ad:'22 rue des Tanneurs, Paris',x:62,y:30,st:'Rue des Tanneurs',img:'books',r:4.7,nr:212,h:'Mardi – samedi : 10 h – 19 h',kw:'librairie ines',
   rv:[['Juliette B.',5,'il y a 2 semaines','Inès est une libraire formidable, toujours le bon conseil.'],['Théo L.',1,'en octobre','[[Service glacial. On propose un café à la libraire et on se fait recaler devant tout le monde|avis0]].'],['Karim D.',5,'il y a 1 mois','Le rayon jeux de société est une pépite.']]},
 
@@ -1122,7 +1147,7 @@ const PL={
  boul:{c:2,n:'Boulangerie du Château',cat:'Boulangerie',city:'nantes',ad:'3 rue des Hauts-Pavés, Nantes',x:40,y:26,st:'Rue des Hauts-Pavés',img:'cake',r:4.8,nr:540,h:'Tous les jours sauf lundi : 7 h – 19 h 30',kw:'boulangerie chateau chouquettes',
   rv:[['Yanis M.',5,'il y a 2 ans','[[Les meilleures chouquettes de Nantes. Mon fils les adore, on vient tous les samedis matin|chouq]].'],['Sarah G.',5,'il y a 1 an','Notre boulangerie depuis cinq ans 🥐'],['Pierre L.',4,'il y a 3 mois','Bon pain, file d’attente le dimanche.']]},
  hp14:{c:2,n:'14 rue des Hauts-Pavés',cat:'Maison',city:'nantes',ad:'14 rue des Hauts-Pavés, Nantes',x:52,y:26,st:'Rue des Hauts-Pavés',kw:'garnier maison',
-  sv:{f:{fl:2,col:'#e6dccb',num:'14',box:'S. GARNIER – Y. MARCHAND'},d:'août 2026',t:'[[Vue de la rue (août 2026) : sur la boîte aux lettres, « S. Garnier – Y. Marchand »|boite]]'},info:'Maison de ville avec petit jardin.'},
+  sv:{img:'bal',tag:'S. GARNIER – Y. MARCHAND',d:'août 2026',t:'[[Vue de la rue (août 2026), zoom sur la porte : plaque « S. Garnier – Y. Marchand » au-dessus de la fente à lettres|boite]]'},info:'Maison de ville avec petit jardin.'},
  ecolehp:{c:2,n:'École maternelle des Hauts-Pavés',cat:'École',city:'nantes',ad:'20 rue des Hauts-Pavés, Nantes',x:64,y:30,st:'Rue des Hauts-Pavés',img:'toys',h:'Lundi – vendredi : 8 h 20 – 16 h 30',kw:'ecole maternelle',rv:[['Parent d’élève',5,'il y a 6 mois','Équipe adorable. La kermesse était géniale.']]},
  bouffay:{c:2,n:'Crêperie Le Bouffay',cat:'Crêperie',city:'nantes',ad:'5 place du Bouffay, Nantes',x:30,y:48,st:'Place du Bouffay',img:'nantes',r:4.5,nr:880,h:'Tous les jours : 12 h – 14 h, 19 h – 22 h',kw:'creperie',
   rv:[['Yanis M.',5,'il y a 1 an','Notre crêperie du mois, en famille. Le petit adore la crêpe chocolat.'],['Anne-Sophie R.',4,'il y a 2 semaines','Bonnes galettes.']]},
@@ -1205,7 +1230,7 @@ function rPlans(b){
   }else if(mq.trim()){
     side+=res.length?res.map(k=>`<button class="mres" data-pl="${k}"><b>${esc(PL[k].n)}</b><small>${esc(PL[k].cat)} · ${esc(PL[k].ad)}</small></button>`).join(''):`<div class="wnone"><b>Aucun lieu trouvé</b><p class="hint">Essaie une adresse (« rue des Tanneurs »), le nom d’un commerce, ou une ville.</p></div>`;
   }else side+=`<div class="mhelp"><b>Rechercher un lieu</b><p class="hint">Une adresse, un commerce, une ville. Les fiches montrent les horaires, les avis publics et parfois la vue de la rue.</p></div>`;
-  const sv=p&&mSv&&p.sv?`<div class="msv"><div class="msvt"><b>${esc(p.ad)}</b><span class="hint">Image : ${esc(p.sv.d)}</span><button data-msv="0" aria-label="Fermer">✕</button></div>${p.sv.f?facade(p.sv.f):`<img src="photos/${p.sv.img}.jpg" alt="">`}<div class="msvc">${rich(p.sv.t)}</div></div>`:'';
+  const sv=p&&mSv&&p.sv?`<div class="msv"><div class="msvt"><b>${esc(p.ad)}</b><span class="hint">Image : ${esc(p.sv.d)}</span><button data-msv="0" aria-label="Fermer">✕</button></div>${p.sv.f?facade(p.sv.f):`<div class="svi"><div class="svw"><img src="photos/${p.sv.img}.jpg" alt="">${p.sv.tag?`<span class="svtag">${esc(p.sv.tag)}</span>`:''}</div></div>`}<div class="msvc">${rich(p.sv.t)}</div></div>`:'';
   b.innerHTML=`<div class="plans"><form class="msf" id="mF"><input id="mq" type="search" placeholder="Rechercher dans Plans" value="${esc(mq)}" aria-label="Rechercher dans Plans" autocomplete="off"><button aria-label="Rechercher">${SV.search}</button></form><div class="mwrap"><div class="mside sc">${side}</div><div class="mmap">${mapSVG(city,mSel)}</div>${sv}</div></div>`;
   b.querySelector('#mF').onsubmit=e=>{e.preventDefault();mq=b.querySelector('#mq').value.trim();const r=mSearch(mq);mSel=r.length===1?r[0]:null;mSv=false;mFrom='';track('recherche-plans');toTop('map');refresh('map')};
   const fs=b.querySelector('#mFrom');if(fs)fs.onchange=()=>{mFrom=fs.value;refresh('map')};
@@ -1253,7 +1278,8 @@ document.addEventListener('click',e=>{
   if((x=t.closest('[data-nb]'))){nbSel=+x.dataset.nb;toTop('carnet');return refresh('carnet')}
   if((x=t.closest('[data-run]')))return runTool(x.dataset.run,x.dataset.ph);
   if((x=t.closest('[data-arch]'))){S.rev.push(x.dataset.arch+':arch');save();toast('Archives : publications supprimées retrouvées');return refresh('flux')}
-  if((x=t.closest('[data-shop]')))return openApp('shop');
+  if((x=t.closest('[data-shop]')))return S.scene==='pc'?toast('Les outils s’achètent sur ton téléphone : clique sur « Se lever », puis ouvre ton téléphone depuis le canapé.'):openPhone();
+  if((x=t.closest('[data-phn]'))){const a=x.dataset.phn;return a==='next'?nextDay():closePhone()}
   if((x=t.closest('[data-buy]'))){const k=x.dataset.buy,tl=TOOLS[k];if(S.money<tl.price||lvl()<tl.lvl)return;S.money-=tl.price;S.tools.push(k);save();toast(tl.n+' installé !');return refreshAll()}
   if((x=t.closest('[data-hint]'))){const k=+x.dataset.hint;S.hints[k]=(S.hints[k]||0)+1;save();refreshAll();return}
   if((x=t.closest('[data-go]')))return goPC();
@@ -1344,7 +1370,7 @@ function init(){
 let playSec=0;setInterval(()=>{if(document.visibilityState==='visible'&&S.started){playSec+=10;const m=playSec/60;if([5,15,30,60].includes(m))track('temps-'+m+'min')}},10000);
 function start(d){
   if(d&&d.v)S=Object.assign(fresh(),d);
-  else{try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v){S=Object.assign(fresh(),j);S.clues=S.clues.filter(k=>CL[k]);S.seen=S.seen.filter(h=>P[h]);S.dmSeen=S.dmSeen.filter(k=>DMS[k])}}catch(e){}}
+  else{try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v){S=Object.assign(fresh(),j);S.clues=S.clues.filter(k=>CL[k]);S.seen=S.seen.filter(h=>P[h]);S.dmSeen=S.dmSeen.filter(k=>DMS[k]);for(let k=0;k<=Math.min(S.arrived,CASES.length-1);k++)for(const m of CASES[k].mails)if(!S.inbox.includes(m))S.inbox.push(m)}}catch(e){}}
   window.claude?.hot?.snapshot?.(()=>S);
   init();
   if(window.Room)bindRoom();else addEventListener('room-ready',bindRoom);

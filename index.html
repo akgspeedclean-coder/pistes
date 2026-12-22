@@ -501,6 +501,31 @@ button.btab{border:0;font:inherit;font-size:12.5px;color:#1b1b1f;cursor:pointer;
 .msvc{background:#fff;color:#1b1b1f;padding:10px 12px;font-size:13.5px;line-height:1.5}
 @container (max-width:640px){.mwrap{flex-direction:column-reverse}.mside{width:auto;border-right:0;border-top:1px solid #ececf0;flex:1}.mmap{flex:none;height:38%}.wlogo{font-size:38px}.wtop{padding:10px 12px;gap:10px}.wres,.wpage{padding-left:14px;padding-right:14px}}
 .mcity{position:absolute;left:12px;top:10px;background:#fff;border-radius:8px;padding:4px 10px;font-weight:700;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.svi{flex:1;min-height:0;display:flex;justify-content:center;background:#111}
+.svw{position:relative;height:100%;width:fit-content;max-width:100%}
+.svw img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block}
+.svtag{position:absolute;left:30%;top:19%;width:42%;padding:1.2% 2%;background:linear-gradient(135deg,#d8b86a,#a8853a 55%,#e2c77f);color:#2b1d07;font:700 clamp(8px,1.6cqw,14px)/1.2 Georgia,serif;text-align:center;letter-spacing:.06em;border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.35);transform:rotate(-1deg)}
+.msv{container-type:inline-size}
+#phone{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(5,8,15,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:phup .35s ease-out}
+@keyframes phup{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.phf{position:relative;width:min(370px,94vw);height:min(760px,92vh);height:min(760px,92dvh);background:#f2f3f7;border:10px solid #101114;border-radius:46px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 2px #3a3b40;display:flex;flex-direction:column;overflow:hidden;color:#17232a;font:14px/1.45 Outfit,system-ui,sans-serif}
+.phi{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:96px;height:26px;background:#000;border-radius:20px;z-index:2}
+.phsb{display:flex;justify-content:space-between;align-items:center;padding:12px 24px 4px;font-size:13px;flex:none}
+.phsb span{font-size:11px;letter-spacing:1px;color:#33333a}
+.phb{flex:1;overflow:auto;padding:10px 14px 16px;container-type:inline-size;-webkit-overflow-scrolling:touch}
+.phh small{color:#6b6b73}.phh h2{margin:0 0 10px;font-size:26px;letter-spacing:-.5px}
+.phc{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:2px}
+.phc small{color:#6b6b73;font-size:12px}.phc b{font-size:16px}.phc span{font-size:13px;color:#55555c}
+.phc.ok{background:linear-gradient(135deg,#e7f6ef,#fff);border:1px solid #bfe5d2}
+.phc.nx{background:linear-gradient(135deg,#eef1ff,#fff);border:1px solid #d4dbff}
+.phst{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}.phst div{display:flex;flex-direction:column}
+.phs{display:flex;gap:10px;align-items:center;margin:16px 2px 8px}.phs .g{width:38px;height:38px;border-radius:10px;flex:none}.phs small{display:block;color:#6b6b73;font-size:12px;line-height:1.3}
+#phone .tools{grid-template-columns:1fr;margin-top:6px;gap:10px}
+#phone .tool{border-radius:16px}
+#phone .tool .pbtn{margin:0}
+.phbt{flex:none;display:flex;flex-direction:column;gap:6px;padding:10px 14px 18px;background:#f2f3f7;border-top:1px solid #e2e3ea}
+.phbt .pbtn{margin:0;justify-content:center;width:100%;min-height:44px;font-size:15px}
+.phx{border:0;background:none;color:#1f7a8c;font:inherit;font-weight:600;padding:8px;min-height:40px;cursor:pointer}
 @media(max-height:520px){#menu{height:28px}#icons{padding:5px 8px;bottom:5px;border-radius:16px}.tbi{width:46px}.tbi .g{width:38px;height:38px;border-radius:11px}.tbi em{display:none}.tbi.run::after{bottom:-4px}.win,.win.max{height:calc(100% - 56px)}.win>header{height:30px}.mtool{display:none}.mr .rb{flex-wrap:nowrap;overflow-x:auto;padding:4px 14px}.mr .ms{padding-top:10px}.mr h2{font-size:18px;margin-bottom:8px}.ml .hd{padding:6px 12px}.it{padding:7px 10px}.snd{margin-bottom:10px}.cover{height:100px}.bnav{padding:3px 8px}.btabs{padding-top:3px}.fnav{padding:6px 14px}}
 .mr .rb button{white-space:nowrap;flex:none}
 @container (max-width:680px){.mr .rb{flex-wrap:nowrap;overflow-x:auto;padding:6px 10px}}
