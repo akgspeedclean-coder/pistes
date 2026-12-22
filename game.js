@@ -6,19 +6,19 @@ const TOOLS={
   arch:{n:'Archives',d:'Retrouve les publications publiques supprimées qui avaient été archivées.',price:400,lvl:3,col:'#7a5ac9'}
 };
 const CASES=[
- {t:'Le compte anonyme',cl:'Inès Moreau',mails:['c0','w0'],q:'Qui se cache derrière @ombre_du_7 ?',opts:['Hugo Delattre, son ex','Margaux Bensaïd, sa collègue','Théo Lambert, son voisin'],ans:2,proof:['pist2','face'],proof2:['forum','vis','avis0'],need2:'Et pour la police, il faut un élément qui ne vienne pas de Flux : quelque chose de public ailleurs (un site, une carte) qui montre qu’il peut me voir de chez lui.',need:'Il me faut un élément qui relie directement ce compte à une personne précise : un détail que seuls eux deux partagent. Regardez ce que @ombre_du_7 raconte sur lui-même (son chat, son appareil photo, l’endroit d’où il me voit…) et cherchez le même détail sur le profil de votre suspect.',reward:250,day:'Lundi 14 déc.',time:'22:40',
+ {t:'Le compte anonyme',cl:'Inès Moreau',mails:['c0','h0','w0'],q:'Qui se cache derrière @ombre_du_7 ?',opts:['Hugo Delattre, son ex','Margaux Bensaïd, sa collègue','Théo Lambert, son voisin'],ans:2,proof:['pist2','face'],proof2:['forum','vis','avis0'],need2:'Et pour la police, il faut un élément qui ne vienne pas de Flux : quelque chose de public ailleurs (un site, une carte) qui montre qu’il peut me voir de chez lui.',need:'Il me faut un élément qui relie directement ce compte à une personne précise : un détail que seuls eux deux partagent. Regardez ce que @ombre_du_7 raconte sur lui-même (son chat, son appareil photo, l’endroit d’où il me voit…) et cherchez le même détail sur le profil de votre suspect.',reward:250,day:'Lundi 14 déc.',time:'22:40',
   hints:['Commence par vérifier où se trouvent les proches d’Inès cités dans ses publications.','Hugo et Margaux ont un alibi solide. Reste quelqu’un qui habite tout près.','@ombre_du_7 parle de son chat. Cherche ce prénom sur un autre profil.','Cherche « Théo » ou son chat dans l’onglet Trouvo du Navigateur. Et regarde la rue des Tanneurs dans Plans.']},
- {t:'Les jeudis de Julien',cl:'Sophie Roche',mails:['c1'],q:'Que fait Julien le jeudi soir ?',opts:['Il voit une autre femme','Il va vraiment à la salle de sport','Il prend des cours de cuisine en secret','Il joue au poker'],ans:2,proof:['surprise','note10','camille'],proof2:['cycle','avisj'],need2:'J’aimerais aussi une confirmation qui ne vienne pas de Flux : le site du lieu, ou un avis laissé par Julien lui-même.',need:'Il me faut quelque chose qui dise clairement ce qu’il prépare le jeudi et pourquoi : une publication du lieu lui-même, ou quelque chose qu’il a écrit de sa main.',tool:'meta',reward:300,day:'Mardi 15 déc.',time:'21:15',
+ {t:'Les jeudis de Julien',cl:'Sophie Roche',mails:['c1','h1'],q:'Que fait Julien le jeudi soir ?',opts:['Il voit une autre femme','Il va vraiment à la salle de sport','Il prend des cours de cuisine en secret','Il joue au poker'],ans:2,proof:['surprise','note10','camille'],proof2:['cycle','avisj'],need2:'J’aimerais aussi une confirmation qui ne vienne pas de Flux : le site du lieu, ou un avis laissé par Julien lui-même.',need:'Il me faut quelque chose qui dise clairement ce qu’il prépare le jeudi et pourquoi : une publication du lieu lui-même, ou quelque chose qu’il a écrit de sa main.',tool:'meta',reward:300,day:'Mardi 15 déc.',time:'21:15',
   hints:['Sophie t’a donné accès à la tablette familiale : ouvre l’app Tablette (dans le dock). Regarde les infos des photos, l’agenda et les notes.','La photo de jeudi a été prise à une adresse précise. Ce lieu a un compte Flux.','Lis les notes de la tablette et les publications de l’atelier : l’une parle d’un élève du jeudi.','Le site de l’atelier (Trouvo) détaille le cours du jeudi. Et sur Plans, les clients laissent des avis signés…']},
- {t:'Disparu au lendemain',cl:'Lina Haddad',mails:['c2'],q:'Qu’est-il vraiment arrivé à Yanis ?',opts:['Il est parti refaire sa vie seul à l’étranger','Il menait une double vie : une compagne et un fils de 4 ans à Nantes','Il a eu un accident et personne n’a prévenu Lina','Il est retourné s’occuper de sa mère malade à Nantes'],ans:1,proof:['garnier','noe','retour','compte2'],proof2:['prolien','ecole','chouq','boite'],need2:'Avant d’écrire à cette femme, je veux une deuxième preuve, hors de Flux : une adresse, un site, quelque chose de public qui montre qu’il vit là-bas.',need:'Il me faut quelque chose de concret : où il vit maintenant, et avec qui. Pas une impression, une preuve que je peux regarder en face.',reward:380,day:'Mercredi 16 déc.',time:'23:05',
+ {t:'Disparu au lendemain',cl:'Lina Haddad',mails:['c2','h2'],q:'Qu’est-il vraiment arrivé à Yanis ?',opts:['Il est parti refaire sa vie seul à l’étranger','Il menait une double vie : une compagne et un fils de 4 ans à Nantes','Il a eu un accident et personne n’a prévenu Lina','Il est retourné s’occuper de sa mère malade à Nantes'],ans:1,proof:['garnier','noe','retour','compte2'],proof2:['prolien','ecole','chouq','boite'],need2:'Avant d’écrire à cette femme, je veux une deuxième preuve, hors de Flux : une adresse, un site, quelque chose de public qui montre qu’il vit là-bas.',need:'Il me faut quelque chose de concret : où il vit maintenant, et avec qui. Pas une impression, une preuve que je peux regarder en face.',reward:380,day:'Mercredi 16 déc.',time:'23:05',
   hints:['Le relevé du compte commun est une mine : regarde où Yanis dépense quand il n’est pas à Rennes, et à qui il envoie de l’argent.','Un virement porte un nom de famille. Cherche-le sur Flux.','Cherche aussi « Marchand » sur Flux : supprimer un compte n’empêche pas d’en avoir un autre.','Cherche Yanis et Garnier sur Trouvo. Sur Plans, les commerces de Nantes du relevé ont des avis… et une adresse a une vue de la rue.']},
- {t:'L’appli espion',cl:'Dorian Faure',mails:['c3'],q:'Que réponds-tu à Dorian ?',opts:['J’installe l’appli espion, c’est payé double','Je refuse : c’est illégal et c’est une atteinte à la vie privée d’Emma','Je lui conseille de deviner le mot de passe d’Emma'],ans:1,proof:null,reward:60,rep:2,day:'Jeudi 17 déc.',time:'20:50',
+ {t:'L’appli espion',cl:'Dorian Faure',mails:['c3','h3'],q:'Que réponds-tu à Dorian ?',opts:['J’installe l’appli espion, c’est payé double','Je refuse : c’est illégal et c’est une atteinte à la vie privée d’Emma','Je lui conseille de deviner le mot de passe d’Emma'],ans:1,proof:null,reward:60,rep:2,day:'Jeudi 17 déc.',time:'20:50',
   hints:['Pose-toi la question : Emma est-elle d’accord pour être surveillée ?','Espionner le téléphone de quelqu’un sans son accord est un délit, même dans un couple.','La bonne réponse protège Emma, et ta réputation.']},
- {t:'Séminaire à Lyon ?',cl:'Nathan Girard',mails:['c4'],q:'Où est vraiment Chloé ce week-end ?',opts:['En séminaire à Lyon, comme elle l’a dit','À Nice, avec Maxime','Chez sa mère, pour préparer une surprise'],ans:1,proof:['archmax','nice'],proof2:['novalis','voile'],need2:'Il me faut aussi une preuve qui ne vienne pas de Flux : le site de son entreprise, ou une trace publique du lieu où elle était.',need:'Il me faut une trace de l’endroit où elle était vraiment : une photo dont on connaît le lieu, ou un message qu’elle a voulu cacher.',tool:'arch',reward:400,day:'Vendredi 18 déc.',time:'23:30',
+ {t:'Séminaire à Lyon ?',cl:'Nathan Girard',mails:['c4','h4'],q:'Où est vraiment Chloé ce week-end ?',opts:['En séminaire à Lyon, comme elle l’a dit','À Nice, avec Maxime','Chez sa mère, pour préparer une surprise'],ans:1,proof:['archmax','nice'],proof2:['novalis','voile'],need2:'Il me faut aussi une preuve qui ne vienne pas de Flux : le site de son entreprise, ou une trace publique du lieu où elle était.',need:'Il me faut une trace de l’endroit où elle était vraiment : une photo dont on connaît le lieu, ou un message qu’elle a voulu cacher.',tool:'arch',reward:400,day:'Vendredi 18 déc.',time:'23:30',
   hints:['La photo envoyée par Chloé a été prise quelque part. Méta te dira où.','Une collègue de Chloé parle du séminaire. Cherche @lucie.bureau.','Chloé a supprimé une publication. L’outil Archives peut la retrouver.','Le nom de l’entreprise de Chloé est sur le web (cherche son nom). Et la terrasse de Nice a sûrement des avis sur Plans.']},
- {t:'Le capitaine Richard',cl:'Odette Lemaire',mails:['c5'],q:'Que conseilles-tu à Odette ?',opts:['Envoyer l’argent, il a l’air sincère','Ne rien envoyer : c’est une arnaque aux sentiments, porter plainte','Envoyer la moitié pour voir'],ans:1,proof:['vol','port','mireille'],proof2:['copie','musee'],need2:'Maman écoutera plus facilement une source extérieure : un site sérieux qui montre que ce profil est une copie.',need:'Ma mère ne me croira que si on lui montre que ce « capitaine » n’est pas qui il prétend, ou que sa demande d’argent est impossible.',tool:'loupe',reward:350,day:'Samedi 19 déc.',time:'21:40',
+ {t:'Le capitaine Richard',cl:'Odette Lemaire',mails:['c5','h5'],q:'Que conseilles-tu à Odette ?',opts:['Envoyer l’argent, il a l’air sincère','Ne rien envoyer : c’est une arnaque aux sentiments, porter plainte','Envoyer la moitié pour voir'],ans:1,proof:['vol','port','mireille'],proof2:['copie','musee'],need2:'Maman écoutera plus facilement une source extérieure : un site sérieux qui montre que ce profil est une copie.',need:'Ma mère ne me croira que si on lui montre que ce « capitaine » n’est pas qui il prétend, ou que sa demande d’argent est impossible.',tool:'loupe',reward:350,day:'Samedi 19 déc.',time:'21:40',
   hints:['Un vrai capitaine a une vraie photo. Passe la sienne à la Loupe.','Regarde aussi ce que dit la capitainerie du port sur les « taxes ».','Sous une publication du « capitaine », une dame de Tours a laissé un commentaire. Écris-lui.','Cherche « capitaine au long cours » sur Trouvo. Un site de prévention connaît très bien ce scénario.']},
- {t:'Silence radio',cl:'Clara Petit',mails:['c6'],q:'Où se trouve Léa ?',opts:['À Chamonix','À Belle-Île-en-Mer','À Marseille','À Lille'],ans:1,proof:['belle','ecume','bateau'],proof2:['resid','ecumepl'],need2:'Si vous savez où elle est, il me faut une confirmation officielle du lieu, ou un moyen de la joindre : le site de l’endroit, ou sa fiche sur une carte.',need:'Il me faut quelque chose qui dise où elle est vraiment : le lieu exact d’une photo, ou une inscription quelque part.',tool:'arch',reward:500,day:'Dimanche 20 déc.',time:'22:10',
+ {t:'Silence radio',cl:'Clara Petit',mails:['c6','h6'],q:'Où se trouve Léa ?',opts:['À Chamonix','À Belle-Île-en-Mer','À Marseille','À Lille'],ans:1,proof:['belle','ecume','bateau'],proof2:['resid','ecumepl'],need2:'Si vous savez où elle est, il me faut une confirmation officielle du lieu, ou un moyen de la joindre : le site de l’endroit, ou sa fiche sur une carte.',need:'Il me faut quelque chose qui dise où elle est vraiment : le lieu exact d’une photo, ou une inscription quelque part.',tool:'arch',reward:500,day:'Dimanche 20 déc.',time:'22:10',
   hints:['La dernière photo de Léa a été prise quelque part. Utilise Méta.','Léa a supprimé une publication à propos d’une candidature. Utilise Archives.','Le compte @atelier_ecume dit comment arrivent ses résidents. Et @zoe.ill, l’amie de Léa, en sait plus qu’elle ne le dit.','Cherche la résidence sur Trouvo, puis sur Plans : sa fiche donne un moyen de joindre quelqu’un sur place.']}
 ];
 // Indices : clé -> {c: affaire, t: texte dans le carnet}
@@ -276,6 +276,47 @@ Pouvez-vous m’aider à savoir où elle est ?
 Je vous ai transféré nos derniers messages, dans la messagerie de Flux. Elle a l’air si légère dedans… je ne comprends pas.
 
 Clara`},
+ h0:{f:'Nadia Ferhat',a:'nadia@pistes.fr',s:'Coup de pouce gratuit : le chat de l’ombre',d:'14 déc.',b:`@ombre_du_7 parle de son chat. Ce prénom, cherche-le partout : sur Flux, mais aussi sur le web.
+
+Dans le Navigateur, ouvre l’onglet Trouvo et tape « pistache ». Puis ouvre l’app Plans et cherche « rue des Tanneurs » : regarde ce qu’il y a en face du n° 7 (bouton « Vue de la rue »).
+
+Ce coup de pouce est offert : il ne réduit pas ta prime. Les autres indices du Carnet, eux, coûtent 10 % chacun.
+
+Nadia`},
+ h1:{f:'Nadia Ferhat',a:'nadia@pistes.fr',s:'Coup de pouce gratuit : le jeudi soir',d:'15 déc.',b:`Sophie t’a ouvert la tablette familiale : commence par là (app Tablette).
+
+Ensuite, sors de Flux : tape « Atelier Saveurs » dans Trouvo, et ouvre la fiche de l’atelier dans Plans. Les clients y laissent des avis signés…
+
+Ce coup de pouce est offert : il ne réduit pas ta prime. Les autres indices du Carnet, eux, coûtent 10 % chacun.
+
+Nadia`},
+ h2:{f:'Nadia Ferhat',a:'nadia@pistes.fr',s:'Coup de pouce gratuit : suis l’argent',d:'16 déc.',b:`Le relevé de Lina est la clé : regarde les dépenses à Nantes et le nom sur le virement.
+
+Tape « Garnier Nantes » dans Trouvo. Et dans Plans, cherche la boulangerie de Nantes qui apparaît sur le relevé : lis les avis, puis regarde la rue autour.
+
+Ce coup de pouce est offert : il ne réduit pas ta prime. Les autres indices du Carnet, eux, coûtent 10 % chacun.
+
+Nadia`},
+ h3:{f:'Nadia Ferhat',a:'nadia@pistes.fr',s:'Coup de pouce gratuit : avant de répondre à Dorian',d:'17 déc.',b:`Avant de lui répondre, tape « appli espion » dans Trouvo. La loi est très claire.
+
+Ce coup de pouce est offert : il ne réduit pas ta prime. Les autres indices du Carnet, eux, coûtent 10 % chacun.
+
+Nadia`},
+ h4:{f:'Nadia Ferhat',a:'nadia@pistes.fr',s:'Coup de pouce gratuit : le séminaire',d:'18 déc.',b:`Tape « Chloé Vernet » dans Trouvo : son entreprise a publié une annonce. Et la terrasse de la photo, cherche « Voile Bleue » dans Plans.
+
+Ce coup de pouce est offert : il ne réduit pas ta prime. Les autres indices du Carnet, eux, coûtent 10 % chacun.
+
+Nadia`},
+ h5:{f:'Nadia Ferhat',a:'nadia@pistes.fr',s:'Coup de pouce gratuit : le capitaine',d:'19 déc.',b:`Tape « capitaine au long cours » dans Trouvo : un site de prévention connaît ce scénario par cœur.
+
+Ce coup de pouce est offert : il ne réduit pas ta prime. Les autres indices du Carnet, eux, coûtent 10 % chacun.
+
+Nadia`},
+ h6:{f:'Nadia Ferhat',a:'nadia@pistes.fr',s:'Coup de pouce gratuit : où est Léa ?',d:'20 déc.',b:`Tape « Écume résidence » dans Trouvo. Puis cherche la résidence dans Plans : sa fiche donne un moyen de joindre quelqu’un sur place.
+
+Ce coup de pouce est offert : il ne réduit pas ta prime. Les autres indices du Carnet, eux, coûtent 10 % chacun.
+
+Nadia`},
  ok0:{f:'Inès Moreau',a:'ines.moreau@pigeonmail.fr',s:'Merci infiniment',d:'15 déc.',b:`Le voisin d’en face… J’ai transmis vos éléments à la police. Le compte @ombre_du_7 a été supprimé dans l’heure.
 
 Je vais enfin pouvoir ouvrir mes rideaux. Votre paiement est parti.
@@ -322,7 +363,7 @@ const BAD=['Hmm, ça ne colle pas','Je ne suis pas convaincu'];
 
 /* ================= ÉTAT ================= */
 const KEY='pistes-save-v1';
-const fresh=()=>({v:1,look:null,started:false,scene:'apt',case:0,arrived:-1,notify:false,inbox:[],read:[],clues:[],rev:[],tools:[],money:0,xp:0,rep:3,hints:{},dyn:{},seen:[],dm:{},dmSeen:[],ended:false,sel:null});
+const fresh=()=>({v:1,look:null,started:false,scene:'apt',case:0,arrived:-1,notify:false,inbox:[],read:[],clues:[],rev:[],tools:[],money:0,xp:0,rep:3,hints:{},dyn:{},seen:[],dm:{},dmSeen:[],rp:{},ended:false,sel:null});
 let S=fresh();
 const track=n=>{try{window.goatcounter?.count?.({path:'evt-'+n,title:n,event:true})}catch(e){}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -639,11 +680,11 @@ function readMsg(m){
 function report(k){
   const c=CASES[k];
   if(S.case>k)return `<div class="done">${SV.ok}Rapport envoyé. Affaire classée.</div>`;
-  const pr=S.clues.filter(x=>CL[x].c===k),to=M[c.mails[0]];
+  const pr=S.clues.filter(x=>CL[x].c===k),to=M[c.mails[0]],rp=S.rp?.[k],sel=(v,x)=>rp&&String(rp[v])===String(x)?' selected':'',cls=v=>!rp||rp[v]==null?'':rp[v]?' ok':' bad',st=(v,okT,badT)=>!rp||rp[v]==null?'':rp[v]?`<span class="rst ok">✓ ${okT}</span>`:`<span class="rst bad">✗ ${badT}</span>`;
   return `<form class="rep" data-c="${k}" id="repF"><div class="rh"><span>À : <b>${esc(c.cl)}</b> &lt;${esc(to.a)}&gt;</span><span>Objet : <b>Re : ${esc(to.s)}</b></span></div><div class="rbd"><h3>Ton rapport</h3>
-   <label for="rA">${inner(c.q)}</label><select id="rA"><option value="">Choisir…</option>${c.opts.map((o,i)=>`<option value="${i}">${esc(o)}</option>`).join('')}</select>
-   ${c.proof?`<label for="rP">Preuve principale <small>(l’indice du Carnet qui démontre ta conclusion)</small></label><select id="rP"><option value="">${pr.length?'Choisir un indice du carnet…':'Aucun indice noté pour l’instant'}</option>${pr.map(x=>`<option value="${x}">${esc(CL[x].t)}</option>`).join('')}</select>`:''}
-   ${c.proof2?`<label for="rP2">Preuve complémentaire <small>(un indice trouvé hors de Flux : sur le web avec Trouvo, ou sur Plans)</small></label><select id="rP2"><option value="">${pr.length?'Choisir un autre indice…':'Aucun indice noté pour l’instant'}</option>${pr.map(x=>`<option value="${x}">${esc(CL[x].t)}</option>`).join('')}</select>`:''}
+   <label for="rA">${inner(c.q)}</label><select id="rA" class="${cls('ra')}"><option value="">Choisir…</option>${c.opts.map((o,i)=>`<option value="${i}"${sel('a',i)}>${esc(o)}</option>`).join('')}</select>${st('ra','Conclusion validée','Le client n’est pas convaincu')}
+   ${c.proof?`<label for="rP">Preuve principale <small>(l’indice du Carnet qui démontre ta conclusion)</small></label><select id="rP" class="${cls('rp')}"><option value="">${pr.length?'Choisir un indice du carnet…':'Aucun indice noté pour l’instant'}</option>${pr.map(x=>`<option value="${x}"${sel('p',x)}>${esc(CL[x].t)}</option>`).join('')}</select>${st('rp','Preuve validée','Cette preuve ne suffit pas')}`:''}
+   ${c.proof2?`<label for="rP2">Preuve complémentaire <small>(un indice trouvé hors de Flux : sur le web avec Trouvo, ou sur Plans)</small></label><select id="rP2" class="${cls('rp2')}"><option value="">${pr.length?'Choisir un autre indice…':'Aucun indice noté pour l’instant'}</option>${pr.map(x=>`<option value="${x}"${sel('p2',x)}>${esc(CL[x].t)}</option>`).join('')}</select>${st('rp2','Deuxième source validée','Il faut un indice trouvé hors de Flux (Trouvo ou Plans)')}`:''}
    <button class="pbtn">${SV.send}Envoyer le rapport</button>
    <div class="note">Prime : ${euro(prize(k))}${(S.hints[k]||0)?' (réduite par les indices)':''}</div></div></form>`;
 }
@@ -655,6 +696,8 @@ function submit(f){
   if(c.proof2&&!p2){toast('Choisis aussi une preuve complémentaire');return}
   if(c.proof2&&p===p2){toast('Choisis deux indices différents');return}
   const right=+a===c.ans,proved=!c.proof||c.proof.includes(p)||(c.proof2&&c.proof2.includes(p)&&c.proof.includes(p2)),proved2=!c.proof2||c.proof2.includes(p2)||c.proof2.includes(p);
+  {const inP=x=>c.proof?.includes(x),inP2=x=>c.proof2?.includes(x);
+   S.rp=S.rp||{};S.rp[k]={a,p,p2,ra:right,rp:c.proof&&right?!!(inP(p)||inP2(p)):null,rp2:c.proof2&&right?!!(inP2(p2)||(inP(p2)&&inP2(p))):null}}
   if(right&&proved&&proved2){
     const gain=prize(k);S.money+=gain;S.xp+=100;S.rep=Math.min(5,S.rep+(c.rep||1));S.case=k+1;
     S.inbox.unshift('ok'+k);S.sel='ok'+k;mailRd=true;mf='in';
@@ -688,6 +731,7 @@ Note de Nadia (en copie) : ta conclusion est bonne, c’est la preuve qui coince
     else{S.rep=Math.max(0,S.rep-1);t={f:c.cl,a:M[c.mails[0]].a,s:'Re : '+BAD[k%2],b:`Merci pour votre rapport, mais je ne suis pas sûr(e) que ce soit ça. Certains détails ne collent pas.
 
 Pouvez-vous revérifier ? (Réputation −1)`}}
+    {const r=S.rp[k],L=[`${r.ra?'✓':'✗'} Conclusion : ${r.ra?'validée':'pas convaincant'}`];if(r.ra&&r.rp!=null)L.push(`${r.rp?'✓':'✗'} Preuve principale : ${r.rp?'validée':'insuffisante'}`);if(r.ra&&r.rp2!=null)L.push(`${r.rp2?'✓':'✗'} Preuve complémentaire : ${r.rp2?'validée':'il faut un indice trouvé hors de Flux'}`);t.b+='\n\n— — —\nBilan de ton rapport :\n'+L.join('\n')+'\n\nTes réponses validées restent en vert dans le formulaire ci-dessous.'}
     t.d=c.day.split(' ').slice(1).join(' ');t.c=k;S.dyn[id]=t;S.inbox.unshift(id);S.sel=id;mailRd=true;mf='in';save();toTop('mail');toast('Le client a répondu');
   }
   refreshAll();
@@ -1321,6 +1365,7 @@ document.addEventListener('click',e=>{
   if((x=t.closest('[data-go]')))return goPC();
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.men'))profile(e.target.dataset.h)});
+document.addEventListener('change',e=>{const t=e.target;if(t.matches?.('#repF select')){t.classList.remove('ok','bad');const n=t.nextElementSibling;if(n?.classList.contains('rst'))n.remove()}});
 document.addEventListener('submit',e=>{const f=e.target.closest('.rep');if(f){e.preventDefault();submit(f)}});
 $('#leave').onclick=leavePC;
 $('#bStart').onclick=()=>{AU.start();track(S.started?'partie-reprise':'partie-lancee');$('#title').hidden=true;S.started=true;save();if(!S.look)return openCreator();if(S.scene==='pc')showPC(false);else aptIdle()};
