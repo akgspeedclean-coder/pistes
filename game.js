@@ -6,20 +6,20 @@ const TOOLS={
   arch:{n:'Archives',d:'Retrouve les publications publiques supprimées qui avaient été archivées.',price:400,lvl:3,col:'#7a5ac9'}
 };
 const CASES=[
- {t:'Le compte anonyme',cl:'Inès Moreau',mails:['c0','w0'],q:'Qui se cache derrière @ombre_du_7 ?',opts:['Hugo Delattre, son ex','Margaux Bensaïd, sa collègue','Théo Lambert, son voisin'],ans:2,proof:['pist2','face'],need:'Il me faut un élément qui relie directement ce compte à une personne précise : un détail que seuls eux deux partagent. Regardez ce que @ombre_du_7 raconte sur lui-même (son chat, son appareil photo, l’endroit d’où il me voit…) et cherchez le même détail sur le profil de votre suspect.',reward:250,day:'Lundi 14 déc.',time:'22:40',
-  hints:['Commence par vérifier où se trouvent les proches d’Inès cités dans ses publications.','Hugo et Margaux ont un alibi solide. Reste quelqu’un qui habite tout près.','@ombre_du_7 parle de son chat. Cherche ce prénom sur un autre profil.']},
- {t:'Les jeudis de Julien',cl:'Sophie Roche',mails:['c1'],q:'Que fait Julien le jeudi soir ?',opts:['Il voit une autre femme','Il va vraiment à la salle de sport','Il prend des cours de cuisine en secret','Il joue au poker'],ans:2,proof:['surprise','note10','camille'],need:'Il me faut quelque chose qui dise clairement ce qu’il prépare le jeudi et pourquoi : une publication du lieu lui-même, ou quelque chose qu’il a écrit de sa main.',tool:'meta',reward:300,day:'Mardi 15 déc.',time:'21:15',
-  hints:['Sophie t’a donné accès à la tablette familiale : ouvre l’app Tablette (dans le dock). Regarde les infos des photos, l’agenda et les notes.','La photo de jeudi a été prise à une adresse précise. Ce lieu a un compte Flux.','Lis les notes de la tablette et les publications de l’atelier : l’une parle d’un élève du jeudi.']},
- {t:'Disparu au lendemain',cl:'Lina Haddad',mails:['c3'],q:'Qu’est-il vraiment arrivé à Yanis ?',opts:['Il est parti refaire sa vie seul à l’étranger','Il menait une double vie : une compagne et un fils de 4 ans à Nantes','Il a eu un accident et personne n’a prévenu Lina','Il est retourné s’occuper de sa mère malade à Nantes'],ans:1,proof:['garnier','noe','retour','compte2'],need:'Il me faut quelque chose de concret : où il vit maintenant, et avec qui. Pas une impression, une preuve que je peux regarder en face.',reward:380,day:'Mercredi 16 déc.',time:'23:05',
-  hints:['Le relevé du compte commun est une mine : regarde où Yanis dépense quand il n’est pas à Rennes, et à qui il envoie de l’argent.','Un virement porte un nom de famille. Cherche-le sur Flux.','Cherche aussi « Marchand » sur Flux : supprimer un compte n’empêche pas d’en avoir un autre.']},
+ {t:'Le compte anonyme',cl:'Inès Moreau',mails:['c0','w0'],q:'Qui se cache derrière @ombre_du_7 ?',opts:['Hugo Delattre, son ex','Margaux Bensaïd, sa collègue','Théo Lambert, son voisin'],ans:2,proof:['pist2','face'],proof2:['forum','vis','avis0'],need2:'Et pour la police, il faut un élément qui ne vienne pas de Flux : quelque chose de public ailleurs (un site, une carte) qui montre qu’il peut me voir de chez lui.',need:'Il me faut un élément qui relie directement ce compte à une personne précise : un détail que seuls eux deux partagent. Regardez ce que @ombre_du_7 raconte sur lui-même (son chat, son appareil photo, l’endroit d’où il me voit…) et cherchez le même détail sur le profil de votre suspect.',reward:250,day:'Lundi 14 déc.',time:'22:40',
+  hints:['Commence par vérifier où se trouvent les proches d’Inès cités dans ses publications.','Hugo et Margaux ont un alibi solide. Reste quelqu’un qui habite tout près.','@ombre_du_7 parle de son chat. Cherche ce prénom sur un autre profil.','Cherche « Théo » ou son chat dans l’onglet Trouvo du Navigateur. Et regarde la rue des Tanneurs dans Plans.']},
+ {t:'Les jeudis de Julien',cl:'Sophie Roche',mails:['c1'],q:'Que fait Julien le jeudi soir ?',opts:['Il voit une autre femme','Il va vraiment à la salle de sport','Il prend des cours de cuisine en secret','Il joue au poker'],ans:2,proof:['surprise','note10','camille'],proof2:['cycle','avisj'],need2:'J’aimerais aussi une confirmation qui ne vienne pas de Flux : le site du lieu, ou un avis laissé par Julien lui-même.',need:'Il me faut quelque chose qui dise clairement ce qu’il prépare le jeudi et pourquoi : une publication du lieu lui-même, ou quelque chose qu’il a écrit de sa main.',tool:'meta',reward:300,day:'Mardi 15 déc.',time:'21:15',
+  hints:['Sophie t’a donné accès à la tablette familiale : ouvre l’app Tablette (dans le dock). Regarde les infos des photos, l’agenda et les notes.','La photo de jeudi a été prise à une adresse précise. Ce lieu a un compte Flux.','Lis les notes de la tablette et les publications de l’atelier : l’une parle d’un élève du jeudi.','Le site de l’atelier (Trouvo) détaille le cours du jeudi. Et sur Plans, les clients laissent des avis signés…']},
+ {t:'Disparu au lendemain',cl:'Lina Haddad',mails:['c3'],q:'Qu’est-il vraiment arrivé à Yanis ?',opts:['Il est parti refaire sa vie seul à l’étranger','Il menait une double vie : une compagne et un fils de 4 ans à Nantes','Il a eu un accident et personne n’a prévenu Lina','Il est retourné s’occuper de sa mère malade à Nantes'],ans:1,proof:['garnier','noe','retour','compte2'],proof2:['prolien','ecole','chouq','boite'],need2:'Avant d’écrire à cette femme, je veux une deuxième preuve, hors de Flux : une adresse, un site, quelque chose de public qui montre qu’il vit là-bas.',need:'Il me faut quelque chose de concret : où il vit maintenant, et avec qui. Pas une impression, une preuve que je peux regarder en face.',reward:380,day:'Mercredi 16 déc.',time:'23:05',
+  hints:['Le relevé du compte commun est une mine : regarde où Yanis dépense quand il n’est pas à Rennes, et à qui il envoie de l’argent.','Un virement porte un nom de famille. Cherche-le sur Flux.','Cherche aussi « Marchand » sur Flux : supprimer un compte n’empêche pas d’en avoir un autre.','Cherche Yanis et Garnier sur Trouvo. Sur Plans, les commerces de Nantes du relevé ont des avis… et une adresse a une vue de la rue.']},
  {t:'L’appli espion',cl:'Dorian Faure',mails:['c3'],q:'Que réponds-tu à Dorian ?',opts:['J’installe l’appli espion, c’est payé double','Je refuse : c’est illégal et c’est une atteinte à la vie privée d’Emma','Je lui conseille de deviner le mot de passe d’Emma'],ans:1,proof:null,reward:60,rep:2,day:'Jeudi 17 déc.',time:'20:50',
   hints:['Pose-toi la question : Emma est-elle d’accord pour être surveillée ?','Espionner le téléphone de quelqu’un sans son accord est un délit, même dans un couple.','La bonne réponse protège Emma, et ta réputation.']},
- {t:'Séminaire à Lyon ?',cl:'Nathan Girard',mails:['c4'],q:'Où est vraiment Chloé ce week-end ?',opts:['En séminaire à Lyon, comme elle l’a dit','À Nice, avec Maxime','Chez sa mère, pour préparer une surprise'],ans:1,proof:['archmax','nice'],need:'Il me faut une trace de l’endroit où elle était vraiment : une photo dont on connaît le lieu, ou un message qu’elle a voulu cacher.',tool:'arch',reward:400,day:'Vendredi 18 déc.',time:'23:30',
-  hints:['La photo envoyée par Chloé a été prise quelque part. Méta te dira où.','Une collègue de Chloé parle du séminaire. Cherche @lucie.bureau.','Chloé a supprimé une publication. L’outil Archives peut la retrouver.']},
- {t:'Le capitaine Richard',cl:'Odette Lemaire',mails:['c5'],q:'Que conseilles-tu à Odette ?',opts:['Envoyer l’argent, il a l’air sincère','Ne rien envoyer : c’est une arnaque aux sentiments, porter plainte','Envoyer la moitié pour voir'],ans:1,proof:['vol','port','mireille'],need:'Ma mère ne me croira que si on lui montre que ce « capitaine » n’est pas qui il prétend, ou que sa demande d’argent est impossible.',tool:'loupe',reward:350,day:'Samedi 19 déc.',time:'21:40',
-  hints:['Un vrai capitaine a une vraie photo. Passe la sienne à la Loupe.','Regarde aussi ce que dit la capitainerie du port sur les « taxes ».','Sous une publication du « capitaine », une dame de Tours a laissé un commentaire. Écris-lui.']},
- {t:'Silence radio',cl:'Clara Petit',mails:['c6'],q:'Où se trouve Léa ?',opts:['À Chamonix','À Belle-Île-en-Mer','À Marseille','À Lille'],ans:1,proof:['belle','ecume','bateau'],need:'Il me faut quelque chose qui dise où elle est vraiment : le lieu exact d’une photo, ou une inscription quelque part.',tool:'arch',reward:500,day:'Dimanche 20 déc.',time:'22:10',
-  hints:['La dernière photo de Léa a été prise quelque part. Utilise Méta.','Léa a supprimé une publication à propos d’une candidature. Utilise Archives.','Le compte @atelier_ecume dit comment arrivent ses résidents. Et @zoe.ill, l’amie de Léa, en sait plus qu’elle ne le dit.']}
+ {t:'Séminaire à Lyon ?',cl:'Nathan Girard',mails:['c4'],q:'Où est vraiment Chloé ce week-end ?',opts:['En séminaire à Lyon, comme elle l’a dit','À Nice, avec Maxime','Chez sa mère, pour préparer une surprise'],ans:1,proof:['archmax','nice'],proof2:['novalis','voile'],need2:'Il me faut aussi une preuve qui ne vienne pas de Flux : le site de son entreprise, ou une trace publique du lieu où elle était.',need:'Il me faut une trace de l’endroit où elle était vraiment : une photo dont on connaît le lieu, ou un message qu’elle a voulu cacher.',tool:'arch',reward:400,day:'Vendredi 18 déc.',time:'23:30',
+  hints:['La photo envoyée par Chloé a été prise quelque part. Méta te dira où.','Une collègue de Chloé parle du séminaire. Cherche @lucie.bureau.','Chloé a supprimé une publication. L’outil Archives peut la retrouver.','Le nom de l’entreprise de Chloé est sur le web (cherche son nom). Et la terrasse de Nice a sûrement des avis sur Plans.']},
+ {t:'Le capitaine Richard',cl:'Odette Lemaire',mails:['c5'],q:'Que conseilles-tu à Odette ?',opts:['Envoyer l’argent, il a l’air sincère','Ne rien envoyer : c’est une arnaque aux sentiments, porter plainte','Envoyer la moitié pour voir'],ans:1,proof:['vol','port','mireille'],proof2:['copie','musee'],need2:'Maman écoutera plus facilement une source extérieure : un site sérieux qui montre que ce profil est une copie.',need:'Ma mère ne me croira que si on lui montre que ce « capitaine » n’est pas qui il prétend, ou que sa demande d’argent est impossible.',tool:'loupe',reward:350,day:'Samedi 19 déc.',time:'21:40',
+  hints:['Un vrai capitaine a une vraie photo. Passe la sienne à la Loupe.','Regarde aussi ce que dit la capitainerie du port sur les « taxes ».','Sous une publication du « capitaine », une dame de Tours a laissé un commentaire. Écris-lui.','Cherche « capitaine au long cours » sur Trouvo. Un site de prévention connaît très bien ce scénario.']},
+ {t:'Silence radio',cl:'Clara Petit',mails:['c6'],q:'Où se trouve Léa ?',opts:['À Chamonix','À Belle-Île-en-Mer','À Marseille','À Lille'],ans:1,proof:['belle','ecume','bateau'],proof2:['resid','ecumepl'],need2:'Si vous savez où elle est, il me faut une confirmation officielle du lieu, ou un moyen de la joindre : le site de l’endroit, ou sa fiche sur une carte.',need:'Il me faut quelque chose qui dise où elle est vraiment : le lieu exact d’une photo, ou une inscription quelque part.',tool:'arch',reward:500,day:'Dimanche 20 déc.',time:'22:10',
+  hints:['La dernière photo de Léa a été prise quelque part. Utilise Méta.','Léa a supprimé une publication à propos d’une candidature. Utilise Archives.','Le compte @atelier_ecume dit comment arrivent ses résidents. Et @zoe.ill, l’amie de Léa, en sait plus qu’elle ne le dit.','Cherche la résidence sur Trouvo, puis sur Plans : sa fiche donne un moyen de joindre quelqu’un sur place.']}
 ];
 // Indices : clé -> {c: affaire, t: texte dans le carnet}
 const CL={
@@ -66,6 +66,22 @@ const CL={
  lea1:{c:6,t:'Léa voulait « couper » quelques jours, téléphone éteint'},
  belle:{c:6,t:'Dernière photo de Léa prise à Le Palais, Belle-Île-en-Mer, le 18 déc.'},
  ecume:{c:6,t:'Publication supprimée : Léa acceptée à la résidence @atelier_ecume'},
+ forum:{c:0,t:'Forum Objectif : « Théo_L » vise l’immeuble d’en face depuis son 3e étage, rue des Tanneurs, au 300 mm'},
+ vis:{c:0,t:'Plans : le 8 rue des Tanneurs fait face au 7 à 14 m, vue directe sur le 2e étage'},
+ avis0:{c:0,t:'Avis 1 étoile de « Théo L. » sur la librairie d’Inès, en octobre : « on se fait recaler »'},
+ cycle:{c:1,t:'Site de l’Atelier Saveurs : cycle « Dîner d’anniversaire », six jeudis de 19 h 30 à 21 h 30'},
+ avisj:{c:1,t:'Avis Plans de « Julien R. » sur l’Atelier Saveurs : « je prépare une surprise pour ma femme, chut ! »'},
+ prolien:{c:2,t:'ProLien : Yanis Marchand, « basé à Nantes », en mission à Rennes depuis 2023'},
+ ecole:{c:2,t:'Gazette de l’école (Nantes) : « stand crêpes tenu par Sarah G. et Yanis M., parents de Noé »'},
+ chouq:{c:2,t:'Avis Plans de « Yanis M. », boulangerie à Nantes : « mon fils les adore, tous les samedis »'},
+ boite:{c:2,t:'Vue de la rue, 14 rue des Hauts-Pavés à Nantes : boîte aux lettres « S. Garnier – Y. Marchand »'},
+ loi:{c:3,t:'Espionner le téléphone de son ou sa partenaire : jusqu’à 2 ans de prison et 60 000 € d’amende'},
+ novalis:{c:4,t:'Site de Novalis Conseil : séminaire de Lyon annulé, remplacé par une visio le 11 déc.'},
+ voile:{c:4,t:'Avis Plans de « Maxime R. », sam. 12 déc. : dîner « avec C. » à La Voile Bleue, Nice'},
+ copie:{c:5,t:'Vigilance Arnaques : « mon cœur est à [ville] », copié mot pour mot sur des dizaines de faux profils'},
+ musee:{c:5,t:'Musée des Paquebots : la photo du « capitaine » est leur barre à roue, publiée en 2016'},
+ resid:{c:6,t:'Site de L’Écume : Léa Petit parmi les résidents d’hiver, du 18 au 28 déc.'},
+ ecumepl:{c:6,t:'Plans : L’Écume, à Belle-Île, sans réseau ; fixe de l’accueil 02 61 91 04 27'},
  cham:{c:6,t:'Léa rêve de Chamonix « quand elle aura le budget »'}
 };
 // Photos (illustrées) : meta / rev = résultat d'outil, avec indice
@@ -181,6 +197,8 @@ Je t’envoie ta première cliente, son mail est juste au-dessus. Rappel de la m
 6. Avec l’argent gagné, achète de nouveaux outils dans la Boutique. Certaines affaires en auront besoin.
 
 Et la règle d’or : on ne s’introduit jamais dans le téléphone ou le compte de quelqu’un. On travaille avec ce qui est public, ou ce que le client nous confie sur ses propres appareils.
+
+Ne te limite pas à Flux : dans le Navigateur, l’onglet Trouvo cherche sur tout le web (sites, journaux, annuaires pro, forums). Et l’app Plans montre les lieux, les horaires, les avis signés et la vue de la rue. Les clients veulent maintenant deux preuves : une principale, et une complémentaire trouvée hors de Flux.
 
 Si tu bloques, le Carnet propose des indices.
 
@@ -448,6 +466,7 @@ const IC={
  carnet:'<rect x="5" y="3" width="14" height="18" rx="2" fill="#fff"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#c98a12" stroke-width="2"/>',
  shop:'<path d="M5 8h14l-1.5 11h-11z" fill="#fff"/><path d="M9 8V6a3 3 0 016 0v2" stroke="#fff" stroke-width="2" fill="none"/>',
  tab:'<rect x="5" y="3" width="14" height="18" rx="2.5" fill="#fff"/><rect x="7" y="5.5" width="10" height="12" rx="1" fill="#5ac8fa"/><circle cx="12" cy="19.3" r=".8" fill="#2b2d33"/>',
+ map:'<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z" fill="#fff"/><path d="M9 4v14M15 6v14" stroke="#2f9a79" stroke-width="1.4"/><path d="M12 7.5a2.4 2.4 0 00-2.4 2.4c0 1.8 2.4 4.1 2.4 4.1s2.4-2.3 2.4-4.1A2.4 2.4 0 0012 7.5z" fill="#e5484d"/>',
  bin:'<path d="M7 7h10l-1 13H8z" fill="#e8eef5"/><path d="M5 7h14M10 4h4" stroke="#e8eef5" stroke-width="2"/>'
 };
 const APPS={
@@ -455,6 +474,7 @@ const APPS={
  flux:{n:'Navigateur',w:'Navigateur',col:'#5b3fd1',r:rFlux},
  carnet:{n:'Carnet',w:'Carnet d’enquête',col:'#e0a52a',r:rCarnet},
  shop:{n:'Boutique',w:'Boutique d’outils',col:'#1f7a8c',r:rShop},
+ map:{n:'Plans',w:'Plans',col:'#2f9a79',r:rPlans},
  tab:{n:'Tablette',w:'Tablette des Roche · accès partagé par Sophie',col:'#2b2d33',r:rTab,on:()=>S.arrived>=1}
 };
 const appOn=k=>!APPS[k].on||APPS[k].on();
@@ -597,16 +617,19 @@ function report(k){
   return `<form class="rep" data-c="${k}" id="repF"><div class="rh"><span>À : <b>${esc(c.cl)}</b> &lt;${esc(to.a)}&gt;</span><span>Objet : <b>Re : ${esc(to.s)}</b></span></div><div class="rbd"><h3>Ton rapport</h3>
    <label for="rA">${inner(c.q)}</label><select id="rA"><option value="">Choisir…</option>${c.opts.map((o,i)=>`<option value="${i}">${esc(o)}</option>`).join('')}</select>
    ${c.proof?`<label for="rP">Preuve principale <small>(l’indice du Carnet qui démontre ta conclusion)</small></label><select id="rP"><option value="">${pr.length?'Choisir un indice du carnet…':'Aucun indice noté pour l’instant'}</option>${pr.map(x=>`<option value="${x}">${esc(CL[x].t)}</option>`).join('')}</select>`:''}
+   ${c.proof2?`<label for="rP2">Preuve complémentaire <small>(un indice trouvé hors de Flux : sur le web avec Trouvo, ou sur Plans)</small></label><select id="rP2"><option value="">${pr.length?'Choisir un autre indice…':'Aucun indice noté pour l’instant'}</option>${pr.map(x=>`<option value="${x}">${esc(CL[x].t)}</option>`).join('')}</select>`:''}
    <button class="pbtn">${SV.send}Envoyer le rapport</button>
    <div class="note">Prime : ${euro(prize(k))}${(S.hints[k]||0)?' (réduite par les indices)':''}</div></div></form>`;
 }
 const prize=k=>Math.round(CASES[k].reward*(1-.1*(S.hints[k]||0)));
 function submit(f){
-  const k=+f.dataset.c,c=CASES[k],a=f.querySelector('#rA').value,p=f.querySelector('#rP')?.value;
+  const k=+f.dataset.c,c=CASES[k],a=f.querySelector('#rA').value,p=f.querySelector('#rP')?.value,p2=f.querySelector('#rP2')?.value;
   if(a===''){toast('Choisis une réponse');return}
   if(c.proof&&!p){toast('Choisis une preuve dans ton carnet');return}
-  const right=+a===c.ans,proved=!c.proof||c.proof.includes(p);
-  if(right&&proved){
+  if(c.proof2&&!p2){toast('Choisis aussi une preuve complémentaire');return}
+  if(c.proof2&&p===p2){toast('Choisis deux indices différents');return}
+  const right=+a===c.ans,proved=!c.proof||c.proof.includes(p)||(c.proof2&&c.proof2.includes(p)&&c.proof.includes(p2)),proved2=!c.proof2||c.proof2.includes(p2)||c.proof2.includes(p);
+  if(right&&proved&&proved2){
     const gain=prize(k);S.money+=gain;S.xp+=100;S.rep=Math.min(5,S.rep+(c.rep||1));S.case=k+1;
     S.inbox.unshift('ok'+k);S.sel='ok'+k;mailRd=true;mf='in';
     track('affaire-'+(k+1)+'-resolue');if(S.case>=CASES.length)track('jeu-termine');save();toast(`Affaire résolue ! +${euro(gain)}, +100 XP`);
@@ -620,6 +643,14 @@ function submit(f){
 Réécris-lui.
 
 Nadia`};
+    else if(right&&proved)t={f:c.cl,a:M[c.mails[0]].a,s:'Re : il me faut une deuxième source',b:`Merci, votre preuve principale est solide. Mais je ne veux pas tout baser sur Flux.
+
+${c.need2}
+
+Merci de me renvoyer votre rapport avec cette preuve complémentaire.
+
+— — —
+Note de Nadia (en copie) : bonne conclusion, bonne preuve. Il manque une deuxième source. Dans le Navigateur, ouvre l’onglet Trouvo pour chercher sur le web (un nom + une ville, un lieu, une entreprise). Et l’app Plans montre les lieux, leurs avis signés et la vue de la rue. Clique sur le passage surligné, puis choisis-le dans « Preuve complémentaire ».`};
     else if(right)t={f:c.cl,a:M[c.mails[0]].a,s:'Re : il me faut une preuve',b:`Je crois que vous avez raison sur la personne. Mais la preuve que vous m’envoyez ne suffit pas, je ne peux rien faire avec.
 
 ${c.need}
@@ -663,10 +694,11 @@ function rLb(){let e=$('#lb');if(!lbS){e?.remove();return}
   const n=media(h).length;
   e.innerHTML=`<div class="lbx sc"><div class="lbt"><span>${av(h)}<b>@${esc(h)}</b></span><span class="hint">${+i+1} / ${n}</span><button data-lbn="-1" aria-label="Précédente" ${i>0?'':'disabled'}>‹</button><button data-lbn="1" aria-label="Suivante" ${i<n-1?'':'disabled'}>›</button><button data-lbx="1" aria-label="Fermer">✕</button></div>${m.ph?photo(m.ph):`<div class="ph"><div class="img"><img src="photos/${m.img}.jpg" alt=""></div><div class="cap">${rich(m.cap)}</div></div>`}</div>`}
 function rFlux(b){
+  if(bt==='web')return rWeb(b);
   const q=fq.trim().toLowerCase().replace(/^@/,'');
   const url=fp==='__dm'?'<span>flux.social<em>/messages</em></span>':fp?.startsWith('__dm:')?`<span>flux.social<em>/messages/t/${esc(DMS[fp.slice(5)].w)}</em></span>`:fp==='__credits'?'<span>flux.social<em>/a-propos/credits-photos</em></span>':fp&&P[fp]?`<span>flux.social<em>/@${esc(fp)}</em></span>`:q?`<span>flux.social<em>/recherche?q=${esc(encodeURIComponent(q))}</em></span>`:'<span>flux.social</span>';
   const tt=fp?.startsWith('__dm')?`Messages${dmUnread()?' ('+dmUnread()+')':''} · Flux`:fp==='__credits'?'Crédits photos · Flux':fp&&P[fp]?`${esc(P[fp].n)} (@${esc(fp)}) · Flux`:'Flux · Accueil';
-  let h=`<div class="brw"><div class="btabs"><div class="btab"><span class="fav">f</span><span>${tt}</span><i>✕</i></div><div class="btab ghost">+</div></div>
+  let h=`<div class="brw">${btabs()}
   <div class="bnav"><button data-nav="back" aria-label="Précédent" ${fBack.length?'':'disabled'}>${SV.back}</button><button data-nav="fwd" aria-label="Suivant" ${fFwd.length?'':'disabled'}>${SV.fwd}</button><button data-nav="rel" aria-label="Actualiser">${SV.rel}</button><div class="url">${SV.lockI}${url}</div></div>
   <div class="bp sc${fLoad?' ld':''}"><div class="fnav"><button class="lgo" data-home="1">flux</button><input id="fq" type="search" placeholder="Rechercher sur Flux" value="${esc(fq)}" aria-label="Rechercher sur Flux"><button class="dmbtn${fp?.startsWith('__dm')?' on':''}" data-dmhome="1" aria-label="Messages"><svg viewBox="0 0 24 24"><path d="M12 3.5c-4.9 0-8.5 3.5-8.5 7.9 0 2.4 1.1 4.6 2.9 6l-.4 3.1 3-1.5c.9.3 2 .4 3 .4 4.9 0 8.5-3.5 8.5-7.9S16.9 3.5 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 13.5l3-3.2 2.3 2 3.7-2.8-3 3.3-2.3-2z" fill="currentColor"/></svg>${dmUnread()?`<i>${dmUnread()}</i>`:''}</button><span class="av me" style="background:${hcol(nm())}">${esc(ini(nm()))}</span></div><div class="fcol${fp?.startsWith('__dm')?' dmc':''}">`;
   fLoad=false;
@@ -705,7 +737,7 @@ function rFlux(b){
   if(dmScroll){dmScroll=false;requestAnimationFrame(()=>{const e=b.querySelector('.bp.sc');if(e)e.scrollTop=e.scrollHeight})}
   const i=b.querySelector('#fq');i.oninput=()=>{fq=i.value;if(fp){fBack.push(fp);fFwd=[]}fp=null;const pos=i.selectionStart;rFlux(b);const j=b.querySelector('#fq');j.focus();j.setSelectionRange(pos,pos)};
 }
-function profile(h){if(fp!==h)fNav(h);fq='';if(!S.seen.includes(h))S.seen.unshift(h);save();openApp('flux')}
+function profile(h){bt='flux';if(fp!==h)fNav(h);fq='';if(!S.seen.includes(h))S.seen.unshift(h);save();openApp('flux')}
 
 
 
@@ -892,10 +924,305 @@ function rShop(b){
   <div class="tool"><div class="tt"><span class="g" style="--c:#5d6a70"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z" fill="#fff"/></svg></span><h3>Accès plus poussés<small>Bientôt</small></h3></div><p>D’autres outils arrivent avec la réputation. Mais jamais de logiciel espion : ce n’est pas notre métier.</p></div></div></div>`;
 }
 
+/* ================= TROUVO (recherche web, onglet du Navigateur) =================
+   Pages publiques fictives. b : texte (paragraphes séparés par une ligne vide) ou fil [[auteur, info, texte]]. */
+const WEB={
+ guide:{c:0,site:'Pistes · le blog',dom:'pistes.fr',u:'/blog/methode-sources-ouvertes',t:'Enquêter avec des sources ouvertes : la méthode Pistes',d:'2 sept. 2026',ty:'blog',kw:'methode enquete sources ouvertes osint conseils recherche internet plans carte avis pistes nadia',
+  s:'Un nom, une ville, un détail : croiser les sources publiques, sans jamais forcer une porte.',
+  b:`Nos enquêtes partent toujours de ce qui est public : réseaux sociaux, sites d’entreprises, journaux locaux, annuaires, avis laissés sur des cartes.
+
+1. Cherche un nom avec une ville (« Prénom Nom Ville »). Un pseudo est souvent réutilisé ailleurs.
+
+2. Ouvre Plans : les lieux ont des horaires, des photos, une vue de la rue, et des avis signés. Les gens y écrivent des choses très personnelles.
+
+3. Une preuve solide vient de deux sources différentes. Si Flux dit une chose, cherche-la aussi ailleurs.
+
+4. Jamais d’accès à un compte, à un téléphone, à une banque, même « juste pour voir ». Ce n’est pas de l’enquête, c’est un délit.
+
+— Nadia`},
+ meteo:{c:0,site:'Météo Ciel',dom:'meteo-ciel.fr',u:'/previsions',t:'Prévisions météo de la semaine',d:'aujourd’hui',ty:'site',kw:'meteo temps pluie previsions paris rennes nantes lyon nice belle ile quiberon tempete',
+  s:'Pluie sur la moitié nord, grand soleil sur la Côte d’Azur, tempête au large de la Bretagne.',
+  b:`Paris : pluie continue, 9 °C.
+
+Nantes et Rennes : averses, 10 °C.
+
+Nice : grand soleil toute la semaine, 17 °C.
+
+Belle-Île-en-Mer : avis de tempête du 19 au 22 décembre, rafales à 110 km/h. Liaisons maritimes perturbées.`},
+
+ forum0:{c:0,site:'Forum Objectif',dom:'forum-objectif.fr',u:'/materiel/teleobjectifs/t-48211',t:'Premier test de mon 300 mm (depuis ma fenêtre)',d:'29 nov. 2026',ty:'forum',kw:'theo_l theo lambert 300 mm teleobjectif fenetre voisin rue des tanneurs pistache chat objectif photo test immeuble en face',
+  s:'Je viens de recevoir mon 300 mm d’occasion. Premier test depuis mon salon, au 3e étage, rue des Tanneurs…',
+  b:[['Théo_L','membre depuis 2021 · 212 messages','Salut à tous ! Je viens de recevoir mon 300 mm d’occasion (merci Pistache de ne pas l’avoir fait tomber 🐈). [[Premier test depuis mon salon, au 3e étage, rue des Tanneurs : je vise l’immeuble d’en face et j’arrive à lire les titres des livres sur une étagère|forum]]. Ça pique !'],
+   ['Mod_Claire','modératrice','Belle optique, Théo. Mais attention : photographier des gens chez eux sans leur accord, c’est une atteinte à la vie privée, et c’est puni par la loi. Fais tes tests sur des oiseaux 🙂'],
+   ['Théo_L','membre depuis 2021','T’inquiète, c’est juste pour tester. Et personne ne sait que c’est moi de toute façon 😉'],
+   ['Mod_Claire','modératrice','Sujet verrouillé.']]},
+ pro0:{c:0,site:'ProLien',dom:'prolien.com',u:'/in/hugo-delattre',t:'Hugo Delattre — Développeur back-end · Kodalyon · Lyon',d:'mis à jour le 2 déc.',ty:'pro',kw:'hugo delattre developpeur lyon kodalyon ex',
+  s:'Développeur back-end chez Kodalyon. Lyon, Auvergne-Rhône-Alpes.',
+  b:`Localisation : [[Lyon, depuis le 1er décembre 2026|lyon]]
+
+Expérience : développeur back-end chez Kodalyon (Lyon), depuis déc. 2026. Avant : agence web à Paris, 2021 – 2026.
+
+Activité : « Nouveau poste, nouvelle ville. Contre toute attente, Lyon me plaît beaucoup. »`},
+ lapage:{c:0,site:'Librairie La Page',dom:'librairie-lapage.fr',u:'/equipe',t:'Librairie La Page — L’équipe',d:'',ty:'site',kw:'librairie la page ines moreau margaux bensaid libraire equipe rue des tanneurs jeux de societe',
+  s:'Inès (romans, jeux de société) et Margaux (le samedi) vous accueillent à deux pas de la rue des Tanneurs.',
+  b:`Inès Moreau : romans, polars, jeux de société. Elle habite le quartier depuis toujours.
+
+Margaux Bensaïd : le samedi, entre deux stages. Actuellement à Montréal jusqu’en mars, elle nous manque.
+
+Ouvert du mardi au samedi, 10 h – 19 h.`},
+
+ saveurs:{c:1,site:'Atelier Saveurs',dom:'atelier-saveurs.fr',u:'/cours-du-soir',t:'Cours du soir — Atelier Saveurs, 12 rue des Halles',d:'',ty:'site',kw:'atelier saveurs cours cuisine soir jeudi rue des halles diner anniversaire cycle risotto inscription',
+  s:'Cycle « Dîner d’anniversaire » : six jeudis pour apprendre à cuisiner un menu complet pour quelqu’un qu’on aime.',
+  b:`Lundi : pâtisserie (complet).
+
+Mardi : cuisines du monde.
+
+[[Jeudi : cycle « Dîner d’anniversaire », six séances de 19 h 30 à 21 h 30, du 12 novembre au 17 décembre. Le but : cuisiner seul un menu complet (entrée, risotto, dessert) pour une personne qu’on aime|cycle]].
+
+Tarif : 240 € le cycle. Nos élèves restent anonymes sur nos photos, promis.`},
+ pulse:{c:1,site:'Salle Pulse',dom:'salle-pulse.fr',u:'/horaires',t:'Horaires de la salle Pulse — décembre',d:'1er déc. 2026',ty:'site',kw:'salle pulse sport horaires decembre travaux fermee jeudi musculation',
+  s:'Travaux en décembre : la salle est fermée le jeudi soir.',
+  b:`Lundi au mercredi : 7 h – 22 h.
+
+[[Jeudi : fermé à partir de 18 h pendant tout le mois de décembre (travaux des vestiaires)|gym]].
+
+Vendredi : 7 h – 21 h. Week-end : 9 h – 18 h.`},
+
+ pro2:{c:2,site:'ProLien',dom:'prolien.com',u:'/in/yanis-marchand-44',t:'Yanis Marchand — Technicien réseaux · Ouest Fibre',d:'mis à jour en 2025',ty:'pro',kw:'yanis marchand technicien reseaux ouest fibre nantes rennes mission chantier',
+  s:'Basé à Nantes. En mission sur le chantier fibre de Rennes depuis 2023.',
+  b:`Localisation : [[Nantes (Loire-Atlantique) · en mission à Rennes depuis janvier 2023|prolien]]
+
+Expérience : technicien réseaux chez Ouest Fibre depuis 2017. Mission longue durée sur le chantier fibre de Rennes Métropole, de 2023 à décembre 2026.
+
+À propos : « Fier papa. Nantais pour toujours. »`},
+ gazette:{c:2,site:'La Gazette des Hauts-Pavés',dom:'ecole-hautspaves.fr',u:'/gazette/juin-2026',t:'Retour sur la kermesse de juin — École maternelle des Hauts-Pavés, Nantes',d:'juin 2026',ty:'news',kw:'gazette ecole maternelle hauts paves nantes kermesse garnier noe marchand crepes parents association moyenne section',
+  s:'Merci aux parents bénévoles ! Le stand crêpes a battu tous les records…',
+  b:`Quelle journée ! Plus de 300 visiteurs, un soleil inespéré et des enfants ravis.
+
+[[Le stand crêpes, tenu par Sarah G. et Yanis M., les parents de Noé (moyenne section), a battu tous les records : 212 crêpes|ecole]] !
+
+L’association des parents remercie aussi la Boulangerie du Château pour les chouquettes offertes.
+
+Contact de l’association : chez Sarah Garnier, trésorière, 14 rue des Hauts-Pavés, Nantes.`},
+
+ loi:{c:3,site:'Le Fil Info',dom:'lefilinfo.fr',u:'/societe/logiciels-espions-couple',t:'Logiciels espions dans le couple : ce que dit la loi',d:'3 nov. 2026',ty:'news',kw:'appli application logiciel espion telephone couple surveiller surveillance loi prison amende mot de passe conjoint jalousie localisation',
+  s:'Installer une appli espion sur le téléphone de son ou sa partenaire, c’est un délit. Explications.',
+  b:`Lire les messages de son ou sa partenaire, suivre sa position ou écouter ses appels sans son accord : [[c’est un délit, puni de 2 ans de prison et 60 000 € d’amende quand il est commis dans le couple|loi]].
+
+Deviner un mot de passe pour entrer dans un compte qui n’est pas le sien est aussi puni par la loi.
+
+Les associations le rappellent : la surveillance est souvent un signe de contrôle. Si vous êtes inquiet, parlez-en. Si vous êtes surveillé, des associations peuvent vous aider.`},
+ ensa:{c:3,site:'École d’architecture',dom:'ecole-archi.fr',u:'/actualites/rendus-decembre',t:'Rendus de décembre : l’atelier maquettes ouvert jour et nuit',d:'10 déc. 2026',ty:'site',kw:'ecole architecture archi rendu projet 22 decembre atelier maquettes ouvert nuit etudiants emma',
+  s:'Jusqu’au rendu du 22 décembre, l’atelier maquettes reste ouvert 24 h/24.',
+  b:`Jusqu’au rendu du 22 décembre, l’atelier maquettes reste ouvert 24 h/24. Café offert par le BDE à partir de minuit.
+
+Les étudiants de 4e année présentent leur projet devant un jury extérieur. Courage à tous !`},
+
+ novalis:{c:4,site:'Novalis Conseil',dom:'novalis-conseil.fr',u:'/actualites/seminaire-2026',t:'Actualités — Séminaire annuel 2026',d:'4 déc. 2026',ty:'site',kw:'novalis conseil seminaire annuel lyon annule visio chloe vernet lucie marchal paul henry equipe cheffe de projet',
+  s:'Le séminaire annuel de Lyon n’aura pas lieu cette année. Il est remplacé par une visio.',
+  b:`Chers collaborateurs,
+
+[[Le séminaire annuel prévu à Lyon les 12 et 13 décembre est annulé. Il est remplacé par une visio le vendredi 11 décembre, de 9 h à 12 h|novalis]].
+
+Merci de votre compréhension.
+
+Notre équipe : Paul Henry (RH), Lucie Marchal (contrôle de gestion), Chloé Vernet (cheffe de projet), et 14 autres collègues.`},
+ voileweb:{c:4,site:'La Voile Bleue',dom:'lavoilebleue-nice.fr',u:'/',t:'La Voile Bleue — Restaurant, Promenade des Anglais, Nice',d:'',ty:'site',kw:'la voile bleue restaurant nice promenade des anglais terrasse coucher de soleil reservation',
+  s:'Cuisine de la mer, terrasse face à la baie. Ouvert tous les soirs.',
+  b:`Cuisine de la mer, terrasse face à la baie des Anges. Ouvert tous les soirs de 19 h à 23 h.
+
+Le samedi, réservez votre table « coucher de soleil » (vers 17 h en décembre).
+
+Vos avis sont sur Plans : merci à tous !`},
+
+ vigil:{c:5,site:'Vigilance Arnaques',dom:'vigilance-arnaques.org',u:'/alertes/faux-capitaine',t:'Arnaques aux sentiments : le faux « capitaine au long cours »',d:'28 nov. 2026',ty:'news',kw:'capitaine au long cours richard arnaque arnaques sentiments faux profil marin taxe port virement coeur veuf escroquerie',
+  s:'Toujours en mer, veuf, jamais d’appel vidéo… puis une « taxe du port » à payer par virement.',
+  b:`Depuis un an, nous recevons des dizaines de signalements. Le scénario ne change jamais : un « capitaine » veuf, toujours en mer, qui refuse les appels vidéo, puis demande une « taxe du port » par virement.
+
+[[Les messages sont copiés mot pour mot d’une victime à l’autre : « Encore en mer, loin de tout, mais mon cœur est à… ». Seule la ville change|copie]].
+
+La photo de profil la plus utilisée : une barre à roue de paquebot, volée sur le site d’un musée.
+
+Que faire ? Ne rien envoyer. Garder les messages. Signaler le profil. Porter plainte. Et rappelez-vous : ce n’est jamais la faute des victimes.`},
+ musee:{c:5,site:'Musée des Paquebots',dom:'musee-paquebots.fr',u:'/collection/barre-a-roue',t:'Collection : la barre à roue du paquebot « Belle-Aurore »',d:'publié en 2016',ty:'site',ph:'wheel',kw:'musee paquebots barre a roue belle aurore collection havre photo bateau capitaine',
+  s:'Barre à roue en teck et laiton du paquebot « Belle-Aurore » (1952).',
+  b:`[[Barre à roue en teck et laiton du paquebot « Belle-Aurore » (1952). Photo : © Musée des Paquebots, 2016|musee]].
+
+Attention : cette photo est régulièrement volée par des escrocs sur les réseaux sociaux. Aucun « capitaine » n’est lié à notre musée.`},
+
+ ecume:{c:6,site:'Résidence L’Écume',dom:'residence-ecume.fr',u:'/residents/hiver-2026',t:'Résidents de l’hiver 2026 — L’Écume, Belle-Île-en-Mer',d:'1er déc. 2026',ty:'site',kw:'residence ecume artistes belle ile en mer residents hiver lea petit illustration kerdonis locmaria',
+  s:'Quatre artistes, dix jours, pas de réseau : nos résidents de l’hiver.',
+  b:`Cet hiver, L’Écume accueille quatre artistes pendant dix jours, [[du 18 au 28 décembre : Léa Petit (illustration, Paris), Tom Agbo (écriture), Mona Rouxel (céramique) et Paul Le Goff (photo)|resid]].
+
+Pas de réseau mobile à la résidence, c’est le principe. Les proches peuvent joindre l’accueil au téléphone fixe : le numéro est sur notre fiche Plans.`},
+ bateaux:{c:6,site:'Bateaux des Îles',dom:'bateaux-des-iles.fr',u:'/horaires/quiberon-le-palais',t:'Horaires Quiberon ↔ Le Palais (Belle-Île)',d:'hiver 2026',ty:'site',kw:'bateau ferry quiberon le palais belle ile horaires traversee',
+  s:'Départs de Quiberon à 8 h 30, 11 h et 16 h 30. Traversée : 45 minutes.',
+  b:`Départs de Quiberon : 8 h 30, 11 h et 16 h 30. Traversée : 45 minutes.
+
+En cas de tempête, les traversées peuvent être annulées. Renseignez-vous la veille.`}
+};
+const STOP=new Set('le la les de des du un une et a au aux en sur pour par avec l d qui que est son sa ses mon ma mes ce cette dans'.split(' '));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’'«»"@#.,;:!?()\-_/]/g,' ').replace(/\s+/g,' ').trim();
+let bt='flux',wq='',wp=null,wB=[],wF=[];
+function wSearch(q){
+  const tk=norm(q).split(' ').filter(w=>w.length>1&&!STOP.has(w));if(!tk.length)return [];
+  const out=[];
+  for(const [k,p] of Object.entries(WEB)){if(p.c>Math.max(S.arrived,0))continue;
+    const hay=' '+norm(p.t+' '+p.s+' '+p.kw+' '+p.site)+' ',tt=norm(p.t);
+    const hit=tk.filter(w=>hay.includes(w)).length;if(hit<Math.max(1,Math.ceil(tk.length*.6)))continue;
+    out.push([k,hit*10+tk.filter(w=>tt.includes(w)).length*3-(k==='meteo'?5:0)])}
+  return out.sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+}
+function btabs(){
+  const ft=fp?.startsWith('__dm')?'Messages · Flux':fp&&P[fp]?`${P[fp].n} · Flux`:'Flux';
+  const wt=wp?WEB[wp].site:wq?wq+' — Trouvo':'Trouvo';
+  return `<div class="btabs"><button class="btab${bt==='flux'?'':' off'}" data-bt="flux"><span class="fav">f</span><span>${esc(ft)}</span></button><button class="btab${bt==='web'?'':' off'}" data-bt="web"><span class="fav tv">t</span><span>${esc(wt)}</span></button><div class="btab ghost">+</div></div>`;
+}
+function wBody(p){
+  if(Array.isArray(p.b))return `<div class="wthr">${p.b.map(([a,i,t])=>`<div class="wpo"><div class="wpa"><span class="av" style="background:${hcol(a)}">${esc(a.slice(0,1))}</span><b>${esc(a)}</b><small>${esc(i)}</small></div><div>${rich(t)}</div></div>`).join('')}</div>`;
+  return p.b.split('\n\n').map(x=>`<p>${rich(x)}</p>`).join('');
+}
+function rWeb(b){
+  const url=wp?`<span>${esc(WEB[wp].dom)}<em>${esc(WEB[wp].u)}</em></span>`:wq?`<span>trouvo.fr<em>/recherche?q=${esc(encodeURIComponent(wq))}</em></span>`:'<span>trouvo.fr</span>';
+  let h=`<div class="brw">${btabs()}<div class="bnav"><button data-wnav="back" aria-label="Précédent" ${wB.length?'':'disabled'}>${SV.back}</button><button data-wnav="fwd" aria-label="Suivant" ${wF.length?'':'disabled'}>${SV.fwd}</button><button data-wnav="rel" aria-label="Actualiser">${SV.rel}</button><div class="url">${SV.lockI}${url}</div></div><div class="bp sc wbp${fLoad?' ld':''}">`;
+  fLoad=false;
+  const form=big=>`<form class="wsf${big?' big':''}" id="wsF"><input id="wq" type="search" placeholder="Rechercher sur le web" value="${esc(wq)}" aria-label="Rechercher sur le web" autocomplete="off"><button aria-label="Rechercher">${SV.search}</button></form>`;
+  if(wp){const p=WEB[wp];
+    h+=`<div class="wtop"><button class="wlogo sm" data-whome="1">trouvo</button>${form()}</div><article class="wpage ty-${p.ty}"><div class="wsite"><span class="wfav">${esc(p.site.slice(0,1))}</span><div><b>${esc(p.site)}</b><small>${esc(p.dom)}</small></div></div><h1>${esc(p.t)}</h1>${p.d?`<div class="wd">${esc(p.d)}</div>`:''}${p.ph?`<div class="wimg"><img src="photos/${PH[p.ph]?.img||p.ph}.jpg" alt=""></div>`:''}<div class="wtx">${wBody(p)}</div></article>`;
+  }else if(wq.trim()){const r=wSearch(wq);
+    h+=`<div class="wtop"><button class="wlogo sm" data-whome="1">trouvo</button>${form()}</div><div class="wres"><div class="hint">${r.length?`Environ ${r.length} résultat${r.length>1?'s':''}`:''}</div>${r.map(k=>{const p=WEB[k];return `<div class="wr"><div class="wrs"><span class="wfav">${esc(p.site.slice(0,1))}</span><span><b>${esc(p.site)}</b><small>${esc(p.dom+p.u)}</small></span></div><button class="wrt" data-wp="${k}">${esc(p.t)}</button><p>${p.d?`<span class="hint">${esc(p.d)} — </span>`:''}${esc(p.s)}</p></div>`}).join('')}
+    ${r.length?'':`<div class="wnone"><b>Aucun résultat pour « ${esc(wq.trim())} »</b><p class="hint">Essaie un nom avec une ville, un pseudo, le nom d’un lieu ou d’une entreprise. Moins de mots, c’est souvent mieux.</p></div>`}</div>`;
+  }else{
+    h+=`<div class="whome"><div class="wlogo">trouvo</div>${form(1)}<p class="hint">Le web public, sans pister personne.</p><div class="wsug">${['méthode sources ouvertes','météo'].map(s=>`<button data-wsug="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`;
+  }
+  b.innerHTML=h+'<div class="ffoot">Trouvo · résultats fictifs pour le jeu Pistes</div></div></div>';
+  const f=b.querySelector('#wsF');f.onsubmit=e=>{e.preventDefault();const v=b.querySelector('#wq').value.trim();if(!v)return;wB.push([wq,wp]);wF=[];wq=v;wp=null;fLoad=true;track('recherche-web');refresh('flux')};
+}
+
+/* ================= PLANS (cartes) ================= */
+const CITY={
+ paris:{n:'Paris',lat:48.857,lon:2.352,w:'river'},nantes:{n:'Nantes',lat:47.218,lon:-1.554,w:'river'},rennes:{n:'Rennes',lat:48.117,lon:-1.678,w:'river'},
+ lyon:{n:'Lyon',lat:45.764,lon:4.836,w:'river'},nice:{n:'Nice',lat:43.71,lon:7.262,w:'sea'},dijon:{n:'Dijon',lat:47.322,lon:5.041},
+ havre:{n:'Le Havre',lat:49.494,lon:0.107,w:'sea'},quiberon:{n:'Quiberon',lat:47.484,lon:-3.12,w:'sea'},belle:{n:'Belle-Île-en-Mer',lat:47.335,lon:-3.08,w:'isle'}
+};
+// x,y : position sur le plan (0-100 × 0-64). sv : vue de la rue (photo, ou façade dessinée {fl,col,num,box}).
+const PL={
+ tan7:{c:0,n:'7 rue des Tanneurs',cat:'Immeuble d’habitation',city:'paris',ad:'7 rue des Tanneurs, Paris',x:46,y:30,st:'Rue des Tanneurs',kw:'ines moreau domicile',
+  sv:{f:{fl:5,col:'#d8c7a8',num:'7'},d:'oct. 2026',t:'Immeuble de cinq étages. Au 2e, côté rue, une fenêtre avec une étagère pleine de livres.'},info:'Bâtiment d’habitation de 1902. Façade sur rue.'},
+ tan8:{c:0,n:'8 rue des Tanneurs',cat:'Immeuble d’habitation',city:'paris',ad:'8 rue des Tanneurs, Paris',x:46,y:22,st:'Rue des Tanneurs',kw:'theo lambert en face',
+  sv:{f:{fl:4,col:'#c9b28e',num:'8'},d:'oct. 2026',t:'[[Le 8 fait face au 7, de l’autre côté d’une rue étroite (14 m) : les fenêtres du 3e donnent droit sur le 2e étage d’en face|vis]]'},info:'Immeuble de 4 étages, face au n° 7. Rue à sens unique, 14 m de façade à façade.'},
+ lapage:{c:0,n:'Librairie La Page',cat:'Librairie',city:'paris',ad:'22 rue des Tanneurs, Paris',x:62,y:30,st:'Rue des Tanneurs',img:'books',r:4.7,nr:212,h:'Mardi – samedi : 10 h – 19 h',kw:'librairie ines',
+  rv:[['Juliette B.',5,'il y a 2 semaines','Inès est une libraire formidable, toujours le bon conseil.'],['Théo L.',1,'en octobre','[[Service glacial. On propose un café à la libraire et on se fait recaler devant tout le monde|avis0]].'],['Karim D.',5,'il y a 1 mois','Le rayon jeux de société est une pépite.']]},
+
+ saveurs:{c:1,n:'Atelier Saveurs',cat:'Cours de cuisine',city:'paris',ad:'12 rue des Halles, Paris',x:30,y:40,st:'Rue des Halles',img:'risotto',r:4.9,nr:86,h:'Lundi, mardi, jeudi : 19 h 30 – 21 h 30',kw:'cours cuisine atelier',
+  rv:[['Julien R.',5,'il y a 3 semaines','[[Super ambiance, chef patient. Je prépare une surprise pour ma femme, chut ! Si elle lit ça : tu n’as rien vu 😄|avisj]]'],['Camille P.',5,'il y a 1 mois','Mon binôme du jeudi est le plus motivé de la classe 😂'],['Hélène V.',4,'il y a 2 mois','Cours top, un peu cher.']]},
+ pulse:{c:1,n:'Salle Pulse',cat:'Salle de sport',city:'paris',ad:'40 boulevard Voltaire, Paris',x:72,y:46,st:'Boulevard Voltaire',img:'gym',r:3.8,nr:301,h:'[[Jeudi : fermé à partir de 18 h (travaux, tout décembre)|gym]]',kw:'sport salle musculation',
+  rv:[['Bastien G.',2,'il y a 1 semaine','Fermé le jeudi soir pour travaux, c’est pénible.'],['Nora S.',4,'il y a 1 mois','Bons coachs.']]},
+
+ boul:{c:2,n:'Boulangerie du Château',cat:'Boulangerie',city:'nantes',ad:'3 rue des Hauts-Pavés, Nantes',x:40,y:26,st:'Rue des Hauts-Pavés',img:'cake',r:4.8,nr:540,h:'Tous les jours sauf lundi : 7 h – 19 h 30',kw:'boulangerie chateau chouquettes',
+  rv:[['Yanis M.',5,'il y a 2 ans','[[Les meilleures chouquettes de Nantes. Mon fils les adore, on vient tous les samedis matin|chouq]].'],['Sarah G.',5,'il y a 1 an','Notre boulangerie depuis cinq ans 🥐'],['Pierre L.',4,'il y a 3 mois','Bon pain, file d’attente le dimanche.']]},
+ hp14:{c:2,n:'14 rue des Hauts-Pavés',cat:'Maison',city:'nantes',ad:'14 rue des Hauts-Pavés, Nantes',x:52,y:26,st:'Rue des Hauts-Pavés',kw:'garnier maison',
+  sv:{f:{fl:2,col:'#e6dccb',num:'14',box:'S. GARNIER – Y. MARCHAND'},d:'août 2026',t:'[[Vue de la rue (août 2026) : sur la boîte aux lettres, « S. Garnier – Y. Marchand »|boite]]'},info:'Maison de ville avec petit jardin.'},
+ ecolehp:{c:2,n:'École maternelle des Hauts-Pavés',cat:'École',city:'nantes',ad:'20 rue des Hauts-Pavés, Nantes',x:64,y:30,st:'Rue des Hauts-Pavés',img:'toys',h:'Lundi – vendredi : 8 h 20 – 16 h 30',kw:'ecole maternelle',rv:[['Parent d’élève',5,'il y a 6 mois','Équipe adorable. La kermesse était géniale.']]},
+ bouffay:{c:2,n:'Crêperie Le Bouffay',cat:'Crêperie',city:'nantes',ad:'5 place du Bouffay, Nantes',x:30,y:48,st:'Place du Bouffay',img:'nantes',r:4.5,nr:880,h:'Tous les jours : 12 h – 14 h, 19 h – 22 h',kw:'creperie',
+  rv:[['Yanis M.',5,'il y a 1 an','Notre crêperie du mois, en famille. Le petit adore la crêpe chocolat.'],['Anne-Sophie R.',4,'il y a 2 semaines','Bonnes galettes.']]},
+ stmichel:{c:2,n:'Rue Saint-Michel',cat:'Rue',city:'rennes',ad:'Rue Saint-Michel, Rennes',x:44,y:30,st:'Rue Saint-Michel',img:'rennes',kw:'lina yanis appartement',info:'Rue animée du centre de Rennes. L’appartement de Lina et Yanis s’y trouve.'},
+
+ ensa:{c:3,n:'École d’architecture — atelier maquettes',cat:'École supérieure',city:'paris',ad:'Quai de la Seine, Paris',x:22,y:50,st:'Quai de la Seine',img:'archi',h:'Ouvert 24 h/24 jusqu’au 22 déc. (rendus)',kw:'archi emma',rv:[['Jules F.',5,'il y a 2 jours','On dort ici jusqu’au 22. Le café est offert, c’est déjà ça.']]},
+
+ voile:{c:4,n:'La Voile Bleue',cat:'Restaurant · fruits de mer',city:'nice',ad:'Promenade des Anglais, Nice',x:46,y:44,st:'Promenade des Anglais',img:'nice',r:4.6,nr:1204,h:'Tous les soirs : 19 h – 23 h',kw:'restaurant terrasse',
+  rv:[['Maxime R.',5,'sam. 12 déc.','[[Dîner parfait avec C. ❤️ Table en terrasse, coucher de soleil sur la baie. On reviendra|voile]].'],['Sam N.',5,'il y a 1 semaine','Meilleure terrasse de la Promenade.'],['Inge K.',3,'il y a 1 mois','Belle vue, service lent.']]},
+ lyonctr:{c:4,n:'Centre de congrès de Lyon',cat:'Centre de conférences',city:'lyon',ad:'Quai Charles-de-Gaulle, Lyon',x:54,y:24,st:'Quai Charles-de-Gaulle',img:'lyon',h:'Selon les événements',kw:'seminaire congres',info:'Événements du 12 et 13 décembre : aucun.'},
+
+ capit:{c:5,n:'Capitainerie du port de commerce',cat:'Administration portuaire',city:'havre',ad:'Quai de l’Europe, Le Havre',x:38,y:40,st:'Quai de l’Europe',img:'palais2',h:'Lundi – vendredi : 8 h – 17 h',kw:'port taxe capitainerie',
+  info:'[[Droits de port : payés uniquement par les armateurs, sur facture. Aucun paiement par virement à un particulier|port]].',
+  rv:[['Gérard P.',5,'il y a 1 mois','Venu payer une « taxe » pour un ami marin rencontré en ligne : ici on m’a gentiment expliqué que c’était une arnaque. Merci à eux.']]},
+ museepl:{c:5,n:'Musée des Paquebots',cat:'Musée',city:'havre',ad:'Boulevard Clemenceau, Le Havre',x:62,y:30,st:'Boulevard Clemenceau',img:'wheel',r:4.4,nr:640,h:'Mercredi – dimanche : 10 h – 18 h',kw:'musee barre a roue',
+  rv:[['Lucienne M.',4,'il y a 2 mois','La barre à roue du Belle-Aurore est superbe… je l’avais déjà vue en photo de profil d’un « capitaine » sur internet 🙄']]},
+ dijon:{c:5,n:'Domicile d’Odette',cat:'Adresse',city:'dijon',ad:'Rue Monge, Dijon',x:44,y:32,st:'Rue Monge',kw:'odette',info:'Odette habite ici. Le « capitaine » dit vouloir venir « pour Noël ».'},
+
+ ecumepl:{c:6,n:'Résidence L’Écume',cat:'Résidence d’artistes',city:'belle',ad:'Pointe de Kerdonis, Locmaria, Belle-Île-en-Mer',x:70,y:40,st:'Pointe de Kerdonis',img:'cliffs',r:4.9,nr:38,kw:'residence artistes',
+  info:'[[Pas de réseau mobile sur place. L’accueil répond au téléphone fixe : 02 61 91 04 27, de 12 h à 14 h et de 19 h à 21 h|ecumepl]].',
+  rv:[['Ancien résident',5,'il y a 1 an','Dix jours sans réseau, face aux falaises. Le seul téléphone est le fixe de l’accueil, et c’est très bien comme ça.']]},
+ lepalais:{c:6,n:'Port du Palais',cat:'Port',city:'belle',ad:'Le Palais, Belle-Île-en-Mer',x:30,y:28,st:'Quai de l’Acadie',img:'palais',kw:'port bateau',info:'Arrivée des bateaux de Quiberon (45 min de traversée).'},
+ gareq:{c:6,n:'Gare maritime de Quiberon',cat:'Gare maritime',city:'quiberon',ad:'Port Maria, Quiberon',x:48,y:46,st:'Port Maria',img:'palais2',h:'Départs pour Le Palais : 8 h 30, 11 h, 16 h 30',kw:'bateau ferry'}
+};
+let mq='',mSel=null,mSv=false,mFrom='';
+const plOn=()=>Object.keys(PL).filter(k=>PL[k].c<=Math.max(S.arrived,0));
+function mSearch(q){const tk=norm(q).split(' ').filter(w=>w.length>1&&!STOP.has(w));if(!tk.length)return [];
+  return plOn().filter(k=>{const p=PL[k],hay=norm([p.n,p.cat,p.ad,CITY[p.city].n,p.kw||'',p.st].join(' '));return tk.every(w=>hay.includes(w))})}
+function rnd(seed){let s=num(seed);return()=>(s=(s*1103515245+12345)>>>0)/4294967296}
+function mapSVG(city,sel){
+  const R=rnd(city),c=CITY[city],W=100,H=64;let s=`<rect width="${W}" height="${H}" fill="#eee9df"/>`;
+  for(let i=0;i<7;i++)s+=`<rect x="${(R()*90).toFixed(1)}" y="${(R()*56).toFixed(1)}" width="${(6+R()*12).toFixed(1)}" height="${(4+R()*8).toFixed(1)}" rx="1.5" fill="#cfe5c0"/>`;
+  if(c.w==='river'){const y=10+R()*40;s+=`<path d="M-2 ${y.toFixed(1)} C 25 ${(y-9+R()*18).toFixed(1)}, 60 ${(y-9+R()*18).toFixed(1)}, 102 ${(y-6+R()*12).toFixed(1)}" stroke="#a9d0ea" stroke-width="5" fill="none"/>`}
+  if(c.w==='sea')s+=`<path d="M0 ${H-10} Q 30 ${H-16} 60 ${H-12} T 100 ${H-14} V ${H} H 0 Z" fill="#a9d0ea"/>`;
+  if(c.w==='isle')s=`<rect width="${W}" height="${H}" fill="#a9d0ea"/><path d="M8 30 C 14 8, 50 6, 72 14 S 98 34, 88 48 S 40 62, 22 54 S 2 44, 8 30Z" fill="#e7e3d4" stroke="#d6cfb8"/>`;
+  const rd=(d,w,col)=>`<path d="${d}" stroke="#d6d0c2" stroke-width="${w+.8}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${col||'#fff'}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+  if(c.w!=='isle'){for(let x=6;x<W;x+=9+R()*7)s+=rd(`M${x.toFixed(1)} -1 L ${(x+R()*8-4).toFixed(1)} ${H+1}`,1.1);
+    for(let y=5;y<H;y+=7+R()*6)s+=rd(`M-1 ${y.toFixed(1)} L ${W+1} ${(y+R()*6-3).toFixed(1)}`,1.1);
+    s+=rd(`M-1 ${(H*.35+R()*10).toFixed(1)} L ${W+1} ${(H*.55+R()*10).toFixed(1)}`,2.4,'#fbe7a1')}
+  else s+=rd('M18 40 C 30 30, 50 26, 76 36',1.4)+rd('M30 28 L 40 52',1);
+  const pl=plOn().filter(k=>PL[k].city===city),seen=new Set();
+  for(const k of pl){const p=PL[k];if(!seen.has(p.st)){seen.add(p.st);s+=rd(`M${p.x-22} ${p.y+2.2} L ${p.x+22} ${p.y+2.2}`,1.8);s+=`<text x="${p.x-20}" y="${p.y+5.6}" font-size="2.2" fill="#6b6b73">${esc(p.st)}</text>`}}
+  for(const k of pl){const p=PL[k],on=k===sel;s+=`<g class="pin${on?' on':''}" data-pl="${k}" transform="translate(${p.x} ${p.y})"><path d="M0 0 C -3 -3.4, -3.2 -7.4, 0 -7.6 C 3.2 -7.4, 3 -3.4, 0 0Z" fill="${on?'#e5484d':'#d9534f'}" stroke="#fff" stroke-width=".5"/><circle cy="-5" r="1.1" fill="#fff"/>${on?`<text y="-9" text-anchor="middle" font-size="2.6" font-weight="700" fill="#1b1b1f" stroke="#fff" stroke-width=".6" paint-order="stroke">${esc(p.n)}</text>`:''}</g>`}
+  return `<svg class="msvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${s}</svg><div class="mcity">${esc(c.n)}</div>`;
+}
+function facade(f){
+  const fl=f.fl,W=160,H=120,house=fl<=2,fh=house?24:Math.min(18,86/(fl+1)),bw=house?96:120,bx=(W-bw)/2,gy=H-20,top=gy-fh*(fl+1);
+  let s=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb3cf"/><stop offset="1" stop-color="#d9e4ea"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f8796"/><stop offset=".5" stop-color="#2d3b45"/><stop offset="1" stop-color="#43535e"/></linearGradient><linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${f.col}"/><stop offset=".85" stop-color="${f.col}"/><stop offset="1" stop-color="#00000022"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#sky)"/><rect x="0" y="${top+10}" width="${bx-4}" height="${gy-top}" fill="#b9ada0"/><rect x="${bx+bw+4}" y="${top+6}" width="${W}" height="${gy-top}" fill="#a99d8f"/>`;
+  s+=`<rect x="${bx}" y="${top}" width="${bw}" height="${gy-top}" fill="url(#wall)"/>`;
+  for(let y=top+3;y<gy;y+=3.2)s+=`<line x1="${bx}" x2="${bx+bw}" y1="${y}" y2="${y}" stroke="#00000010" stroke-width=".4"/>`;
+  s+=house?`<path d="M${bx-4} ${top} L${W/2} ${top-22} L${bx+bw+4} ${top}Z" fill="#5f5a5a"/><rect x="${W/2+14}" y="${top-20}" width="7" height="12" fill="#8a6e5a"/>`:`<rect x="${bx-3}" y="${top-5}" width="${bw+6}" height="5" fill="#6d6259"/><path d="M${bx} ${top-5} L${bx+8} ${top-15} H${bx+bw-8} L${bx+bw} ${top-5}Z" fill="#596572"/>`;
+  const nw=house?3:4,gap=bw/nw;
+  for(let r=0;r<fl;r++)for(let i=0;i<nw;i++){const x=bx+gap*i+gap*.27,w=gap*.46,y=top+fh*r+fh*.18,h=fh*.6;
+    s+=`<rect x="${x-1.2}" y="${y-1.2}" width="${w+2.4}" height="${h+2.4}" fill="#efe9de"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#gl)"/><line x1="${x+w/2}" x2="${x+w/2}" y1="${y}" y2="${y+h}" stroke="#efe9de" stroke-width=".8"/><line x1="${x}" x2="${x+w}" y1="${y+h*.38}" y2="${y+h*.38}" stroke="#efe9de" stroke-width=".6"/>`;
+    if(!house&&(r===1||r===fl-1))s+=`<rect x="${x-3}" y="${y+h-3}" width="${w+6}" height="4" fill="none" stroke="#2a2a2a" stroke-width=".6"/>${Array.from({length:7},(_,j)=>`<line x1="${x-3+j*(w+6)/6}" x2="${x-3+j*(w+6)/6}" y1="${y+h-3}" y2="${y+h+1}" stroke="#2a2a2a" stroke-width=".4"/>`).join('')}`;
+    if((r*7+i*3+fl)%5===0)s+=`<rect x="${x+1}" y="${y+1}" width="${w/2-1.5}" height="${h-2}" fill="#d9c7a0" opacity=".55"/>`}
+  const dx=W/2-9;s+=`<rect x="${bx}" y="${gy-fh}" width="${bw}" height="${fh}" fill="#00000012"/><path d="M${dx} ${gy} V${gy-fh+6} a9 9 0 0118 0 V${gy}Z" fill="#3b2a20"/><line x1="${W/2}" x2="${W/2}" y1="${gy-fh+4}" y2="${gy}" stroke="#2a1d16" stroke-width=".6"/>
+  <rect x="${dx+21}" y="${gy-fh+4}" width="8" height="5.4" rx=".6" fill="#1f4e8c" stroke="#fff" stroke-width=".4"/><text x="${dx+25}" y="${gy-fh+8.3}" font-size="3.8" fill="#fff" text-anchor="middle" font-weight="700" font-family="sans-serif">${esc(f.num)}</text>`;
+  if(f.box)s+=`<rect x="${dx-22}" y="${gy-fh+8}" width="18" height="11" rx="1" fill="#2f5d3a" stroke="#1d3a24" stroke-width=".5"/><rect x="${dx-20.5}" y="${gy-fh+10}" width="15" height="3.2" fill="#f4f1e8"/><text x="${dx-13}" y="${gy-fh+12.2}" font-size="1.55" text-anchor="middle" fill="#111" font-weight="700" font-family="sans-serif">${esc(f.box)}</text><rect x="${dx-18}" y="${gy-fh+15}" width="10" height="1" fill="#1d3a24"/>`;
+  s+=`<rect y="${gy}" width="${W}" height="5" fill="#bdb8ae"/><rect y="${gy+5}" width="${W}" height="1.2" fill="#8d877c"/><rect y="${gy+6.2}" width="${W}" height="${H}" fill="#6e6f72"/>${Array.from({length:6},(_,i)=>`<rect x="${i*30+6}" y="${gy+12}" width="14" height="1.2" fill="#e8e8e8" opacity=".7"/>`).join('')}
+  <rect x="${bx-10}" y="${gy-34}" width="1.4" height="34" fill="#2b2b2b"/><path d="M${bx-12} ${gy-34} h6 l-1.5 -4 h-3z" fill="#2b2b2b"/><circle cx="${bx+bw+12}" cy="${gy-20}" r="10" fill="#5d7a4a"/><circle cx="${bx+bw+18}" cy="${gy-26}" r="8" fill="#6c8a55"/><rect x="${bx+bw+13}" y="${gy-12}" width="2" height="12" fill="#5a4636"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="fsvg" preserveAspectRatio="xMidYMid slice">${s}</svg>`;
+}
+function hav(a,b){const r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r,x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(x))}
+const hm=h=>{const m=h*60<5?Math.max(1,Math.round(h*60)):Math.round(h*60/5)*5;return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+function route(a,b){const A=PL[a],B=PL[b];
+  if(A.city===B.city){const d=Math.hypot(A.x-B.x,A.y-B.y)*(A.st===B.st?1.75:40);return [[`${d<1000?Math.round(d)+' m':(d/1000).toFixed(1).replace('.',',')+' km'}`,'À pied',hm(Math.max(1,d)/4800)],['','Voiture',hm(d/22000+.05)]]}
+  const isl=[A.city,B.city].some(c=>c==='belle'),km=hav(CITY[A.city],CITY[B.city])*1.25,out=[[Math.round(km)+' km','Voiture'+(isl?' + bateau':''),hm(km/85+(isl?.9:0))]];
+  if(km>120)out.push(['','Train'+(isl?' + bateau':''),hm(km/165+.4+(isl?1.4:0))]);return out}
+function rPlans(b){
+  const res=mq.trim()?mSearch(mq):[],p=mSel&&PL[mSel],city=p?p.city:(res[0]&&PL[res[0]].city)||'paris';
+  let side='';
+  if(p){
+    side+=`<button class="mbk" data-pl="">${SV.back} ${mq.trim()?'Résultats':'Retour'}</button><div class="mcard">${p.img?`<div class="mimg"><img src="photos/${p.img}.jpg" alt=""></div>`:''}<h2>${esc(p.n)}</h2><div class="mcat">${esc(p.cat)}${p.r?` · <b>${String(p.r).replace('.',',')}</b> <span class="stars">${'★'.repeat(Math.round(p.r))}${'☆'.repeat(5-Math.round(p.r))}</span> (${p.nr})`:''}</div>
+    <div class="mrow">📍 ${esc(p.ad)}</div>${p.h?`<div class="mrow">🕒 ${rich(p.h)}</div>`:''}${p.info?`<div class="mrow">ℹ️ ${rich(p.info)}</div>`:''}
+    <div class="mbt">${p.sv?`<button class="tbtn" data-msv="1">👁 Vue de la rue</button>`:''}<label class="mfrom">Itinéraire depuis <select id="mFrom"><option value="">choisir…</option>${plOn().filter(k=>k!==mSel).map(k=>`<option value="${k}" ${mFrom===k?'selected':''}>${esc(PL[k].n)} · ${esc(CITY[PL[k].city].n)}</option>`).join('')}</select></label></div>
+    ${mFrom&&PL[mFrom]?`<div class="mroute">${route(mFrom,mSel).map(([d,m,t])=>`<div><b>${t}</b><span>${m}${d?' · '+d:''}</span></div>`).join('')}</div>`:''}
+    ${p.rv?`<h4>Avis</h4>${p.rv.map(([a,n,w,t])=>`<div class="mrv"><div><span class="av" style="background:${hcol(a)}">${esc(a.slice(0,1))}</span><b>${esc(a)}</b><span class="stars">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span><small>${esc(w)}</small></div><p>${rich(t)}</p></div>`).join('')}`:''}</div>`;
+  }else if(mq.trim()){
+    side+=res.length?res.map(k=>`<button class="mres" data-pl="${k}"><b>${esc(PL[k].n)}</b><small>${esc(PL[k].cat)} · ${esc(PL[k].ad)}</small></button>`).join(''):`<div class="wnone"><b>Aucun lieu trouvé</b><p class="hint">Essaie une adresse (« rue des Tanneurs »), le nom d’un commerce, ou une ville.</p></div>`;
+  }else side+=`<div class="mhelp"><b>Rechercher un lieu</b><p class="hint">Une adresse, un commerce, une ville. Les fiches montrent les horaires, les avis publics et parfois la vue de la rue.</p></div>`;
+  const sv=p&&mSv&&p.sv?`<div class="msv"><div class="msvt"><b>${esc(p.ad)}</b><span class="hint">Image : ${esc(p.sv.d)}</span><button data-msv="0" aria-label="Fermer">✕</button></div>${p.sv.f?facade(p.sv.f):`<img src="photos/${p.sv.img}.jpg" alt="">`}<div class="msvc">${rich(p.sv.t)}</div></div>`:'';
+  b.innerHTML=`<div class="plans"><form class="msf" id="mF"><input id="mq" type="search" placeholder="Rechercher dans Plans" value="${esc(mq)}" aria-label="Rechercher dans Plans" autocomplete="off"><button aria-label="Rechercher">${SV.search}</button></form><div class="mwrap"><div class="mside sc">${side}</div><div class="mmap">${mapSVG(city,mSel)}</div>${sv}</div></div>`;
+  b.querySelector('#mF').onsubmit=e=>{e.preventDefault();mq=b.querySelector('#mq').value.trim();const r=mSearch(mq);mSel=r.length===1?r[0]:null;mSv=false;mFrom='';track('recherche-plans');toTop('map');refresh('map')};
+  const fs=b.querySelector('#mFrom');if(fs)fs.onchange=()=>{mFrom=fs.value;refresh('map')};
+}
+
 /* ================= ÉVÉNEMENTS ================= */
 document.addEventListener('click',e=>{
   const t=e.target;let x;
   if((x=t.closest('.clue')))return addClue(x.dataset.k);
+  if(t.closest('[data-dmhome],[data-dml],[data-dmo],[data-cred]'))bt='flux';
+  if((x=t.closest('[data-bt]'))){bt=x.dataset.bt;return refresh('flux')}
+  if((x=t.closest('[data-wp]'))){wB.push([wq,wp]);wF=[];wp=x.dataset.wp;fLoad=true;toTop('flux');return refresh('flux')}
+  if((x=t.closest('[data-wsug]'))){wB.push([wq,wp]);wF=[];wq=x.dataset.wsug;wp=null;fLoad=true;return refresh('flux')}
+  if((x=t.closest('[data-whome]'))){wB.push([wq,wp]);wF=[];wq='';wp=null;return refresh('flux')}
+  if((x=t.closest('[data-wnav]'))){const a=x.dataset.wnav;if(a==='back'&&wB.length){wF.push([wq,wp]);[wq,wp]=wB.pop()}else if(a==='fwd'&&wF.length){wB.push([wq,wp]);[wq,wp]=wF.pop()}fLoad=true;toTop('flux');return refresh('flux')}
+  if((x=t.closest('[data-pl]'))){mSel=x.dataset.pl||null;mSv=false;mFrom='';toTop('map');return refresh('map')}
+  if((x=t.closest('[data-msv]'))){mSv=x.dataset.msv==='1';return refresh('map')}
   if((x=t.closest('.men')))return profile(x.dataset.h);
   if((x=t.closest('.pl')))return profile(x.dataset.h);
   if((x=t.closest('[data-dmhome]'))||(x=t.closest('[data-dml]'))){fq='';if(fp!=='__dm')fNav('__dm');openApp('flux');return refresh('flux')}
