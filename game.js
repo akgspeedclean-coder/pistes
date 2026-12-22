@@ -375,8 +375,9 @@ function runTool(tool,id){
 }
 
 /* ================= SON ================= */
-const AU={ctx:null,on:true,bus:null,
-  start(){if(this.ctx)return;try{const C=window.AudioContext||window.webkitAudioContext;this.ctx=new C()}catch(e){return}const c=this.ctx;this.bus=c.createGain();this.bus.gain.value=this.on?1:0;this.bus.connect(c.destination);
+const AU={ctx:null,on:true,bus:null,vol:(()=>{try{const v=parseFloat(localStorage.getItem('pistes-vol'));return isNaN(v)?.35:v}catch(e){return .35}})(),
+  setVol(v){this.vol=v;try{localStorage.setItem('pistes-vol',v)}catch(e){}if(this.bus)this.bus.gain.value=this.on?v:0},
+  start(){if(this.ctx)return;try{const C=window.AudioContext||window.webkitAudioContext;this.ctx=new C()}catch(e){return}const c=this.ctx;this.bus=c.createGain();this.bus.gain.value=this.on?this.vol:0;this.bus.connect(c.destination);
     const len=c.sampleRate*3,buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);let l=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=w*.6+l*3}
     const mk=(type,f,q,g)=>{const s=c.createBufferSource();s.buffer=buf;s.loop=true;const fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const gn=c.createGain();gn.gain.value=g;s.connect(fl);fl.connect(gn);gn.connect(this.bus);s.start(0,Math.random()*2);return gn};
     mk('bandpass',1400,.5,.022);mk('lowpass',380,.7,.035);mk('highpass',5000,.3,.005);
@@ -407,7 +408,7 @@ const AU={ctx:null,on:true,bus:null,
     };
     sched();this.mt=setInterval(sched,400);
   },
-  toggle(){this.on=!this.on;if(this.bus)this.bus.gain.value=this.on?1:0;return this.on},
+  toggle(){this.on=!this.on;if(this.bus)this.bus.gain.value=this.on?this.vol:0;return this.on},
   step(){const c=this.ctx;if(!c||!this.on)return;const s=c.createBufferSource();s.buffer=this.noise;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=700;const g=c.createGain();const t=c.currentTime;g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);s.connect(f);f.connect(g);g.connect(this.bus);s.start(t,Math.random()*2,.15)},
   chime(){const c=this.ctx;if(!c||!this.on)return;[880,1318].forEach((fr,i)=>{const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+i*.14;o.type='sine';o.frequency.value=fr;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.9);o.connect(g);g.connect(this.bus);o.start(t);o.stop(t+1)})},
   click(){const c=this.ctx;if(!c||!this.on)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.frequency.value=1800;g.gain.setValueAtTime(.03,t);g.gain.exponentialRampToValueAtTime(.001,t+.04);o.connect(g);g.connect(this.bus);o.start(t);o.stop(t+.05)}
@@ -1236,10 +1237,45 @@ function rPlans(b){
   const fs=b.querySelector('#mFrom');if(fs)fs.onchange=()=>{mFrom=fs.value;refresh('map')};
 }
 
+
+/* ---- Radio : musique du jeu + lecteur YouTube visible (chargé seulement à la demande) ---- */
+const RAD_DEF='https://www.youtube.com/watch?v=BfLzTbn8uJU';
+let radOpen=false,radMini=false,radUrl=(()=>{try{return localStorage.getItem('pistes-yt')||RAD_DEF}catch(e){return RAD_DEF}})(),radOn=false;
+function ytEmbed(u){u=String(u).trim();let id=null,list=null;
+  try{const x=new URL(u.startsWith('http')?u:'https://'+u);const h=x.hostname.replace(/^www\.|^m\.|^music\./,'');
+    list=x.searchParams.get('list');
+    if(h==='youtu.be')id=x.pathname.slice(1);else if(h==='youtube.com'||h==='youtube-nocookie.com'){id=x.searchParams.get('v');const m=x.pathname.match(/^\/(?:embed|shorts|live)\/([\w-]{11})/);if(m)id=m[1]}}catch(e){}
+  if(id&&!/^[\w-]{11}$/.test(id))id=null;if(list&&!/^[\w-]+$/.test(list))list=null;
+  if(!id&&!list)return null;
+  const q=new URLSearchParams({autoplay:'1',playsinline:'1',rel:'0',enablejsapi:'1',loop:'1'});if(list)q.set('list',list);else q.set('playlist',id);
+  return `https://www.youtube-nocookie.com/embed/${id||'videoseries'}?${q}`}
+function rRadio(){
+  let e=$('#radio');if(!radOpen){e?.remove();return}
+  if(!e){e=document.createElement('div');e.id='radio';document.body.appendChild(e)}
+  e.classList.toggle('mini',radMini);
+  if(!e.dataset.ready){e.dataset.ready=1;
+    e.innerHTML=`<div class="rdh"><b>♫ Radio</b><button data-rad="mini" aria-label="Réduire">–</button><button data-rad="close" aria-label="Fermer la radio">✕</button></div>
+    <div class="rdb"><label class="rdl">Musique et pluie du jeu <input type="range" id="rdV" min="0" max="100" value="${Math.round(AU.vol*100)}"></label>
+    <div class="rdyt"><div class="rdf" id="rdF">${radOn?'':`<button class="rdp" data-rad="play">▶ Lancer YouTube</button>`}</div>
+    <form id="rdForm" class="rdu"><input id="rdU" type="url" inputmode="url" placeholder="Colle un lien YouTube" value="${esc(radUrl)}" aria-label="Lien YouTube"><button>OK</button></form>
+    <p class="rdn">Vidéo YouTube : lecteur visible, comme l’exigent les règles de YouTube. La radio ne charge rien tant que tu n’appuies pas sur Lancer.</p></div></div>`;
+    e.querySelector('#rdV').oninput=ev=>{AU.start();AU.setVol(ev.target.value/100)};
+    e.querySelector('#rdForm').onsubmit=ev=>{ev.preventDefault();const u=e.querySelector('#rdU').value;if(!ytEmbed(u)){toast('Lien YouTube non reconnu');return}radUrl=u;try{localStorage.setItem('pistes-yt',u)}catch(x){}radPlay()};
+  }
+}
+function radPlay(){const src=ytEmbed(radUrl);if(!src)return;radOn=true;track('radio-youtube');const f=$('#rdF');if(f)f.innerHTML=`<iframe src="${src}" title="Lecteur YouTube" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`}
+function radioCmd(a){
+  if(a==='open'){radOpen=!radOpen||radMini;radMini=false;if(!radOpen){radOn=false;$('#radio')?.remove()}else{AU.start();track('radio')}return rRadio()}
+  if(a==='mini'){radMini=!radMini;return rRadio()}
+  if(a==='close'){radOpen=false;radOn=false;$('#radio')?.remove();return}
+  if(a==='play')return radPlay();
+}
+
 /* ================= ÉVÉNEMENTS ================= */
 document.addEventListener('click',e=>{
   const t=e.target;let x;
   if((x=t.closest('.clue')))return addClue(x.dataset.k);
+  if((x=t.closest('[data-rad]')))return radioCmd(x.dataset.rad);
   if(t.closest('[data-dmhome],[data-dml],[data-dmo],[data-cred]'))bt='flux';
   if((x=t.closest('[data-bt]'))){bt=x.dataset.bt;return refresh('flux')}
   if((x=t.closest('[data-wp]'))){wB.push([wq,wp]);wF=[];wp=x.dataset.wp;fLoad=true;toTop('flux');return refresh('flux')}
