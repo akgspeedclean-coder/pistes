@@ -715,18 +715,19 @@ function report(k){
    ${c.proof2?`<label for="rP2">Preuve complémentaire <small>(un indice trouvé hors de Flux : sur le web avec Trouvo, ou sur Plans)</small></label><select id="rP2" class="${cls('rp2')}"><option value="">${pr.length?'Choisir un autre indice…':'Aucun indice noté pour l’instant'}</option>${pr.map(x=>`<option value="${x}"${sel('p2',x)}>${esc(CL[x].t)}</option>`).join('')}</select>${st('rp2','Deuxième source validée','Il faut un indice trouvé hors de Flux (Trouvo ou Plans)')}`:''}
    ${rp?.msg?`<div class="rhelp"><b>${esc(rp.who||c.cl)} :</b> ${esc(rp.msg)}</div>`:''}
    <button class="pbtn">${SV.send}Envoyer le rapport</button>
-   <div class="note">Prime : ${euro(prize(k))}${(S.hints[k]||0)?' (réduite par les indices)':''}</div></div></form>`;
+   <div class="note">Prime : ${euro(prize(k))}${prize(k)<CASES[k].reward?' (réduite par les indices)':''}</div></div></form>`;
 }
-const prize=k=>Math.round(CASES[k].reward*(1-.1*(S.hints[k]||0)));
+const prize=k=>Math.round(CASES[k].reward*(1-.1*Math.max(0,(S.hints[k]||0)-(S.hfree?.[k]||0))));
 function submit(f){
   const k=+f.dataset.c,c=CASES[k],a=f.querySelector('#rA').value,p=f.querySelector('#rP')?.value,p2=f.querySelector('#rP2')?.value;
   if(a===''){toast('Choisis une réponse');return}
   if(c.proof&&!p){toast('Choisis une preuve dans ton carnet');return}
   if(c.proof2&&!p2){toast('Choisis aussi une preuve complémentaire');return}
   if(c.proof2&&p===p2){toast('Choisis deux indices différents');return}
-  const right=+a===c.ans,proved=!c.proof||c.proof.includes(p)||(c.proof2&&c.proof2.includes(p)&&c.proof.includes(p2)),proved2=!c.proof2||c.proof2.includes(p2)||c.proof2.includes(p);
-  {const inP=x=>c.proof?.includes(x),inP2=x=>c.proof2?.includes(x);
-   S.rp=S.rp||{};S.rp[k]={a,p,p2,ra:right,rp:c.proof&&right?!!(inP(p)||inP2(p)):null,rp2:c.proof2&&right?!!(inP2(p2)||(inP(p2)&&inP2(p))):null}}
+  const inP=x=>!!c.proof?.includes(x),inP2=x=>!!c.proof2?.includes(x);
+  /* une seule règle, utilisée pour le vert/rouge ET pour la validation */
+  const right=+a===c.ans,proved=!c.proof||inP(p)||inP2(p),proved2=!c.proof2||inP2(p2)||(inP(p2)&&inP2(p));
+  S.rp=S.rp||{};S.rp[k]={a,p,p2,ra:right,rp:c.proof&&right?proved:null,rp2:c.proof2&&right?proved2:null};
   if(right&&proved&&proved2){
     const gain=prize(k);S.money+=gain;S.xp+=100;S.rep=Math.min(5,S.rep+(c.rep||1));S.case=k+1;
     S.inbox.unshift('ok'+k);S.sel='ok'+k;mailRd=true;mf='in';
@@ -1483,7 +1484,8 @@ function init(){
 let playSec=0;setInterval(()=>{if(document.visibilityState==='visible'&&S.started){playSec+=10;const m=playSec/60;if([5,15,30,60].includes(m))track('temps-'+m+'min')}},10000);
 function start(d){
   if(d&&d.v)S=Object.assign(fresh(),d);
-  else{try{let j=null;try{j=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}if(!j||!j.v)j=JSON.parse(localStorage.getItem(KEYB)||'null');if(j&&j.v){S=Object.assign(fresh(),j);S.clues=S.clues.filter(k=>CL[k]);S.seen=S.seen.filter(h=>P[h]);S.dmSeen=S.dmSeen.filter(k=>DMS[k]);for(let k=0;k<=Math.min(S.arrived,CASES.length-1);k++)for(const m of CASES[k].mails)if(!S.inbox.includes(m))S.inbox.push(m)}}catch(e){}}
+  else{try{let j=null;try{j=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}if(!j||!j.v)j=JSON.parse(localStorage.getItem(KEYB)||'null');if(j&&j.v){S=Object.assign(fresh(),j);S.clues=S.clues.filter(k=>CL[k]);S.seen=S.seen.filter(h=>P[h]);S.dmSeen=S.dmSeen.filter(k=>DMS[k]);for(let k=0;k<=Math.min(S.arrived,CASES.length-1);k++)for(const m of CASES[k].mails)if(!S.inbox.includes(m))S.inbox.push(m);
+   {const k=S.case,r=S.rp?.[k];S.hfree=S.hfree||{};if(r&&r.ra&&r.rp!==false&&r.rp2!==false&&r.msg&&(S.hints[k]||0)>(S.hfree[k]||0)){S.hfree[k]=S.hints[k];setTimeout(()=>toast('Désolé pour le bug du rapport ! Tes indices de cette affaire sont remboursés : prime complète.'),4000)}if(r&&r.ra&&r.rp!==false&&r.rp2!==false)delete r.msg}}}catch(e){}}
   window.claude?.hot?.snapshot?.(()=>S);
   init();
   if(window.Room)bindRoom();else addEventListener('room-ready',bindRoom);
