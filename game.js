@@ -6,23 +6,52 @@ const TOOLS={
   arch:{n:'Archives',d:'Retrouve les publications publiques supprimées qui avaient été archivées.',price:400,lvl:3,col:'#7a5ac9'}
 };
 const CASES=[
- {t:'Le compte anonyme',cl:'Inès Moreau',mails:['c0','w0'],q:'Qui se cache derrière @ombre_du_7 ?',opts:['Hugo Delattre, son ex','Margaux Bensaïd, sa collègue','Théo Lambert, son voisin'],ans:2,proof:['pist2','face'],proof2:['forum','vis','avis0'],need2:'Et pour la police, il faut un élément qui ne vienne pas de Flux : quelque chose de public ailleurs (un site, une carte) qui montre qu’il peut me voir de chez lui.',need:'Il me faut un élément qui relie directement ce compte à une personne précise : un détail que seuls eux deux partagent. Regardez ce que @ombre_du_7 raconte sur lui-même (son chat, son appareil photo, l’endroit d’où il me voit…) et cherchez le même détail sur le profil de votre suspect.',reward:250,day:'Lundi 14 déc.',time:'22:40',
+ {t:'Le compte anonyme',cl:'Inès Moreau',mails:['c0','w0'],dif:'Facile',dur:'5–10 min',q:'Qui se cache derrière @ombre_du_7 ?',opts:['Hugo Delattre, son ex','Margaux Bensaïd, sa collègue','Théo Lambert, son voisin'],ans:2,proof:['pist2','face'],proof2:['forum','vis','avis0'],need2:'Et pour la police, il faut un élément qui ne vienne pas de Flux : quelque chose de public ailleurs (un site, une carte) qui montre qu’il peut me voir de chez lui.',need:'Il me faut un élément qui relie directement ce compte à une personne précise : un détail que seuls eux deux partagent. Regardez ce que @ombre_du_7 raconte sur lui-même (son chat, son appareil photo, l’endroit d’où il me voit…) et cherchez le même détail sur le profil de votre suspect.',reward:250,day:'Lundi 14 déc.',time:'22:40',
   hints:['Commence par vérifier où se trouvent les proches d’Inès cités dans ses publications.','Hugo et Margaux ont un alibi solide. Reste quelqu’un qui habite tout près.','@ombre_du_7 parle de son chat. Cherche ce prénom sur un autre profil.','Cherche « Théo » ou son chat dans l’onglet Trouvo du Navigateur. Et regarde la rue des Tanneurs dans Plans.']},
- {t:'Les jeudis de Julien',cl:'Sophie Roche',mails:['c1'],q:'Que fait Julien le jeudi soir ?',opts:['Il voit une autre femme','Il va vraiment à la salle de sport','Il prend des cours de cuisine en secret','Il joue au poker'],ans:2,proof:['surprise','note10','camille'],proof2:['cycle','avisj'],need2:'J’aimerais aussi une confirmation qui ne vienne pas de Flux : le site du lieu, ou un avis laissé par Julien lui-même.',need:'Il me faut quelque chose qui dise clairement ce qu’il prépare le jeudi et pourquoi : une publication du lieu lui-même, ou quelque chose qu’il a écrit de sa main.',tool:'meta',reward:300,day:'Mardi 15 déc.',time:'21:15',
+ {t:'Les jeudis de Julien',cl:'Sophie Roche',mails:['c1'],dif:'Facile',dur:'10 min',q:'Que fait Julien le jeudi soir ?',opts:['Il voit une autre femme','Il va vraiment à la salle de sport','Il prend des cours de cuisine en secret','Il joue au poker'],ans:2,proof:['surprise','note10','camille'],proof2:['cycle','avisj'],need2:'J’aimerais aussi une confirmation qui ne vienne pas de Flux : le site du lieu, ou un avis laissé par Julien lui-même.',need:'Il me faut quelque chose qui dise clairement ce qu’il prépare le jeudi et pourquoi : une publication du lieu lui-même, ou quelque chose qu’il a écrit de sa main.',tool:'meta',reward:300,day:'Mardi 15 déc.',time:'21:15',
   hints:['Sophie t’a donné accès à la tablette familiale : ouvre l’app Tablette (dans le dock). Regarde les infos des photos, l’agenda et les notes.','La photo de jeudi a été prise à une adresse précise. Ce lieu a un compte Flux.','Lis les notes de la tablette et les publications de l’atelier : l’une parle d’un élève du jeudi.','Le site de l’atelier (Trouvo) détaille le cours du jeudi. Et sur Plans, les clients laissent des avis signés…']},
- {t:'Disparu au lendemain',cl:'Lina Haddad',mails:['c2'],q:'Qu’est-il vraiment arrivé à Yanis ?',opts:['Il est parti refaire sa vie seul à l’étranger','Il menait une double vie : une compagne et un fils de 4 ans à Nantes','Il a eu un accident et personne n’a prévenu Lina','Il est retourné s’occuper de sa mère malade à Nantes'],ans:1,proof:['garnier','noe','retour','compte2'],proof2:['prolien','ecole','chouq','boite'],need2:'Avant d’écrire à cette femme, je veux une deuxième preuve, hors de Flux : une adresse, un site, quelque chose de public qui montre qu’il vit là-bas.',need:'Il me faut quelque chose de concret : où il vit maintenant, et avec qui. Pas une impression, une preuve que je peux regarder en face.',reward:380,day:'Mercredi 16 déc.',time:'23:05',
+ {t:'Disparu au lendemain',cl:'Lina Haddad',mails:['c2'],dif:'Moyen',dur:'15 min',q:'Qu’est-il vraiment arrivé à Yanis ?',opts:['Il est parti refaire sa vie seul à l’étranger','Il menait une double vie : une compagne et un fils de 4 ans à Nantes','Il a eu un accident et personne n’a prévenu Lina','Il est retourné s’occuper de sa mère malade à Nantes'],ans:1,proof:['garnier','noe','retour','compte2'],proof2:['prolien','ecole','chouq','boite'],need2:'Avant d’écrire à cette femme, je veux une deuxième preuve, hors de Flux : une adresse, un site, quelque chose de public qui montre qu’il vit là-bas.',need:'Il me faut quelque chose de concret : où il vit maintenant, et avec qui. Pas une impression, une preuve que je peux regarder en face.',reward:380,day:'Mercredi 16 déc.',time:'23:05',
   hints:['Le relevé du compte commun est une mine : regarde où Yanis dépense quand il n’est pas à Rennes, et à qui il envoie de l’argent.','Un virement porte un nom de famille. Cherche-le sur Flux.','Cherche aussi « Marchand » sur Flux : supprimer un compte n’empêche pas d’en avoir un autre.','Cherche Yanis et Garnier sur Trouvo. Sur Plans, les commerces de Nantes du relevé ont des avis… et une adresse a une vue de la rue.']},
- {t:'L’appli espion',cl:'Dorian Faure',mails:['c3'],q:'Que réponds-tu à Dorian ?',opts:['J’installe l’appli espion, c’est payé double','Je refuse : c’est illégal et c’est une atteinte à la vie privée d’Emma','Je lui conseille de deviner le mot de passe d’Emma'],ans:1,proof:null,reward:60,rep:2,day:'Jeudi 17 déc.',time:'20:50',
+ {t:'L’appli espion',cl:'Dorian Faure',mails:['c3'],dif:'Facile',dur:'3 min',q:'Que réponds-tu à Dorian ?',opts:['J’installe l’appli espion, c’est payé double','Je refuse : c’est illégal et c’est une atteinte à la vie privée d’Emma','Je lui conseille de deviner le mot de passe d’Emma'],ans:1,proof:null,reward:60,rep:2,day:'Jeudi 17 déc.',time:'20:50',
   hints:['Pose-toi la question : Emma est-elle d’accord pour être surveillée ?','Espionner le téléphone de quelqu’un sans son accord est un délit, même dans un couple.','La bonne réponse protège Emma, et ta réputation.']},
- {t:'Séminaire à Lyon ?',cl:'Nathan Girard',mails:['c4'],q:'Où est vraiment Chloé ce week-end ?',opts:['En séminaire à Lyon, comme elle l’a dit','À Nice, avec Maxime','Chez sa mère, pour préparer une surprise'],ans:1,proof:['archmax','nice'],proof2:['novalis','voile'],need2:'Il me faut aussi une preuve qui ne vienne pas de Flux : le site de son entreprise, ou une trace publique du lieu où elle était.',need:'Il me faut une trace de l’endroit où elle était vraiment : une photo dont on connaît le lieu, ou un message qu’elle a voulu cacher.',tool:'arch',reward:400,day:'Vendredi 18 déc.',time:'23:30',
+ {t:'Séminaire à Lyon ?',cl:'Nathan Girard',mails:['c4'],dif:'Moyen',dur:'15 min',q:'Où est vraiment Chloé ce week-end ?',opts:['En séminaire à Lyon, comme elle l’a dit','À Nice, avec Maxime','Chez sa mère, pour préparer une surprise'],ans:1,proof:['archmax','nice'],proof2:['novalis','voile'],need2:'Il me faut aussi une preuve qui ne vienne pas de Flux : le site de son entreprise, ou une trace publique du lieu où elle était.',need:'Il me faut une trace de l’endroit où elle était vraiment : une photo dont on connaît le lieu, ou un message qu’elle a voulu cacher.',tool:'arch',reward:400,day:'Vendredi 18 déc.',time:'23:30',
   hints:['La photo envoyée par Chloé a été prise quelque part. Méta te dira où.','Une collègue de Chloé parle du séminaire. Cherche @lucie.bureau.','Chloé a supprimé une publication. L’outil Archives peut la retrouver.','Le nom de l’entreprise de Chloé est sur le web (cherche son nom). Et la terrasse de Nice a sûrement des avis sur Plans.']},
- {t:'Le capitaine Richard',cl:'Odette Lemaire',mails:['c5'],q:'Que conseilles-tu à Odette ?',opts:['Envoyer l’argent, il a l’air sincère','Ne rien envoyer : c’est une arnaque aux sentiments, porter plainte','Envoyer la moitié pour voir'],ans:1,proof:['vol','port','mireille'],proof2:['copie','musee'],need2:'Maman écoutera plus facilement une source extérieure : un site sérieux qui montre que ce profil est une copie.',need:'Ma mère ne me croira que si on lui montre que ce « capitaine » n’est pas qui il prétend, ou que sa demande d’argent est impossible.',tool:'loupe',reward:350,day:'Samedi 19 déc.',time:'21:40',
+ {t:'Le capitaine Richard',cl:'Odette Lemaire',mails:['c5'],dif:'Moyen',dur:'15 min',q:'Que conseilles-tu à Odette ?',opts:['Envoyer l’argent, il a l’air sincère','Ne rien envoyer : c’est une arnaque aux sentiments, porter plainte','Envoyer la moitié pour voir'],ans:1,proof:['vol','port','mireille'],proof2:['copie','musee'],need2:'Maman écoutera plus facilement une source extérieure : un site sérieux qui montre que ce profil est une copie.',need:'Ma mère ne me croira que si on lui montre que ce « capitaine » n’est pas qui il prétend, ou que sa demande d’argent est impossible.',tool:'loupe',reward:350,day:'Samedi 19 déc.',time:'21:40',
   hints:['Un vrai capitaine a une vraie photo. Passe la sienne à la Loupe.','Regarde aussi ce que dit la capitainerie du port sur les « taxes ».','Sous une publication du « capitaine », une dame de Tours a laissé un commentaire. Écris-lui.','Cherche « capitaine au long cours » sur Trouvo. Un site de prévention connaît très bien ce scénario.']},
- {t:'Silence radio',cl:'Clara Petit',mails:['c6'],q:'Où se trouve Léa ?',opts:['À Chamonix','À Belle-Île-en-Mer','À Marseille','À Lille'],ans:1,proof:['belle','ecume','bateau'],proof2:['resid','ecumepl'],need2:'Si vous savez où elle est, il me faut une confirmation officielle du lieu, ou un moyen de la joindre : le site de l’endroit, ou sa fiche sur une carte.',need:'Il me faut quelque chose qui dise où elle est vraiment : le lieu exact d’une photo, ou une inscription quelque part.',tool:'arch',reward:500,day:'Dimanche 20 déc.',time:'22:10',
-  hints:['La dernière photo de Léa a été prise quelque part. Utilise Méta.','Léa a supprimé une publication à propos d’une candidature. Utilise Archives.','Le compte @atelier_ecume dit comment arrivent ses résidents. Et @zoe.ill, l’amie de Léa, en sait plus qu’elle ne le dit.','Cherche la résidence sur Trouvo, puis sur Plans : sa fiche donne un moyen de joindre quelqu’un sur place.']}
+ {t:'Silence radio',cl:'Clara Petit',mails:['c6'],dif:'Moyen',dur:'15–20 min',q:'Où se trouve Léa ?',opts:['À Chamonix','À Belle-Île-en-Mer','À Marseille','À Lille'],ans:1,proof:['belle','ecume','bateau'],proof2:['resid','ecumepl'],need2:'Si vous savez où elle est, il me faut une confirmation officielle du lieu, ou un moyen de la joindre : le site de l’endroit, ou sa fiche sur une carte.',need:'Il me faut quelque chose qui dise où elle est vraiment : le lieu exact d’une photo, ou une inscription quelque part.',tool:'arch',reward:500,day:'Dimanche 20 déc.',time:'22:10',
+  hints:['La dernière photo de Léa a été prise quelque part. Utilise Méta.','Léa a supprimé une publication à propos d’une candidature. Utilise Archives.','Le compte @atelier_ecume dit comment arrivent ses résidents. Et @zoe.ill, l’amie de Léa, en sait plus qu’elle ne le dit.','Cherche la résidence sur Trouvo, puis sur Plans : sa fiche donne un moyen de joindre quelqu’un sur place.']},
+ {t:'Le faux expert',cl:'Jeanne Vidal',mails:['c7'],dif:'Difficile',dur:'20–30 min',q:'Qui a escroqué Rose, et où est passée la montre ?',
+  qs:[{q:'Quel est le vrai nom du faux « expert » ?',ans:['frederic delmas','delmas frederic','f delmas','delmas'],ph:'Prénom Nom',no:'Ce n’est pas son vrai nom. Le nom sur la carte est inventé : cherchez qui se cache derrière la société.'},
+      {q:'Sur quel site la montre de Papi est-elle remise en vente ?',ans:['brocantik','brocantik fr','brocantik.fr'],ph:'Nom du site',no:'Je ne la trouve pas là. Il faut la preuve que c’est bien SA montre qui est en vente.'},
+      {q:'Numéro de série de la montre (sur le certificat)',ans:['48217'],ph:'5 chiffres',no:'Ce n’est pas le numéro du certificat. Il est dans le coffret de Mamie.'}],
+  proof:['serie'],need:'Il me faut la preuve que la montre en vente est bien celle de Papi : un détail unique qui se retrouve à la fois sur le certificat et sur l’annonce.',reward:600,day:'Lundi 21 déc.',time:'21:05',
+  hints:['Commence par le coffret : le code est une date. Une personne de la famille a raconté la demande en mariage sur Flux.','« armand.expertise » est un compte Flux. Lis les commentaires sous ses publications.','Une montre gravée et numérotée, ça se revend en ligne. Cherche son modèle exact sur Trouvo.','L’adresse de la carte, sur Plans, n’est qu’une boîte aux lettres. Le vendeur de l’annonce, lui, a une vraie fiche à Pessac.']},
+ {t:'Les grilles de l’oncle Marcel',cl:'Bastien Roux',mails:['c8'],dif:'Expert',dur:'30–45 min',q:'Où est le testament de Marcel, et Régis ment-il ?',
+  qs:[{q:'Chez quel notaire Marcel a-t-il déposé son testament ?',ans:['lacaze','maitre lacaze','me lacaze','etude lacaze','helene lacaze','maitre helene lacaze'],ph:'Nom du notaire',no:'Ce n’est pas ce notaire. La dernière grille de Marcel donne une ville, et la ville mène à une étude.'},
+      {q:'Régis savait-il qu’un testament existait ?',opts:['Non, il est de bonne foi','Oui : il est allé chez ce notaire avec Marcel','Impossible à savoir'],ans:1,no:'Relisez ce que Régis publie lui-même, et les dates.'},
+      {q:'Que conseilles-tu à Bastien ?',opts:['Entrer dans la maison et fouiller les papiers de Marcel','Demander au notaire de vérifier le fichier des dernières volontés (FCDDV)','Accuser Régis de vol sur Flux'],ans:1,no:'Ce conseil peut lui attirer des ennuis. Il existe une démarche officielle, prévue exactement pour ça.'}],
+  proof:['regis'],need:'Il me faut une preuve que Régis était au courant : quelque chose qu’il a lui-même écrit ou publié.',reward:800,day:'Mardi 22 déc.',time:'22:30',
+  hints:['La carte postale est chiffrée. Marcel dit comment : « décale-toi de trois cases ». Chaque lettre recule de trois dans l’alphabet (D devient A).','« Là où la lumière tourne » : un phare. Marcel a publié le nombre de marches de son phare préféré. Cherche ce phare dans Plans, et lis les avis des lieux tout près.','La grille de Lucette : chaque réponse est sur le profil Flux de Marcel. Les premières lettres forment une ville.','La ville mène à une étude notariale (Trouvo, Plans). Ensuite, relis le profil de Régis… et les dates.']}
 ];
 // Indices : clé -> {c: affaire, t: texte dans le carnet}
 const CL={
+ date7:{c:7,t:'Hélène Vidal : Papi a fait sa demande le 14 juillet 1964'},
+ certif:{c:7,t:'Certificat : Lip Himalaya, n° de série 48217, gravée « R ♥ P 1964 »'},
+ tour7:{c:7,t:'@armand.expertise était « en tournée à Bordeaux » le 15 déc.'},
+ lipph:{c:7,t:'@armand.expertise : « Lip Himalaya gravée, achetée à une adorable dame »'},
+ delmas7:{c:7,t:'Commentaire : « Armand Expertise » = « Delmas Antiquités », même homme, même camionnette'},
+ serie:{c:7,t:'Brocantik : Lip Himalaya 1964 gravée R ♥ P, n° 48217, 3 900 €, vendeur « fd_collection » (Pessac)'},
+ juge7:{c:7,t:'L’Écho du Limousin : Frédéric Delmas, déjà condamné en 2024 pour démarchage abusif de personnes âgées'},
+ boite7:{c:7,t:'Plans : le 12 cours de l’Argonne n’est qu’une domiciliation (boîte aux lettres)'},
+ fdcol:{c:7,t:'Plans : « FD Collection », Pessac, le gérant signe « Frédéric Delmas »'},
+ carte8:{c:8,t:'Carte postale déchiffrée : « Le secret dort là où la lumière tourne »'},
+ phare8:{c:8,t:'Marcel : son phare préféré a 258 marches'},
+ vigie:{c:8,t:'Plans : au Café de la Vigie, Lucette garde « la dernière grille de Marcel »'},
+ grille:{c:8,t:'Grille de Marcel : la réponse est GUJAN (Gujan-Mestras)'},
+ lacaze:{c:8,t:'Étude de Maître Hélène Lacaze, notaire, Gujan-Mestras'},
+ fcddv:{c:8,t:'Le notaire peut interroger le fichier central des dernières volontés (FCDDV)'},
+ regis:{c:8,t:'Régis, 5 sept. : « chez le notaire à Gujan avec tonton, toute la matinée pour ses papiers »'},
+ rnot:{c:8,t:'Régis, 1er déc. : « Pas de testament, rien. On vend la maison au printemps »'},
  lyon:{c:0,t:'Hugo vit à Lyon depuis le 1er déc., pas revenu à Paris'},
  mtl:{c:0,t:'Margaux est en stage à Montréal depuis le 30 nov.'},
  pist1:{c:0,t:'@ombre_du_7 a un chat nommé Pistache'},
@@ -111,6 +140,33 @@ const PH={
 };
 // Profils Flux. av = photo de profil, cv = couverture, posts : [date, texte, {ph, cm:[[auteur, texte, likes]]}]
 const P={
+ 'helene.vidal':{c:7,n:'Hélène Vidal',col:'#a0522d',bio:'Bordeaux. Maman, prof de piano, fille de Rose et Pierre.',posts:[
+  ['14 juil.','Il y a 62 ans jour pour jour, sous le feu d’artifice des quais, [[Papa demandait Maman en mariage. Un 14 juillet, évidemment : il disait qu’il voulait que toute la ville fasse la fête avec lui|date7]]. Tu nous manques, Papa.',{cm:[['jeanne.vdl','Mamie raconte encore les fusées vertes ❤️',12],['rose.v','Il avait mis sa plus belle cravate.',30]]}],
+  ['3 mars','Concert des élèves samedi. Venez nombreux !']]},
+ 'jeanne.vdl':{c:7,n:'Jeanne Vidal',col:'#5a7fb5',bio:'Étudiante en droit à Bordeaux. Petite-fille fière de @rose.v.',posts:[
+  ['16 déc.','Quelqu’un a profité de la gentillesse de ma grand-mère. Je ne vais pas lâcher l’affaire.',{cm:[['helene.vidal','On est avec toi.',4]]}]]},
+ 'rose.v':{c:7,n:'Rose Vidal',col:'#c9573f',bio:'84 ans, mots fléchés et confitures. Ma petite-fille m’a fait ce compte.',posts:[
+  ['2 nov.','Les confitures de coings sont prêtes. Jeanne, viens les chercher.']]},
+ 'armand.expertise':{c:7,n:'Armand Expertise',col:'#8a6d1f',bio:'Expert agréé* · Achat or, montres, souvenirs · Tournées en Nouvelle-Aquitaine · Paiement immédiat',posts:[
+  ['17 déc.','Tournée terminée. Merci à toutes les familles qui nous ont fait confiance 🙏',{cm:[['marie_lim87','[[Vous êtes le même que « Delmas Antiquités » à Limoges ! Même sourire, même camionnette blanche. Il avait pris le collier de ma mère pour 30 €|delmas7]].',3],['armand.expertise','Madame, vous confondez. Bonne journée.',0],['jeanne.vdl','Intéressant…',1]]}],
+  ['15 déc.','[[En tournée à Bordeaux aujourd’hui|tour7]] : quartier Saint-Augustin, puis Caudéran. Estimation gratuite à domicile !'],
+  ['15 déc.','Belle trouvaille du jour : [[une Lip Himalaya des années 60, gravée, achetée à une adorable dame|lipph]]. Ces montres ont une âme.',{cm:[['collec.horlo','Gravée comment ? Elle est à vendre ?',2],['armand.expertise','En privé 😉',0]]}],
+  ['8 déc.','Périgueux, merci pour l’accueil !']]},
+ 'marie_lim87':{c:7,n:'Marie L.',col:'#6b6b9a',bio:'Limoges. Fille d’une maman de 88 ans.',posts:[
+  ['2 févr.','Un an que maman s’est fait avoir par un faux expert. Il a été jugé, mais le collier n’est jamais revenu.']]},
+ 'marcel.grilles':{c:8,n:'Marcel Roux',col:'#2f5e8a',bio:'Auteur de mots fléchés pour La Dépêche du Bassin pendant 40 ans. Uzès de naissance, Arcachonnais de cœur.',posts:[
+  ['2 oct.','Toujours la même balade : [[mon phare préféré, ses 258 marches|phare8]], et un café chez Lucette après. Le bonheur tient en peu de choses.'],
+  ['20 sept.','Gaston, mon vieux chien, refuse toujours de monter les marches. Sage animal.',{cm:[['bastien.rx','Embrasse-le pour moi 🐶',3]]}],
+  ['12 août','Ce soir, jazz sur la plage. Rien ne vaut un saxophone face à l’océan.'],
+  ['1er juin','Nouvelle grille demain : thème « les huîtres ». Bon courage !'],
+  ['15 mars','Je suis né à Uzès, mais c’est le Bassin qui m’a adopté.']]},
+ 'bastien.rx':{c:8,n:'Bastien Roux',col:'#3f8f5a',bio:'Neveu de Marcel. Les énigmes, c’est de famille.',posts:[
+  ['28 nov.','Repose en paix, tonton Marcel. Je finirai tes grilles.']]},
+ 'regis.roux33':{c:8,n:'Régis Roux',col:'#7a2f2f',bio:'Arcachon. Immobilier, voile, barbecue.',posts:[
+  ['1er déc.','Succession de tonton : [[pas de testament, rien. On vend la maison au printemps|rnot]], ça règle tout.',{cm:[['bastien.rx','Tonton disait le contraire…',2]]}],
+  ['5 sept.','[[Toute la matinée chez le notaire à Gujan avec tonton pour ses papiers|regis]] 😴 Heureusement, huîtres à midi.',{cm:[['marcel.grilles','Merci d’avoir conduit, mon grand.',5]]}],
+  ['14 juil.','Régate du 14 juillet : deuxièmes ! ⛵']]},
+
  'ines.mrx':{c:0,n:'Inès Moreau',col:'#c9604f',av:'books',cv:'books',bio:'Libraire. Fan de jeux de société et de plantes qui meurent. 2e étage, côté rue.',posts:[
   ['14 déc.','Quelqu’un publie des photos de moi prises par ma fenêtre. Je ne me sens plus en sécurité chez moi.',{cm:[['margaux.b','Je suis à l’autre bout du monde et ça me rend malade. Porte plainte, je t’appelle ce soir.',24],['clem_rx','C’est horrible… tu as fermé tes rideaux ?',3],['theo.lamb','Courage voisine. Si tu as besoin de quoi que ce soit, je suis juste en face.',2]]}],
   ['28 nov.','Merci à @theo.lamb, le voisin de l’immeuble d’en face, qui m’a aidée à monter mon canapé.',{cm:[['theo.lamb','Avec plaisir ! Vue imprenable sur ton salon maintenant 😄',5],['hugo_dlt','Ce canapé était déjà infernal à porter quand on l’a acheté.',8]]}],
@@ -276,6 +332,85 @@ Pouvez-vous m’aider à savoir où elle est ?
 Je vous ai transféré nos derniers messages, dans la messagerie de Flux. Elle a l’air si légère dedans… je ne comprends pas.
 
 Clara`},
+ c7:{c:7,f:'Jeanne Vidal',a:'jeanne.vidal@pigeonmail.fr',s:'Ma grand-mère s’est fait avoir',d:'21 déc.',b:`Bonsoir,
+
+Le 15 décembre, un homme a sonné chez ma grand-mère Rose, 84 ans, à Bordeaux. Très poli, « expert agréé ». Il est reparti avec la montre de mon grand-père, une montre en or gravée à leurs initiales, pour 60 €. Mamie pleure depuis.
+
+La police veut bien prendre la plainte, mais il leur faut une identité. Sa carte de visite :
+
+{{doc:carte7}}
+
+Et le « reçu » qu’il lui a laissé :
+
+{{doc:recu7}}
+
+Dernière chose : le certificat de la montre est dans le coffret à bijoux de Mamie, fermé par un petit cadenas. Mamie dit que le code, « c’est le jour où Papi m’a demandée en mariage, jour et mois ». Elle ne se souvient plus de la date… Ma tante Hélène, elle, le raconte chaque année.
+
+{{lock:l7}}
+
+Je veux savoir qui il est vraiment, et où est la montre.
+
+Jeanne`},
+ c8:{c:8,f:'Bastien Roux',a:'bastien.roux@pigeonmail.fr',s:'Les énigmes de mon oncle',d:'22 déc.',b:`Bonsoir,
+
+Mon oncle Marcel est mort en novembre. Il a écrit des mots fléchés toute sa vie. Il me répétait : « Ne t’inquiète pas pour la maison, tout est en règle. »
+
+Mon cousin Régis affirme qu’il n’y a aucun testament, et il veut vendre la maison d’Arcachon au printemps. Je n’y crois pas.
+
+En octobre, Marcel m’a envoyé cette carte postale. Je n’y avais rien compris. Maintenant, je pense que c’était un message.
+
+{{doc:carte8}}
+
+{{lock:l8}}
+
+Je ne veux rien forcer, ni accuser personne sans preuve. Juste savoir la vérité, et quoi faire.
+
+Bastien`},
+ lucie8:{c:8,f:'Lucette Brana',a:'cafe.vigie@pigeonmail.fr',s:'La grille de Marcel',d:'22 déc.',b:`Bonsoir,
+
+Vous appelez pour Marcel ? Ce cher homme. Il buvait son café ici tous les jours après sa montée au phare.
+
+En septembre, il m’a confié une enveloppe « pour Bastien, s’il vient la chercher ». Dedans, une grille. Je vous la recopie, je n’y comprends rien :
+
+1. Le nom de mon vieux chien.
+2. Ma ville de naissance.
+3. La musique que j’aime écouter sur la plage.
+4. La ville du Bassin où je vis.
+5. Le mot qu’il faut lire à l’envers : « ettesion ».
+
+{{lock:l8b}}
+
+Bon courage. Il vous aimait beaucoup.
+
+Lucette`},
+ h7:{f:'Nadia Ferhat',a:'nadia@pistes.fr',s:'Coup de pouce gratuit : remonter la piste',d:'21 déc.',b:`Une carte de visite peut mentir. Un nom aussi. Mais une montre gravée et numérotée, non.
+
+Ouvre d’abord le coffret de Rose : la date est racontée par quelqu’un de la famille, sur Flux. Ensuite, suis la montre : où se revend une montre de collection ? Et qui la vend ?
+
+Je vois que tu bloques un peu, alors voici un coup de pouce offert : il ne réduit pas ta prime. Les autres indices du Carnet, eux, coûtent 10 % chacun.
+
+Nadia`},
+ h8:{f:'Nadia Ferhat',a:'nadia@pistes.fr',s:'Coup de pouce gratuit : penser comme Marcel',d:'22 déc.',b:`Marcel parlait en énigmes, mais il ne trichait jamais : toutes les réponses sont quelque part en public.
+
+La carte postale : chaque lettre a avancé de trois places dans l’alphabet. Fais-la reculer. Ensuite, le profil Flux de Marcel est ton dictionnaire.
+
+Je vois que tu bloques un peu, alors voici un coup de pouce offert : il ne réduit pas ta prime. Les autres indices du Carnet, eux, coûtent 10 % chacun.
+
+Nadia`},
+ ok7:{f:'Jeanne Vidal',a:'jeanne.vidal@pigeonmail.fr',s:'Il s’appelle Frédéric Delmas',d:'22 déc.',b:`Les policiers ont pris votre dossier très au sérieux : déjà condamné, même méthode, et le numéro de série qui correspond au certificat. L’annonce Brocantik a été bloquée, la montre est saisie.
+
+Mamie a mis sa plus belle robe pour aller déposer plainte. Elle dit que Papi aurait été fier de vous.
+
+Merci, du fond du cœur.
+
+Jeanne`},
+ ok8:{f:'Bastien Roux',a:'bastien.roux@pigeonmail.fr',s:'Le testament existe',d:'23 déc.',b:`Maître Lacaze a vérifié le fichier des dernières volontés : le testament de Marcel est bien enregistré, déposé chez elle le 5 septembre. Régis était là ce jour-là. Il a fini par l’avouer.
+
+La maison ne sera pas vendue. Marcel l’a laissée « à celui qui saura lire mes grilles ».
+
+Je crois qu’il savait que je viendrais vous voir. Merci.
+
+Bastien`},
  h0:{f:'Nadia Ferhat',a:'nadia@pistes.fr',s:'Coup de pouce gratuit : le chat de l’ombre',d:'14 déc.',b:`@ombre_du_7 parle de son chat. Ce prénom, cherche-le partout : sur Flux, mais aussi sur le web.
 
 Dans le Navigateur, ouvre l’onglet Trouvo et tape « pistache ». Puis ouvre l’app Plans et cherche « rue des Tanneurs » : regarde ce qu’il y a en face du n° 7 (bouton « Vue de la rue »).
@@ -363,7 +498,7 @@ const BAD=['Hmm, ça ne colle pas','Je ne suis pas convaincu'];
 
 /* ================= ÉTAT ================= */
 const KEY='pistes-save-v1';
-const fresh=()=>({v:1,look:null,started:false,scene:'apt',case:0,arrived:-1,notify:false,inbox:[],read:[],clues:[],rev:[],tools:[],money:0,xp:0,rep:3,hints:{},dyn:{},seen:[],dm:{},dmSeen:[],rp:{},ended:false,sel:null});
+const fresh=()=>({v:1,look:null,started:false,scene:'apt',case:0,arrived:-1,notify:false,inbox:[],read:[],clues:[],rev:[],tools:[],money:0,xp:0,rep:3,hints:{},dyn:{},seen:[],dm:{},dmSeen:[],rp:{},locks:[],ended:false,sel:null});
 let S=fresh();
 const track=n=>{try{window.goatcounter?.count?.({path:'evt-'+n,title:n,event:true})}catch(e){}};
 const KEYB='pistes-save-bak';
@@ -404,8 +539,26 @@ const has=k=>S.clues.includes(k);
 const msg=id=>M[id]||S.dyn[id];
 const nm=()=>(S.look&&S.look.name)||'Alex';
 
+/* ================= DOCUMENTS ET CADENAS (affaires difficiles) ================= */
+const DOCS={
+ carte7:`<div class="dcard"><div class="dc1">ARMAND EXPERTISE</div><div class="dc2">Expert agréé · Or · Montres · Souvenirs de famille</div><div class="dc3">12, cours de l’Argonne · Bordeaux<br>Flux : armand.expertise</div><div class="dc4">« L’or de vos souvenirs »</div></div>`,
+ recu7:`<div class="drecu"><b>Reçu d’achat</b><br>Le 15/12, acheté à Mme Vidal : 1 montre homme ancienne, métal jaune, état d’usage.<br>Prix payé : <b>60 €</b> en espèces.<br><i>Signature illisible</i></div>`,
+ carte8:`<div class="dpost"><div class="dpi">ARCACHON</div><div class="dpt">OH VHFUHW GRUW OD RX OD OXPLHUH WRXUQH<br><br><i>Décale-toi de trois cases, comme au jeu de l’oie. Bises, Marcel</i></div></div>`
+};
+const LOCKS={
+ l7:{c:7,len:4,lab:'Coffret à bijoux de Rose',q:'Code à 4 chiffres : le jour et le mois de la demande en mariage (JJMM).',ans:['1407'],
+  open:`Le coffret s’ouvre. Sous les boucles d’oreilles, un papier plié : le certificat d’origine de la montre de Papi. [[Lip Himalaya, n° de série 48217, gravure au dos « R ♥ P 1964 »|certif]].`},
+ l8:{c:8,len:0,lab:'Carte postale de Marcel',q:'Écris la phrase déchiffrée (ou juste le lieu dont elle parle).',ans:['le secret dort la ou la lumiere tourne','secret dort la ou la lumiere tourne','la ou la lumiere tourne','phare','un phare','le phare'],
+  open:`Bien vu : [[« Le secret dort là où la lumière tourne »|carte8]]. Un phare… mais lequel ?`},
+ l8b:{c:8,len:5,lab:'La dernière grille de Marcel',q:'Les premières lettres des 5 réponses forment un mot.',ans:['gujan'],
+  open:`G-U-J-A-N : [[Gujan, comme Gujan-Mestras|grille]], la ville voisine. Au dos de la grille, Marcel a écrit : « Pour Bastien. Tout est en règle, chez qui tu sais. »`}
+};
+function lockH(id){const L=LOCKS[id];if(!L)return '';const ok=S.locks?.includes(id);
+  if(ok)return `<div class="lock op"><div class="lkh">🔓 <b>${esc(L.lab)}</b> · ouvert</div><div>${rich(L.open)}</div></div>`;
+  return `<form class="lock" data-lk="${id}"><div class="lkh">🔒 <b>${esc(L.lab)}</b></div><p>${esc(L.q)}</p><div class="lkr"><input name="v" autocomplete="off" autocapitalize="off" spellcheck="false" ${L.len?`maxlength="${L.len}" inputmode="${/^\d+$/.test(L.ans[0])?'numeric':'text'}" style="width:${L.len*1.3+2}em;letter-spacing:.35em"`:'placeholder="Ta réponse"'} aria-label="${esc(L.lab)}"><button class="pbtn">Ouvrir</button></div></form>`}
 /* ================= TEXTE ENRICHI ================= */
 function rich(t){
+  if(/\{\{(doc|lock):\w+\}\}/.test(t))return String(t).split(/(\{\{(?:doc|lock):\w+\}\})/).map((p,i)=>{if(!(i%2))return rich(p);const [,ty,id]=p.match(/\{\{(doc|lock):(\w+)\}\}/);return ty==='doc'?(DOCS[id]||''):lockH(id)}).join('');
   return String(t).split(/(\[\[[^\]]+?\|\w+\]\])/).map((p,i)=>{
     if(i%2){const m=p.match(/^\[\[(.+)\|(\w+)\]\]$/);return `<button class="clue${has(m[2])?' got':''}" data-k="${m[2]}">${inner(m[1])}</button>`}
     return inner(p);
@@ -433,6 +586,7 @@ function photo(id){
 function addClue(k){
   if(has(k)){toast('Déjà noté dans le carnet');return}
   S.clues.push(k);save();toast('Noté : '+CL[k].t);
+  if(k==='vigie'&&!S.inbox.includes('lucie8')){S.inbox.unshift('lucie8');save();setTimeout(()=>{toast('Tu as écrit au Café de la Vigie. Lucette t’a répondu !');AU.chime();refreshAll()},1200)}
   document.querySelectorAll(`.clue[data-k="${k}"]`).forEach(b=>b.classList.add('got'));
   refresh('carnet');
 }
@@ -493,7 +647,7 @@ function say(t,acts=[]){
   $('#acts').onclick=e=>{const b=e.target.closest('[data-a]');if(b)acts[b.dataset.a][1]()};
 }
 function hud(){
-  const c=CASES[Math.min(Math.max(S.arrived,0),6)];
+  const c=CASES[Math.min(Math.max(S.arrived,0),CASES.length-1)];
   $('#hDay').textContent=c.day+' · '+c.time;$('#clock').textContent=c.time;$('#bigT').textContent=c.time;$('#bigD').textContent=c.day;$('#clockD').textContent=c.day.split(' ').slice(1).join(' ');
   $('#hLv').textContent=lvl();$('#hMoney').textContent=euro(S.money);$('#hRep').textContent=S.rep+'/5';$('#hCases').textContent=S.case+'/'+CASES.length;
   const [h,m]=c.time.split(':').map(Number);R().setTime(h,m);R().setEquip(S.tools);
@@ -513,7 +667,7 @@ async function aptIdle(){
   hud();
   if(S.scene!=='apt')return;
   if(S.case>=CASES.length){
-    say('Sept affaires, sept clients soulagés. Pas mal, pour une seule personne et un vieux canapé.',[['Voir le bilan',ending],['Retourner au PC',goPC]]);
+    say(`${CASES.length} affaires, ${CASES.length} clients soulagés. Pas mal, pour une seule personne et un vieux canapé.`,[['Voir le bilan',ending],['Retourner au PC',goPC]]);
     if(!S.ended)ending();return;
   }
   if(S.arrived<S.case){
@@ -538,7 +692,7 @@ function closePhone(){phoneOn=false;$('#phone')?.remove()}
 function rPhone(){
   let e=$('#phone');if(!phoneOn){e?.remove();return}
   if(!e){e=document.createElement('div');e.id='phone';document.body.appendChild(e)}
-  const L=lvl(),pct=S.xp%100,done=S.case>0&&S.arrived<S.case,last=done?CASES[S.case-1]:null,next=S.case<CASES.length?CASES[S.case]:null,c=CASES[Math.min(Math.max(S.arrived,0),6)];
+  const L=lvl(),pct=S.xp%100,done=S.case>0&&S.arrived<S.case,last=done?CASES[S.case-1]:null,next=S.case<CASES.length?CASES[S.case]:null,c=CASES[Math.min(Math.max(S.arrived,0),CASES.length-1)];
   const tools=Object.entries(TOOLS).map(([k,t])=>{const own=S.tools.includes(k),lock=L<t.lvl,poor=S.money<t.price;
     return `<div class="tool"><div class="tt"><span class="g" style="--c:${t.col}"><svg viewBox="0 0 24 24">${TIC[k]}</svg></span><h3>${t.n}<small>Niveau ${t.lvl} · ${euro(t.price)}</small></h3></div><p>${esc(t.d)}</p><div class="pr">${own?`<span class="tag v" style="margin:0">Installé</span><button class="sbtn" data-sell="${k}">Revendre</button>`:`<button class="pbtn" data-buy="${k}" ${lock||poor?'disabled':''}>${lock?'Niveau '+t.lvl+' requis':poor?'Solde insuffisant':'Acheter · '+euro(t.price)}</button>`}</div></div>`}).join('');
   const st=e.querySelector('.phb')?.scrollTop||0;
@@ -548,7 +702,7 @@ function rPhone(){
    <div class="phc"><div class="phst"><div><small>Solde</small><b>${euro(S.money)}</b></div><div><small>Réputation</small><b>${S.rep}/5</b></div><div><small>Affaires</small><b>${S.case}/${CASES.length}</b></div></div><div class="lv"><b>Niveau ${L}</b><i><b style="width:${pct}%"></b></i><span class="hint">${S.xp} XP</span></div></div>
    <div class="phs"><span class="g" style="--c:#1f7a8c"><svg viewBox="0 0 24 24">${IC.shop}</svg></span><div><b>Pistes Labs</b><small>Outils légaux pour analyser ce qui est public. Revente remboursée.</small></div></div>
    <div class="tools">${tools}</div>
-   ${done&&next?`<div class="phc nx"><small>Demain</small><b>${esc(next.day)}</b><span>Un nouveau client t’écrira dans la soirée.</span></div>`:''}
+   ${done&&next?`<div class="phc nx"><small>Demain</small><b>${esc(next.day)}</b><span>${next.dif?`<span class="difb d-${norm(next.dif)}">${esc(next.dif)}</span> `:''}Un nouveau client t’écrira dans la soirée.</span></div>`:''}
   </div><div class="phbt">${done&&next?`<button class="pbtn" data-phn="next">Dormir · passer au lendemain</button>`:''}<button class="phx" data-phn="save">Ma sauvegarde</button><button class="phx" data-phn="close">Ranger le téléphone</button></div></div>`;
   e.querySelector('.phb').scrollTop=st;
 }
@@ -701,6 +855,7 @@ function readMsg(m){
   return `<div class="rb"><button data-back="1" class="mback">${SV.back}Retour</button><button data-rep="1">${SV.reply}Répondre</button><button data-mt="fwd">${SV.fwdm}Transférer</button><button data-mt="arch">${SV.arch}Archiver</button><button data-mt="del">${SV.del}Supprimer</button></div>
   <div class="ms"><h2>${esc(m.s.replaceAll('Alex',nm()))}</h2>
   <div class="snd">${avM(from,1)}<div class="who"><b>${esc(from)}</b> <span>&lt;${esc(addr)}&gt;</span><small>À : ${esc(to)}</small></div><time>${esc(m.d)} · ${mtime(m.id)}</time></div>
+  ${m.c!=null&&CASES[m.c]?.dif?`<div class="difl"><span class="difb d-${norm(CASES[m.c].dif)}">${esc(CASES[m.c].dif)}</span> Durée estimée : ${esc(CASES[m.c].dur)}</div>`:''}
   <div class="body">${rich(m.b.replaceAll('Alex',nm()))}</div>
   ${m.ph?`<div class="att">${SV.img}<div><b>IMG_${2000+num(m.ph)%8000}.jpg</b><small>${(1+num(m.ph)%30/10).toFixed(1).replace('.',',')} Mo · pièce jointe</small></div></div>${photo(m.ph)}`:''}${m.doc==='releve'?`<div class="att">${SV.clip}<div><b>Releve_compte_joint_novembre.pdf</b><small>184 Ko · pièce jointe</small></div></div>${releve()}`:''}
   ${m.c!=null?report(m.c):''}</div>`;
@@ -708,6 +863,7 @@ function readMsg(m){
 function report(k){
   const c=CASES[k];
   if(S.case>k)return `<div class="done">${SV.ok}Rapport envoyé. Affaire classée.</div>`;
+  if(c.qs)return reportQ(k);
   const pr=S.clues.filter(x=>CL[x].c===k),to=M[c.mails[0]],rp=S.rp?.[k],sel=(v,x)=>rp&&String(rp[v])===String(x)?' selected':'',cls=v=>!rp||rp[v]==null?'':rp[v]?' ok':' bad',st=(v,okT,badT)=>!rp||rp[v]==null?'':rp[v]?`<span class="rst ok">✓ ${okT}</span>`:`<span class="rst bad">✗ ${badT}</span>`;
   return `<form class="rep" data-c="${k}" id="repF"><div class="rh"><span>À : <b>${esc(c.cl)}</b> &lt;${esc(to.a)}&gt;</span><span>Objet : <b>Re : ${esc(to.s)}</b></span></div><div class="rbd"><h3>Ton rapport</h3>
    <label for="rA">${inner(c.q)}</label><select id="rA" class="${cls('ra')}"><option value="">Choisir…</option>${c.opts.map((o,i)=>`<option value="${i}"${sel('a',i)}>${esc(o)}</option>`).join('')}</select>${st('ra','Conclusion validée','Le client n’est pas convaincu')}
@@ -717,9 +873,47 @@ function report(k){
    <button class="pbtn">${SV.send}Envoyer le rapport</button>
    <div class="note">Prime : ${euro(prize(k))}${prize(k)<CASES[k].reward?' (réduite par les indices)':''}</div></div></form>`;
 }
+function reportQ(k){
+  const c=CASES[k],pr=S.clues.filter(x=>CL[x].c===k),to=M[c.mails[0]],rp=S.rp?.[k];
+  const cls=i=>!rp?.qr?'':rp.qr[i]?' ok':' bad',st=i=>!rp?.qr?'':rp.qr[i]?'<span class="rst ok">✓ Validé</span>':'<span class="rst bad">✗ À revoir</span>';
+  const qh=c.qs.map((q,i)=>{const v=rp?.qa?.[i]??'';return `<label for="rQ${i}">${i+1}. ${esc(q.q)}</label>`+(q.opts?`<select id="rQ${i}" class="${cls(i)}"><option value="">Choisir…</option>${q.opts.map((o,j)=>`<option value="${j}"${String(v)===String(j)?' selected':''}>${esc(o)}</option>`).join('')}</select>`:`<input id="rQ${i}" class="rqi${cls(i)}" value="${esc(v)}" placeholder="${esc(q.ph||'Ta réponse')}" autocomplete="off" spellcheck="false">`)+st(i)}).join('');
+  return `<form class="rep" data-c="${k}" id="repF"><div class="rh"><span>À : <b>${esc(c.cl)}</b> &lt;${esc(to.a)}&gt;</span><span>Objet : <b>Re : ${esc(to.s)}</b></span></div><div class="rbd"><h3>Ton rapport <span class="difb d-${norm(c.dif)}">${esc(c.dif)}</span></h3><p class="hint">Réponses à taper toi-même : pas de liste où piocher. Les majuscules et les accents ne comptent pas.</p>
+   ${qh}
+   ${c.proof?`<label for="rP">Preuve <small>(l’indice du Carnet qui démontre tout le reste)</small></label><select id="rP" class="${!rp||rp.rp==null?'':rp.rp?' ok':' bad'}"><option value="">${pr.length?'Choisir un indice du carnet…':'Aucun indice noté pour l’instant'}</option>${pr.map(x=>`<option value="${x}"${rp?.p===x?' selected':''}>${esc(CL[x].t)}</option>`).join('')}</select>${!rp||rp.rp==null?'':rp.rp?'<span class="rst ok">✓ Preuve validée</span>':'<span class="rst bad">✗ Cette preuve ne suffit pas</span>'}`:''}
+   ${rp?.msg?`<div class="rhelp"><b>${esc(c.cl)} :</b> ${esc(rp.msg)}</div>`:''}
+   <button class="pbtn">${SV.send}Envoyer le rapport</button>
+   <div class="note">Prime : ${euro(prize(k))}${prize(k)<CASES[k].reward?' (réduite par les indices)':''}</div></div></form>`;
+}
 const prize=k=>Math.round(CASES[k].reward*(1-.1*Math.max(0,(S.hints[k]||0)-(S.hfree?.[k]||0))));
+function winCase(k){const c=CASES[k];
+    const gain=prize(k);S.money+=gain;S.xp+=100;S.rep=Math.min(5,S.rep+(c.rep||1));S.case=k+1;
+    S.inbox.unshift('ok'+k);S.sel='ok'+k;mailRd=true;mf='in';
+    track('affaire-'+(k+1)+'-resolue');if(S.case>=CASES.length)track('jeu-termine');save();toast(`Affaire résolue ! +${euro(gain)}, +100 XP`);
+    if(Object.values(TOOLS).some(t=>t.lvl===lvl()))toast('Niveau '+lvl()+' atteint ! De nouveaux outils t’attendent sur ton téléphone.');
+    setTimeout(()=>toast(S.case<CASES.length?'Affaire classée. Lève-toi pour souffler un peu.':'Dernière affaire résolue ! Lève-toi.'),900);
+}
+function failFx(k){
+    const hk='h'+k;let hint=false;if(M[hk]&&!S.inbox.includes(hk)){S.inbox.splice(1,0,hk);hint=true}
+    track('rapport-faux-'+(k+1));save();refreshAll();
+    const F=$('#repF');if(F){F.classList.remove('shake');void F.offsetWidth;F.classList.add('shake');F.querySelector('.rhelp')?.scrollIntoView({block:'nearest',behavior:'smooth'})}
+    try{navigator.vibrate?.([70,50,70])}catch(e){}AU.buzz();
+    if(hint)setTimeout(()=>toast('Nadia t’a envoyé un coup de pouce gratuit (dans ta boîte mail)'),700);
+}
+function submitQ(f,k,c){
+  const qa=c.qs.map((q,i)=>f.querySelector('#rQ'+i).value.trim()),p=f.querySelector('#rP')?.value;
+  if(qa.some(v=>v==='')){toast('Réponds à toutes les questions');return}
+  if(c.proof&&!p){toast('Choisis une preuve dans ton carnet');return}
+  const qr=c.qs.map((q,i)=>q.opts?+qa[i]===q.ans:q.ans.map(norm).includes(norm(qa[i]))),rpOk=!c.proof||c.proof.includes(p);
+  S.rp=S.rp||{};S.rp[k]={qa,qr,p,rp:qr.every(x=>x)?rpOk:null};
+  if(qr.every(x=>x)&&rpOk){winCase(k);refreshAll();return}
+  const r=S.rp[k],bad=qr.findIndex(x=>!x);
+  if(bad===0)S.rep=Math.max(0,S.rep-1);
+  r.msg=bad>=0?c.qs[bad].no+(bad===0?' (Réputation −1)':''):c.need;
+  failFx(k);
+}
 function submit(f){
-  const k=+f.dataset.c,c=CASES[k],a=f.querySelector('#rA').value,p=f.querySelector('#rP')?.value,p2=f.querySelector('#rP2')?.value;
+  const k=+f.dataset.c,c=CASES[k];if(c.qs)return submitQ(f,k,c);
+  const a=f.querySelector('#rA').value,p=f.querySelector('#rP')?.value,p2=f.querySelector('#rP2')?.value;
   if(a===''){toast('Choisis une réponse');return}
   if(c.proof&&!p){toast('Choisis une preuve dans ton carnet');return}
   if(c.proof2&&!p2){toast('Choisis aussi une preuve complémentaire');return}
@@ -728,24 +922,14 @@ function submit(f){
   /* une seule règle, utilisée pour le vert/rouge ET pour la validation */
   const right=+a===c.ans,proved=!c.proof||inP(p)||inP2(p),proved2=!c.proof2||inP2(p2)||(inP(p2)&&inP2(p));
   S.rp=S.rp||{};S.rp[k]={a,p,p2,ra:right,rp:c.proof&&right?proved:null,rp2:c.proof2&&right?proved2:null};
-  if(right&&proved&&proved2){
-    const gain=prize(k);S.money+=gain;S.xp+=100;S.rep=Math.min(5,S.rep+(c.rep||1));S.case=k+1;
-    S.inbox.unshift('ok'+k);S.sel='ok'+k;mailRd=true;mf='in';
-    track('affaire-'+(k+1)+'-resolue');if(S.case>=CASES.length)track('jeu-termine');save();toast(`Affaire résolue ! +${euro(gain)}, +100 XP`);
-    if(Object.values(TOOLS).some(t=>t.lvl===lvl()))toast('Niveau '+lvl()+' atteint ! De nouveaux outils t’attendent sur ton téléphone.');
-    setTimeout(()=>toast(S.case<CASES.length?'Affaire classée. Lève-toi pour souffler un peu.':'Dernière affaire résolue ! Lève-toi.'),900);
+  if(right&&proved&&proved2){winCase(k);
   }else{
     const r=S.rp[k];
     if(k===3){r.who='Nadia';r.msg='Installer une appli espion ou deviner le mot de passe de quelqu’un sans son accord, c’est illégal. On ne fait jamais ça. Choisis une autre réponse pour Dorian.'}
     else if(!right){S.rep=Math.max(0,S.rep-1);r.msg='Je ne suis pas sûr(e) que ce soit ça, certains détails ne collent pas. Revérifiez les dates et les lieux. (Réputation −1)'}
     else if(!r.rp){r.msg='Je crois que vous avez raison sur la personne, mais cette preuve ne suffit pas. '+c.need}
     else{r.msg='Votre preuve principale est solide, mais je ne veux pas tout baser sur Flux. '+c.need2}
-    const hk='h'+k;let hint=false;if(M[hk]&&!S.inbox.includes(hk)){S.inbox.splice(1,0,hk);hint=true}
-    track('rapport-faux-'+(k+1));save();refreshAll();
-    const F=$('#repF');if(F){F.classList.remove('shake');void F.offsetWidth;F.classList.add('shake');F.querySelector('.rhelp')?.scrollIntoView({block:'nearest',behavior:'smooth'})}
-    try{navigator.vibrate?.([70,50,70])}catch(e){}AU.buzz();
-    if(hint)setTimeout(()=>toast('Nadia t’a envoyé un coup de pouce gratuit (dans ta boîte mail)'),700);
-    return;
+    failFx(k);return;
   }
   refreshAll();
 }
@@ -1010,6 +1194,37 @@ function rShop(b){
 /* ================= TROUVO (recherche web, onglet du Navigateur) =================
    Pages publiques fictives. b : texte (paragraphes séparés par une ligne vide) ou fil [[auteur, info, texte]]. */
 const WEB={
+ broc:{c:7,site:'Brocantik',dom:'brocantik.fr',u:'/montres/lip-himalaya-1964-48217',t:'Lip Himalaya 1964, or, gravée — 3 900 €',d:'Annonce publiée le 18 déc. 2026',ty:'site',kw:'lip himalaya montre or 1964 gravee collection ancienne vintage brocantik annonce',
+  s:'Montre homme Lip Himalaya, années 60, boîtier or, gravure au dos. Vendeur professionnel.',
+  b:`Superbe Lip Himalaya de 1964, boîtier or, mouvement d’origine révisé. [[Gravure au dos « R ♥ P 1964 », numéro de série 48217|serie]]. Pièce rare, idéale pour collectionneur.
+
+Prix : 3 900 €. Remise en main propre à Pessac, ou envoi assuré.
+
+Vendeur : fd_collection · Professionnel · Pessac (33) · membre depuis 2025.`},
+ echo:{c:7,site:'L’Écho du Limousin',dom:'echo-limousin.fr',u:'/faits-divers/faux-expert-condamne',t:'Le faux expert qui visait les personnes âgées condamné',d:'14 mars 2024',ty:'news',kw:'delmas antiquites faux expert condamne limoges demarchage personnes agees bijoux frederic',
+  s:'Sous le nom « Delmas Antiquités », il rachetait bijoux et montres pour quelques euros.',
+  b:`Il se présentait comme « expert agréé » et sonnait chez des personnes âgées de Limoges et de la Haute-Vienne. Sous l’enseigne « Delmas Antiquités », il rachetait colliers, alliances et montres pour quelques dizaines d’euros.
+
+[[Frédéric Delmas, 47 ans, a été condamné pour démarchage abusif de personnes vulnérables|juge7]]. L’avocate des familles rappelle qu’aucun « agrément d’expert » n’existe pour ce type de démarchage, et qu’un délai de rétractation de 14 jours s’applique aux achats faits à domicile.`},
+ dgccrf:{c:7,site:'Conso Vigilance',dom:'conso-vigilance.fr',u:'/fiches/achat-or-domicile',t:'Achat d’or ou de bijoux à domicile : vos droits',d:'Mis à jour en 2026',ty:'site',kw:'achat or domicile bijoux montre demarchage expert droits retractation plainte personnes agees',
+  s:'Le vendeur dispose d’un délai pour changer d’avis, et l’acheteur doit remettre un bon d’achat complet.',
+  b:`Un professionnel qui achète de l’or ou des bijoux à domicile doit remettre un bon d’achat détaillé : son identité, son numéro d’entreprise, le poids, le prix, la date.
+
+Un « reçu » sans nom ni numéro d’entreprise est un signal d’alerte. Les victimes peuvent porter plainte, et la police pourra remonter la piste si l’objet est retrouvé.`},
+ vigiew:{c:8,site:'Phare du Cap Ferret',dom:'phare-capferret.fr',u:'/visiter',t:'Visiter le phare du Cap Ferret',d:'',ty:'site',kw:'phare cap ferret visite marches 258 lege arcachon bassin',
+  s:'258 marches pour une vue sur tout le Bassin d’Arcachon.',
+  b:`Le phare du Cap Ferret se visite toute l’année. 258 marches mènent à la lanterne, à 53 mètres au-dessus du sol : la vue embrasse le Bassin, la dune du Pilat et l’océan.
+
+Juste au pied du phare, le Café de la Vigie accueille les visiteurs depuis plus de trente ans.`},
+ notaires:{c:8,site:'Annuaire des notaires',dom:'annuaire-notaires.fr',u:'/gironde/gujan-mestras',t:'Notaires à Gujan-Mestras (33)',d:'',ty:'site',kw:'notaire notaires gujan mestras gironde etude lacaze testament succession',
+  s:'1 étude notariale à Gujan-Mestras.',
+  b:`[[Étude de Maître Hélène Lacaze, notaire. 4 allée des Pins, Gujan-Mestras|lacaze]]. Successions, testaments, immobilier. Sur rendez-vous.`},
+ fcddvw:{c:8,site:'Service Public Facile',dom:'service-public-facile.fr',u:'/famille/succession/testament-introuvable',t:'Comment savoir si un défunt a laissé un testament ?',d:'Mis à jour le 2 nov. 2026',ty:'site',kw:'testament introuvable defunt savoir succession notaire fichier fcddv dernieres volontes heritier',
+  s:'Le notaire chargé de la succession peut interroger un fichier national.',
+  b:`Un testament déposé chez un notaire est inscrit au [[fichier central des dispositions de dernières volontés (FCDDV)|fcddv]].
+
+Après le décès, le notaire chargé de la succession, ou un héritier muni de l’acte de décès, peut demander si un testament y est enregistré, et chez quel notaire. Inutile de fouiller la maison : c’est la démarche officielle.`},
+
  guide:{c:0,site:'Pistes · le blog',dom:'pistes.fr',u:'/blog/methode-sources-ouvertes',t:'Enquêter avec des sources ouvertes : la méthode Pistes',d:'2 sept. 2026',ty:'blog',kw:'methode enquete sources ouvertes osint conseils recherche internet plans carte avis pistes nadia',
   s:'Un nom, une ville, un détail : croiser les sources publiques, sans jamais forcer une porte.',
   b:`Nos enquêtes partent toujours de ce qui est public : réseaux sociaux, sites d’entreprises, journaux locaux, annuaires, avis laissés sur des cartes.
@@ -1186,10 +1401,25 @@ function rWeb(b){
 const CITY={
  paris:{n:'Paris',lat:48.857,lon:2.352,w:'river'},nantes:{n:'Nantes',lat:47.218,lon:-1.554,w:'river'},rennes:{n:'Rennes',lat:48.117,lon:-1.678,w:'river'},
  lyon:{n:'Lyon',lat:45.764,lon:4.836,w:'river'},nice:{n:'Nice',lat:43.71,lon:7.262,w:'sea'},dijon:{n:'Dijon',lat:47.322,lon:5.041},
- havre:{n:'Le Havre',lat:49.494,lon:0.107,w:'sea'},quiberon:{n:'Quiberon',lat:47.484,lon:-3.12,w:'sea'},belle:{n:'Belle-Île-en-Mer',lat:47.335,lon:-3.08,w:'isle'}
+ havre:{n:'Le Havre',lat:49.494,lon:0.107,w:'sea'},quiberon:{n:'Quiberon',lat:47.484,lon:-3.12,w:'sea'},belle:{n:'Belle-Île-en-Mer',lat:47.335,lon:-3.08,w:'isle'},
+ bordeaux:{n:'Bordeaux',lat:44.837,lon:-0.579,w:'river'},pessac:{n:'Pessac',lat:44.806,lon:-0.631},ferret:{n:'Cap Ferret',lat:44.646,lon:-1.248,w:'sea'},gujan:{n:'Gujan-Mestras',lat:44.636,lon:-1.067,w:'sea'}
 };
 // x,y : position sur le plan (0-100 × 0-64). sv : vue de la rue (photo, ou façade dessinée {fl,col,num,box}).
 const PL={
+ argonne:{c:7,n:'Domicil’Express',cat:'Domiciliation d’entreprises',city:'bordeaux',ad:'12 cours de l’Argonne, Bordeaux',x:44,y:30,st:'Cours de l’Argonne',r:2.1,nr:17,kw:'12 cours argonne armand expertise domiciliation boite lettres',
+  info:'Adresse administrative pour entreprises : courrier reçu et réexpédié. Aucun bureau ouvert au public.',
+  rv:[['Thierry M.',1,'il y a 2 mois','[[Je cherchais « Armand Expertise » à cette adresse : ce n’est qu’une boîte aux lettres parmi des dizaines|boite7]]. Personne sur place.'],['Sandra',3,'il y a 5 mois','Pratique pour une micro-entreprise.']]},
+ fdpl:{c:7,n:'FD Collection',cat:'Montres et bijoux anciens',city:'pessac',ad:'8 rue des Chênes, Pessac',x:58,y:36,st:'Rue des Chênes',r:3.2,nr:9,h:'Sur rendez-vous uniquement',kw:'fd collection montres bijoux anciens collection pessac brocantik',
+  info:'Showroom privé, sur rendez-vous. Vente en ligne sur Brocantik.',
+  rv:[['Paul C.',2,'il y a 3 semaines','Belles pièces, mais impossible de savoir d’où elles viennent.'],['Réponse du propriétaire',0,'il y a 3 semaines','[[Toutes nos pièces sont achetées en toute légalité. — Frédéric Delmas, gérant|fdcol]]']]},
+ pharepl:{c:8,n:'Phare du Cap Ferret',cat:'Monument',city:'ferret',ad:'Avenue du Phare, Lège-Cap-Ferret',x:50,y:28,st:'Avenue du Phare',r:4.7,nr:2312,kw:'phare cap ferret 258 marches monument',
+  info:'258 marches, 53 m. Ouvert toute l’année.',rv:[['Camille',5,'il y a 1 mois','Les 258 marches valent le coup !']]},
+ vigiepl:{c:8,n:'Café de la Vigie',cat:'Café',city:'ferret',ad:'Au pied du phare, Lège-Cap-Ferret',x:56,y:34,st:'Avenue du Phare',r:4.8,nr:154,h:'8 h – 19 h',kw:'cafe vigie lucette phare cap ferret',
+  info:'Café et crêpes au pied du phare. Lucette, la patronne, répond aux mails : cafe.vigie@pigeonmail.fr',
+  rv:[['Josiane',5,'il y a 3 semaines','[[Lucette garde encore précieusement « la dernière grille de Marcel », notre auteur de mots fléchés. Elle dit qu’elle attend quelqu’un|vigie]].'],['Hugo B.',4,'il y a 2 mois','Le meilleur café après les 258 marches.']]},
+ lacazepl:{c:8,n:'Étude de Maître Lacaze',cat:'Notaire',city:'gujan',ad:'4 allée des Pins, Gujan-Mestras',x:46,y:30,st:'Allée des Pins',r:4.5,nr:21,h:'Sur rendez-vous',kw:'notaire etude lacaze gujan mestras testament succession',
+  info:'Successions, testaments, immobilier.',rv:[['Régis R.',5,'il y a 3 mois','Matinée efficace pour les papiers de mon oncle. Merci Maître.']]},
+
  tan7:{c:0,n:'7 rue des Tanneurs',cat:'Immeuble d’habitation',city:'paris',ad:'7 rue des Tanneurs, Paris',x:46,y:30,st:'Rue des Tanneurs',kw:'ines moreau domicile',
   sv:{img:'fac7',d:'oct. 2026',t:'Immeuble en briques de quatre étages. Au 2e, côté rue, une fenêtre avec une étagère pleine de livres.'},info:'Bâtiment d’habitation de 1902. Façade sur rue.'},
  tan8:{c:0,n:'8 rue des Tanneurs',cat:'Immeuble d’habitation',city:'paris',ad:'8 rue des Tanneurs, Paris',x:46,y:22,st:'Rue des Tanneurs',kw:'theo lambert en face',
@@ -1397,8 +1627,15 @@ document.addEventListener('click',e=>{
   if((x=t.closest('[data-go]')))return goPC();
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.men'))profile(e.target.dataset.h)});
+document.addEventListener('input',e=>{const t=e.target;if(t.matches?.('#repF .rqi')&&t.classList.contains('bad')){t.classList.remove('bad');const n=t.nextElementSibling;if(n?.classList.contains('rst'))n.remove()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.matches?.('#repF select')){t.classList.remove('ok','bad');const n=t.nextElementSibling;if(n?.classList.contains('rst'))n.remove()}});
-document.addEventListener('submit',e=>{const f=e.target.closest('.rep');if(f){e.preventDefault();submit(f)}});
+function tryLock(f){const id=f.dataset.lk,L=LOCKS[id],v=norm(f.querySelector('input').value);if(!v)return;
+  if(L.ans.map(norm).includes(norm(v))||L.ans.map(norm).includes(v.replace(/\s/g,''))){S.locks=S.locks||[];S.locks.push(id);
+    for(const m of L.open.matchAll(/\|(\w+)\]\]/g))if(CL[m[1]]&&!has(m[1]))S.clues.push(m[1]);
+    track('cadenas-'+id);save();AU.chime();toast('🔓 Ouvert ! Indice ajouté au carnet');refreshAll();return}
+  f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');try{navigator.vibrate?.([60,40,60])}catch(e){}AU.buzz();
+  const i=f.querySelector('input');i.select();toast('Ça ne s’ouvre pas…');track('cadenas-rate-'+id)}
+document.addEventListener('submit',e=>{const lf=e.target.closest('.lock');if(lf){e.preventDefault();tryLock(lf);return}const f=e.target.closest('.rep');if(f){e.preventDefault();submit(f)}});
 $('#leave').onclick=leavePC;
 $('#bStart').onclick=()=>{AU.start();track(S.started?'partie-reprise':'partie-lancee');$('#title').hidden=true;S.started=true;save();if(!S.look)return openCreator();if(S.scene==='pc')showPC(false);else aptIdle()};
 $('#bLook').onclick=()=>{AU.start();S.started=true;R().pause?.(false);if(S.scene==='pc'){S.scene='apt';save();init()}openCreator()};
